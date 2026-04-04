@@ -1,0 +1,318 @@
+/* ============================================================
+   NAVBAR.CSS — COMPLET
+   ============================================================ */
+
+:root {
+  --nb-h: 45px;
+  --nb-dark: #1c1009;
+  --nb-cream: #faf7f3;
+  --nb-orange: #ea580c;
+}
+
+/* NAVBAR FIXED PILL — DEFAULT */
+.navbar {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+
+  width: min(820px, 92vw);
+  height: var(--nb-h);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 0.7rem;
+  border-radius: 6px;
+
+  background: rgba(28, 16, 9, 0.705);
+  backdrop-filter: blur(60px) saturate(9);
+  -webkit-backdrop-filter: blur(60px) saturate(9);
+
+  border: 1px solid rgba(212, 102, 60, 0.22);
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.35),
+    0 2px 8px rgba(0,0,0,0.2),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+/* LOGO */
+.navbar-logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--nb-cream);
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+/* RIGHT SIDE */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+/* CTA */
+.navbar-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(-90deg, #7c2d12 0%, #ea580c 35%, #f97316 65%, #fb923c 100%);
+  color: #fff;
+  text-decoration: none;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+
+  padding: 0 1.2rem;
+  height: 1.6rem;
+  border-radius: 6px;
+
+  box-shadow: 0 2px 12px rgba(124,45,18,0.4);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.navbar-cta:hover {
+  opacity: 0.88;
+}
+
+/* HAMBURGER */
+.navbar-menu-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 5px;
+
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.menu-bar {
+  display: block;
+  height: 1.5px;
+  background: var(--nb-cream);
+  border-radius: 2px;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-bar--top { width: 22px; }
+.menu-bar--mid { width: 14px; }
+.menu-bar--bot { width: 22px; }
+
+.navbar-menu-btn--open .menu-bar--top {
+  width: 20px;
+  transform: translateY(6.5px) rotate(45deg);
+}
+.navbar-menu-btn--open .menu-bar--mid {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.navbar-menu-btn--open .menu-bar--bot {
+  width: 20px;
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* OVERLAY */
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--nb-dark);
+  transition: clip-path 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.nav-overlay--open {
+  pointer-events: auto;
+}
+
+/* Grain texture */
+.nav-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 150px;
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+
+/* OVERLAY INNER CONTAINER */
+.nav-overlay-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 900px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 8vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* OVERLAY LINKS */
+.nav-overlay-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 4em !important;
+
+}
+
+.nav-overlay-link {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  width: 100%;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  font-weight: 400;
+  text-decoration: none;
+  white-space: nowrap;
+  color: rgba(250, 247, 243, 0.15);
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(212, 102, 60, 0.1);
+
+  opacity: 0.6;
+  transition:
+    color 0.3s ease,
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-overlay--open .nav-overlay-link {
+  opacity: 1;
+  color: rgba(250, 247, 243, 0.85);
+}
+
+.nav-overlay-link:hover {
+  color: #ffffff !important;
+  opacity: 1;
+
+}
+
+.nav-overlay-link:hover .nav-overlay-link-num {
+  color: var(--nb-orange) !important;
+}
+
+/* Link number styling */
+.nav-overlay-link-num {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: 0.15em;
+  color: rgba(212, 102, 60, 0.45);
+  min-width: 2.5rem;
+  transition: color 0.3s ease;
+}
+
+/* OVERLAY FOOTER */
+.nav-overlay-footer {
+  position: absolute;
+  bottom: 6vh;
+  left: 8vw;
+  right: 8vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(212, 102, 60, 0.15);
+
+  opacity: 0;
+  transform: translateY(15px);
+  transition: 
+    opacity 0.5s ease 0.3s,
+    transform 0.5s ease 0.3s;
+}
+
+.nav-overlay--open .nav-overlay-footer {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nav-overlay-footer p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(250, 247, 243, 0.25);
+  margin: 0;
+}
+
+/* Add a subtle hover effect on footer */
+.nav-overlay-footer p:hover {
+  color: rgba(250, 247, 243, 0.4);
+  transition: color 0.3s ease;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .navbar {
+    width: calc(100vw - 2rem);
+  }
+
+  .nav-overlay-link {
+    font-size: clamp(2rem, 9vw, 3.2rem);
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .nav-overlay-link-num {
+    font-size: 0.7rem;
+    min-width: 2rem;
+  }
+
+  .nav-overlay-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-cta {
+    font-size: 0.7rem;
+    padding: 0 0.8rem;
+  }
+
+  .navbar-right {
+    gap: 0.8rem;
+  }
+
+  .nav-overlay-link {
+    font-size: clamp(1.8rem, 10vw, 2.6rem);
+    width: 100%;
+
+  }
+
+  .nav-overlay-footer p {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+  }
+}
+
+/* Optional: Add a subtle animation for the decorative line on hover */
+.nav-overlay--open .nav-overlay::after {
+  animation: linePulse 3s infinite ease-in-out;
+}
+
+@keyframes linePulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}

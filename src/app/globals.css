@@ -1,26 +1,242 @@
-@import "tailwindcss";
+
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f1ded2;
+  --text: #f56d1e;
+  --text2: #000;
+  --project: #b0b0b0;
+  --project-text: #d87236;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html.lenis,
+html.lenis * {
+  scroll-behavior: auto !important;
+}
+html.lenis {
+  height: auto !important;
+  overflow: visible !important;
+}
+/* Asigură-te că body nu are overflow hidden */
+body {
+  overflow: visible !important;
+  height: auto !important;
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg) !important;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.transition-overlay {
+  background: #d87236;  
+  opacity: 0.95;        
+}
+.cohere-overlay {
+  transform-origin: bottom;  
+}
+/* animated grains/noise overlay */
+.page-transition-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #d87236;     
+  opacity: 0.9;              
+  z-index: 9999;
+  pointer-events: none;    
+}  
+@keyframes bg-animation {
+  0% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(-5%, -5%);
+  }
+  20% {
+    transform: translate(-10%, 5%);
+  }
+  30% {
+    transform: translate(5%, -10%);
+  }
+  40% {
+    transform: translate(-5%, 15%);
+  }
+  50% {
+    transform: translate(-10%, 5%);
+  }
+  60% {
+    transform: translate(15%, 0);
+  }
+  70% {
+    transform: translate(0, 10%);
+  }
+  80% {
+    transform: translate(-15%, 0);
+  }
+  90% {
+    transform: translate(10%, 5%);
+  }
+  100% {
+    transform: translate(5%, 0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+h1,
+h2,
+h3 {
+  font-weight: 400;
+}
+.gradient-text {
+  background: linear-gradient(90deg, #662009 0%, #863013 30% , #831304 60%, #fb923c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+  line-height: inherit;
+}
+h1 {
+  font-size: clamp(2.5rem, 5vw + 1rem, 6.5rem);
+  line-height: 0.82 !important;
+  letter-spacing: -5px;
+  font-family: "Neue Montreal" !important;
+}
+/* Wrapper-ul general pentru multi-line */
+.multi-line-titles {
+  line-height: 0.82;
+}
+/* Fiecare linie wrapper – pentru control fin */
+.line-wrapper {
+  margin-top: 0;  /* default, override în inline style */
+}
+/* Dacă descenderii se taie urât (ex: g,j,p,q,y,ț) */
+.line-wrapper + .line-wrapper {
+  margin-top: -0.65rem !important;  /* fallback dacă inline nu merge */
+}
+/* Mobile – mărește puțin spațiul ca să nu se suprapună haotic */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 4.8rem;  /* sau calc(6.5rem * 0.7) */
+    line-height: 0.85;
+  }
+  .line-wrapper + .line-wrapper {
+    margin-top: -1.2rem !important;
+  }
+}
+h2 {
+  font-size: 3.375rem;
+  line-height: 0.85;
+  letter-spacing: -3px;
+  background: linear-gradient(-90deg, #852b0d 0%, #f0722f 30%, #831304 60%, #fb923c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.h3 {
+  font-size: 3.375rem;
+  line-height: 0.85;
+  letter-spacing: -3px;
+    background: linear-gradient(90deg, #7c2d12 0%, #ea580c 30%, #f97316 60%, #df8943 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+h3 {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+p {
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+}
+
+a {
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.75rem;
+}
+#secondary-h3{
+  font-family: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+}
+
+h1,
+h2,
+h3,
+p,
+a {
+  position: relative;
+  color: var(--text);
+}
+
+
+
+.news-img img{
+  border-radius: 8px !important;
+}
+.location-img  img{
+  border-radius: 8px;
+}
+.hero-imgs img {
+    border-radius: 8px;
+}
+@media (max-width: 900px) {
+  html {
+    overflow-x: hidden;
+  }
+  h1 {
+    font-size: 4rem;
+    line-height: 0.85;
+    letter-spacing: -2.5px;
+  }
+
+  h2 {
+    font-size: 2rem;
+    letter-spacing: -1.5px;
+  }
+}
+
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 40px;
+  }
+}
+
+/* Cookie Banner Styling */
+.cookie-banner {
+  background: rgba(28, 16, 9, 0.705) !important;
+  backdrop-filter: blur(60px) saturate(9) !important;
+  -webkit-backdrop-filter: blur(60px) saturate(9) !important;
+  border: 1px solid rgba(212, 102, 60, 0.22) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35), 0 2px 8px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.04) !important;
+  color: #fffcf5 !important;
+  font-size: 1.05rem !important;
+  line-height: 1.55 !important;
+  width: min(820px, 92vw) !important;
+  bottom: 16px !important;
+  position: fixed !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 9999 !important;
+}
+
+.cookie-modal-content {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+.cookie-modal-content::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, and Opera */
 }

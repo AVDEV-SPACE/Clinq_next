@@ -1,0 +1,527 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --c-dark:  #462513e3;
+  --c-mid:   #2d1810;
+  --c-warm:  #faf7f3;
+  --c-cream: #f5efe8;
+  --bg:      #dad3d3;
+  --text:    #d4663c;
+  --text2:   #000;
+  --project: #b0b0b0;
+  --project-text: #d87236;
+  --f-display: 'Playfair Display', Georgia, serif;
+  --f-sans: 'DM Sans', system-ui, sans-serif;
+}
+
+/* ============================================
+   BASE
+   ============================================ */
+
+.about-page {
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   HERO DARK SECTION
+   ============================================ */
+
+.hero-dark-section {
+  background: var(--c-dark);
+  position: relative;
+  overflow: hidden;
+  padding: 8em 2em 6em;
+}
+
+.hero-dark-section::after {
+  content: 'D';
+  position: absolute;
+  top: -0.05em;
+  right: -0.05em;
+  font-family: 'Playfair Display', serif;
+  font-size: 42vw;
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(212, 102, 60, 0.08);
+  pointer-events: none;
+  z-index: 0;
+  line-height: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.hero-bottom {
+  position: relative;
+  z-index: 2;
+}
+
+/* titlu principal */
+.hero-dark-section .h1,
+.hero-dark-section h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(60px, 10vw, 140px);
+  font-weight: 500;
+  line-height: 0.95;
+  color: var(--c-warm);
+  position: relative;
+  z-index: 2;
+}
+
+.hero-dark-section .gradient-text {
+  background: linear-gradient(-90deg, #662009 0%, #863013 30%, #831304 60%, #fb923c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* subtitlu sub titlu — CREAM vizibil pe dark */
+.h3-hero {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(14px, 1.5vw, 18px);
+  font-weight: 300;
+  color: rgba(250, 247, 243, 0.65);   /* ← fix: cream, nu culoare închisă */
+  max-width: 480px;
+  line-height: 1.7;
+  display: block;
+  position: relative;
+  z-index: 2;
+  margin-top: 1.2em;
+  letter-spacing: 0.01em;
+}
+
+/* ============================================
+   TEAM (rămâne în interiorul hero dark)
+   ============================================ */
+
+.team {
+  padding: 3em 1em 3em;
+  position: relative;
+  z-index: 2;
+}
+
+.team-section-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-bottom: 3em;
+}
+
+.team-section-label::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--text);
+  display: inline-block;
+}
+
+.team-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.5em;
+  margin-bottom: 1.5em;
+}
+
+.team-row:last-child {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.team-member {
+  position: relative;
+  cursor: pointer;
+}
+
+.team-img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.06);
+}
+
+.team-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  filter: grayscale(20%);
+}
+
+.team-member:hover .team-img img {
+  transform: scale(1.05);
+  filter: grayscale(0%);
+}
+
+.team-info {
+  padding-top: 0.8em;
+}
+
+/* nume — vizibil pe fundal dark */
+.team-info p:first-child {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(250, 247, 243, 0.9);   /* ← fix: cream */
+  margin-bottom: 0.2em;
+}
+
+/* specializare — mai discret dar tot vizibil */
+.team-info p:last-child {
+  font-size: 11px;
+  color: rgba(250, 247, 243, 0.45);  /* ← fix: cream muted */
+  font-style: italic;
+  font-family: 'Playfair Display', serif;
+}
+
+/* ============================================
+   SUBHERO TEXT (fundal deschis)
+   ============================================ */
+
+.about-subhero {
+  padding: 6em 2em;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-subhero::before {
+  content: '"';
+  position: absolute;
+  top: -0.2em;
+  left: -0.05em;
+  font-family: 'Playfair Display', serif;
+  font-size: 30vw;
+  color: rgba(212, 102, 60, 0.05);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.about-subhero h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 3vw, 40px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--c-dark);              /* ← ok: dark pe fundal deschis */
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================
+   VISION DARK SECTION — fundal închis
+   ============================================ */
+
+.vision-dark-section {
+  background: var(--c-dark);
+  padding: 7em 2em;
+  position: relative;
+  overflow: hidden;
+}
+
+.vision-dark-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 150px;
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.vision-dark-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.vision-dark-section .hero-title-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-bottom: 5em;
+  border-bottom: 1px solid rgba(212, 102, 60, 0.18);
+  padding-bottom: 3em;
+}
+
+/* titluri mari în vision dark */
+.vision-dark-section .multi-line-titles h1,
+.vision-dark-section .multi-line-titles .h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(44px, 6vw, 96px);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--c-warm);
+}
+
+/* Aliniere pentru al doilea titlu pe desktop */
+.vision-dark-section .hero-title-grid .title-column:last-child {
+  text-align: right;
+}
+
+.vision-dark-section .hero-title-grid .title-column:last-child .multi-line-titles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.vision-dark-section .gradient-text {
+  background: linear-gradient(-90deg, #662009 0%, #863013 30%, #831304 60%, #fb923c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* coloane vision */
+.visions-cols-dark {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4em;
+}
+
+.visions-cols-dark .visions-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* titluri ( a. ) ( b. ) ( c. ) — portocaliu, vizibil */
+.visions-cols-dark .vision-name.tit p {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(16px, 1.5vw, 22px) !important;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text) !important;     /* ← portocaliu #d4663c, vizibil pe dark */
+  margin-bottom: 0.6em;
+  margin-top: 2em;
+}
+
+.visions-cols-dark .vision-name.tit:first-child p {
+  margin-top: 0;
+}
+
+/* paragrafe descriptive — cream muted, vizibil pe dark */
+.visions-cols-dark .vision-desc p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.85;
+  color: rgba(250, 247, 243, 0.62) !important;  /* ← fix: cream 62% */
+  margin-bottom: 0;
+}
+
+/* ============================================
+   HOVERS — Awards, Partners, Press, Social
+   (fundal deschis — culori dark corecte)
+   ============================================ */
+
+.hovers {
+  padding: 0 2em 6em;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  background: var(--bg);
+}
+.hovers > div {
+  padding: 3em 2em;
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.hovers > div:first-child  { padding-left: 0; }
+.hovers > div:last-child   { border-right: none; padding-right: 0; }
+
+/* header secțiune (fundal deschis → dark) */
+.hovers .h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px !important;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.4) !important;  /* ← dark ok pe fundal deschis */
+  margin-bottom: 0 !important;
+}
+
+.hovers .hr {
+  width: 100%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.1);
+  margin: 1em 0 0.5em;
+}
+
+.hover-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75em 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  cursor: pointer;
+  transition: padding-left 0.3s ease;
+}
+
+.hover-item:last-child { border-bottom: none; }
+
+.hover-item:hover { padding-left: 0.5em; }
+
+/* item name (fundal deschis → dark) */
+.hover-item-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--text2);               /* ← #000 ok pe fundal deschis */
+  transition: color 0.3s ease;
+}
+
+.hover-item:hover .hover-item-name { color: var(--text); }
+
+.hovev-item-icon {
+  color: rgba(0, 0, 0, 0.3);
+  font-size: 13px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.hover-item:hover .hovev-item-icon {
+  color: var(--text);
+  transform: translate(2px, -2px);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .team-row { grid-template-columns: repeat(3, 1fr); }
+
+  .hovers { grid-template-columns: repeat(2, 1fr); }
+  .hovers > div:nth-child(2) { border-right: none; padding-right: 0; }
+  .hovers > div:nth-child(3) { padding-left: 0; border-top: 1px solid rgba(0,0,0,0.1); }
+  .hovers > div:nth-child(4) { border-top: 1px solid rgba(0,0,0,0.1); }
+
+  .vision-dark-section .hero-title-grid { 
+    grid-template-columns: 1fr 1fr; 
+  }
+  
+  .visions-cols-dark { 
+    grid-template-columns: 1fr 1fr; 
+    gap: 2em; 
+  }
+  
+  /* Păstrăm alinierea la dreapta pentru al doilea titlu */
+  .vision-dark-section .hero-title-grid .title-column:last-child {
+    text-align: right;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-dark-section { padding: 6em 1.5em 4em; }
+
+  .team { padding: 4em 1.5em; }
+  .team-row { grid-template-columns: repeat(2, 1fr); gap: 1em; }
+
+  .hovers { grid-template-columns: 1fr; padding: 0 1.5em 4em; }
+  .hovers > div { border-right: none; border-top: 1px solid rgba(0,0,0,0.1); padding: 2em 0; }
+  .hovers > div:first-child { border-top: none; padding-top: 0; }
+
+  .about-subhero { padding: 4em 1.5em; }
+
+  .vision-dark-section { padding: 4em 1.5em; }
+  
+  /* MODIFICARE PENTRU MOBILE: 
+     Primul titlu în stânga sus, al doilea în dreapta jos, pe două rânduri */
+  .vision-dark-section .hero-title-grid { 
+    margin-bottom: 3em; 
+    padding-bottom: 2em;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 2em 1em;
+    grid-template-areas: 
+      "title1 ."
+      ". title2";
+    align-items: start;
+    min-height: 200px; /* Asigură spațiu pentru poziționarea jos */
+  }
+  
+  /* Primul titlu - stânga sus */
+  .vision-dark-section .hero-title-grid .title-column:first-child {
+    grid-area: title1;
+    text-align: left;
+    align-self: start;
+  }
+  
+  /* Al doilea titlu - dreapta jos */
+  .vision-dark-section .hero-title-grid .title-column:last-child {
+    grid-area: title2;
+    text-align: right;
+    align-self: end;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+  
+  /* Asigură că textul din al doilea titlu rămâne pe două rânduri și aliniat la dreapta */
+  .vision-dark-section .hero-title-grid .title-column:last-child .multi-line-titles {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 100%;
+  }
+  
+  .vision-dark-section .hero-title-grid .title-column:last-child .multi-line-titles h1,
+  .vision-dark-section .hero-title-grid .title-column:last-child .multi-line-titles .h1 {
+    text-align: right;
+    width: 100%;
+  }
+  
+  .multi-line-titles h1 { 
+    font-size: clamp(36px, 8vw, 60px); 
+  }
+  
+  .visions-cols-dark { 
+    grid-template-columns: 1fr; 
+    gap: 2em; 
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-dark-section h1 { font-size: clamp(48px, 12vw, 80px); }
+  .h3-hero { font-size: 14px; }
+  .team-row { grid-template-columns: 1fr; }
+  .about-subhero h2 { font-size: 20px; }
+  .visions-cols-dark .vision-desc p { font-size: 13px; }
+  
+  /* Ajustări fine pentru ecrane foarte mici */
+  .vision-dark-section .hero-title-grid {
+    gap: 1em;
+    min-height: 180px;
+  }
+  .awards {
+  margin-top: 4rem;
+  }
+}
+
+/* Asigură că pe toate ecranele, al doilea titlu rămâne aliniat la dreapta */
+.vision-dark-section .hero-title-grid .title-column:last-child .multi-line-titles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.vision-dark-section .hero-title-grid .title-column:last-child .multi-line-titles h1,
+.vision-dark-section .hero-title-grid .title-column:last-child .multi-line-titles .h1 {
+  text-align: right;
+}
