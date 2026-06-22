@@ -1,0 +1,90 @@
+/* Container principal */
+.cookies-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Titlu principal */
+.cookies-title {
+  font-size: 2.8rem;
+  font-weight: bold;
+  color: #ea580c; /* orange-600 */
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* Data actualizării */
+.cookies-update-date {
+  text-align: center;
+  color: #4b5563;
+  font-size: 1.125rem;
+  margin-bottom: 3rem;
+}
+
+/* Secțiuni generale */
+.cookies-section {
+  margin-bottom: 3rem; /* spațiu generos între secțiuni */
+}
+
+.cookies-section-title {
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: #ea580c;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Paragrafe normale */
+.cookies-paragraph {
+  color: #1f2937;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+  font-size: 1.125rem;
+}
+
+/* Card-uri pentru tipuri de cookie-uri */
+.cookies-card {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1.5rem;
+}
+
+.cookies-card-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #c2410c; /* orange mai închis */
+  margin-bottom: 1rem;
+}
+
+/* Text mic (exemple, furnizor, durată) */
+.cookies-small-text {
+  font-size: 0.875rem;
+  color: #4b5563;
+  margin-top: 0.5rem;
+}
+
+/* Listă pentru gestionare cookie-uri */
+.cookies-list {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.cookies-list li {
+  margin-bottom: 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+/* Link-uri */
+.cookies-link {
+  color: #ea580c;
+  text-decoration: underline;
+}
+
+.cookies-link:hover {
+  color: #c2410c;
+}

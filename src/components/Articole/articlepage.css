@@ -1,0 +1,301 @@
+/* ============================================
+   VARIABILE GLOBALE
+   ============================================ */
+:root {
+  --article-max-width: 900px;           /* lățime text centrat */
+  --accent-blue: #2563eb;
+  --accent-orange: #f97316;
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --bg-subtle: #f8fafc;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.article-hero {
+  background: transparent;
+  padding: clamp(100px, 18vh, 160px) 1rem clamp(60px, 12vh, 100px);
+  text-align: center;
+  position: relative;
+}
+.subtitle {
+  margin: 2rem 0;
+  color: black;
+}
+.gradient-text {
+  line-height: 1.1;
+  font-weight: 400;
+  background: linear-gradient(90deg, #7c2d12 0%, #862e11 30%, #b45410 60%, #df8943 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.03em;
+}
+
+.article-subtitle {
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  color: var(--text-secondary);
+  max-width: 800px;
+  margin: 1.5rem auto 0;
+  font-weight: 400;
+}
+
+/* ============================================
+   METADATA & TAGS
+   ============================================ */
+.article-date {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0;
+  font-size: 1rem;
+  color: var(--accent-blue);
+}
+
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: center;
+}
+
+.article-tag {
+  background: #eff6ff;
+  color: var(--accent-blue);
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid #bfdbfe;
+}
+
+/* ============================================
+   INTRO TEXT
+   ============================================ */
+.intro-text {
+  font-size: clamp(1.25rem, 2.4vw, 1.45rem);
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin: 3.5rem 0 4.5rem;
+  padding: 2rem 2rem 2rem 2.5rem;
+  border-left: 5px solid var(--accent-blue);
+  background: linear-gradient(90deg, rgba(37,99,235,0.04) 0%, transparent 100%);
+  border-radius: 0 12px 12px 0;
+  font-weight: 400;
+}
+
+/* ============================================
+   CONȚINUT PRINCIPAL
+   ============================================ */
+.article-content {
+  max-width: var(--article-max-width);
+  margin: 0 auto;
+  padding: 2rem 4rem;
+  font-size: 1.125rem;
+  line-height: 1.85;
+}
+.article-content p{
+  margin: 1rem 0rem;
+  color: var(--text2) !important;
+}
+.article-wrapper {
+  position: relative;
+}
+
+/* ============================================
+   HEADINGS H2 (portocaliu cu underline)
+   ============================================ */
+.article-text-content h2 {
+  font-size: clamp(2.2rem, 4.8vw, 3rem);
+  color: var(--accent-orange);
+  font-weight: 700;
+  margin: clamp(5rem, 12vw, 7rem) 0 1.5rem;
+  line-height: 1.2;
+  position: relative;
+  display: inline-block;
+}
+
+.article-text-content h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.7rem;
+  width: 100px;
+  height: 4px;
+  background: var(--accent-orange);
+  border-radius: 2px;
+}
+
+/* ============================================
+   PARAGRAFE
+   ============================================ */
+.article-text-content p {
+  margin-bottom: 1.6rem;
+  color: var(--text-primary);
+}
+
+/* ============================================
+   LISTĂ CU CHECKMARK ALBASTRU
+   ============================================ */
+.article-text-content ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 2.5rem 0;
+}
+
+.article-text-content ul li {
+  position: relative;
+  padding-left: 2.8rem;
+  margin-bottom: 1.4rem;
+  font-size: 1.125rem;
+}
+
+.article-text-content ul li::before {
+  content: '✔';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  background: var(--accent-blue);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+/* ============================================
+   IMAGINI PARALLAX FULL-BLEED (corectate să apară)
+   ============================================ */
+.article-images-row {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  padding: 0 clamp(1rem, 5vw, 3rem);
+  position: relative;
+  margin-top: clamp(4rem, 10vw, 7rem);
+  margin-bottom: clamp(4rem, 10vw, 7rem);
+}
+
+.article-images-row.first-row {
+  grid-template-columns: 1.4fr 1fr;
+}
+
+.article-images-row.second-row {
+  grid-template-columns: 1fr 1.4fr;
+}
+
+.article-grid-item {
+  position: relative;
+  min-height: 380px;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+  background: var(--bg-subtle);
+}
+
+
+.parallax-image-wrapper {
+  position: absolute;
+  inset: -15% 0;
+  width: 100%;
+  will-change: transform;
+}
+
+.parallax-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ============================================
+   BACK BUTTON
+   ============================================ */
+.back-to-articles {
+  text-align: center;
+  margin: 6rem 0 4rem;
+}
+
+.back-to-articles .back-link {
+  color: var(--accent-blue);
+  font-weight: 600;
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  background: rgba(37,99,235,0.05);
+  border: 2px solid rgba(37,99,235,0.2);
+  text-decoration: none;
+  transition: all 0.4s ease;
+}
+
+.back-to-articles .back-link:hover {
+  transform: translateX(-6px);
+  background: rgba(37,99,235,0.1);
+  border-color: rgba(37,99,235,0.4);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+  .article-images-row.first-row,
+  .article-images-row.second-row {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .article-images-row {
+    grid-template-columns: 1fr !important;
+    gap: 3.5rem;
+    padding: 0 5vw;
+    margin-left: -5vw;
+    margin-right: -5vw;
+  }
+
+  .article-grid-item {
+    aspect-ratio: 4 / 3;
+    min-height: 340px;
+  }
+
+  .intro-text {
+    padding: 1.5rem;
+    margin: 2.5rem 0 3.5rem;
+  }
+
+  .article-text-content h2 {
+    font-size: 2.2rem;
+    margin-top: 4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .article-grid-item {
+    aspect-ratio: 3 / 2;
+    border-radius: 20px;
+  }
+}
+
+/* ============================================
+   PERFORMANȚĂ & FIX-uri
+   ============================================ */
+.article-grid-item *,
+.parallax-image-wrapper {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+img {
+  image-rendering: -webkit-optimize-contrast;
+}

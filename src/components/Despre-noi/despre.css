@@ -1,0 +1,572 @@
+/* despre.css */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --c-dark:  #462513e3;
+  --c-mid:   #2d1810;
+  --c-warm:  #faf7f3;
+  --c-cream: #f5efe8;
+  --bg:      #f1ded2;
+  --text:    #d4663c;
+  --text2:   #000;
+  --project: #b0b0b0;
+  --project-text: #d87236;
+  --f-display: 'Playfair Display', Georgia, serif;
+  --f-sans: 'DM Sans', system-ui, sans-serif;
+  --h1-size: clamp(2.4rem, 8vw, 9rem) !important;
+}
+/* h1 and .h1 now inherit from globals.css + .page-title */
+/* ============================================
+   BASE
+   ============================================ */
+.colors {
+  background-color: #1c1009,#251309, #5a2306a1,  #bb4a2ea8;
+}
+.about-page {
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ============================================
+   HERO DARK SECTION
+   ============================================ */
+
+.hero-dark-section {
+  background: var(--c-dark);
+  position: relative;
+  overflow: hidden;
+  padding: 8em 2em 6em;
+}
+
+.hero-dark-section::after {
+  content: 'D';
+  position: absolute;
+  top: -0.05em;
+  right: -0.05em;
+  font-family: 'Playfair Display', serif;
+  font-size: 42vw;
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(212, 102, 60, 0.08);
+  pointer-events: none;
+  z-index: 0;
+  line-height: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.hero-bottom {
+  position: relative;
+  z-index: 2;
+}
+
+/* titlu principal */
+.hero-dark-section .h1,
+.hero-dark-section h1 {
+  font-family: var(--title-font-family);
+  font-size: var(--title-font-size);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--c-warm);
+  position: relative;
+  z-index: 2;
+}
+
+.hero-dark-section .gradient-text {
+  background: linear-gradient(-90deg, #662009 0%, #863013 30%, #831304 60%, #fb923c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* subtitlu sub titlu — CREAM vizibil pe dark */
+.h3-hero {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(14px, 1.5vw, 18px);
+  font-weight: 300;
+  color: rgba(250, 247, 243, 0.65);   /* ← fix: cream, nu culoare închisă */
+  max-width: 480px;
+  line-height: 1.7;
+  display: block;
+  position: relative;
+  z-index: 2;
+  margin-top: 1.2em;
+  letter-spacing: 0.01em;
+}
+
+/* ============================================
+   TEAM (rămâne în interiorul hero dark)
+   ============================================ */
+
+.team {
+  padding: 3em 1em 3em;
+  position: relative;
+  z-index: 2;
+}
+
+.team-section-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-bottom: 3em;
+}
+
+.team-section-label::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--text);
+  display: inline-block;
+}
+
+.team-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.5em;
+  margin-bottom: 1.5em;
+}
+
+.team-row:last-child {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.team-member {
+  position: relative;
+  cursor: pointer;
+}
+
+.team-img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.06);
+}
+
+.team-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  filter: grayscale(20%);
+}
+
+.team-member:hover .team-img img {
+  transform: scale(1.05);
+  filter: grayscale(0%);
+}
+
+.team-info {
+  padding-top: 0.8em;
+}
+
+/* nume — vizibil pe fundal dark */
+.team-info p:first-child {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(250, 247, 243, 0.9);   /* ← fix: cream */
+  margin-bottom: 0.2em;
+}
+
+/* specializare — mai discret dar tot vizibil */
+.team-info p:last-child {
+  font-size: 11px;
+  color: rgba(250, 247, 243, 0.45);  /* ← fix: cream muted */
+  font-style: italic;
+  font-family: 'Playfair Display', serif;
+}
+
+
+
+/* ============================================
+   HOVERS — Awards, Partners, Press, Social
+   (fundal deschis — culori dark corecte)
+   ============================================ */
+
+.hovers {
+  padding: 0 2em 6em;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  background: var(--bg);
+}
+.hovers > div {
+  padding: 3em 2em;
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.hovers > div:first-child  { padding-left: 0; }
+.hovers > div:last-child   { border-right: none; padding-right: 0; }
+
+/* header secțiune (fundal deschis → dark) */
+.hovers .h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px !important;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.4) !important;  /* ← dark ok pe fundal deschis */
+  margin-bottom: 0 !important;
+}
+
+.hovers .hr {
+  width: 100%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.1);
+  margin: 1em 0 0.5em;
+}
+
+.hover-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75em 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  cursor: pointer;
+  transition: padding-left 0.3s ease;
+}
+
+.hover-item:last-child { border-bottom: none; }
+
+.hover-item:hover { padding-left: 0.5em; }
+
+/* item name (fundal deschis → dark) */
+.hover-item-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--text2);               /* ← #000 ok pe fundal deschis */
+  transition: color 0.3s ease;
+}
+
+.hover-item:hover .hover-item-name { color: var(--text); }
+
+.hovev-item-icon {
+  color: rgba(0, 0, 0, 0.3);
+  font-size: 13px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.hover-item:hover .hovev-item-icon {
+  color: var(--text);
+  transform: translate(2px, -2px);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .team-row { grid-template-columns: repeat(3, 1fr); }
+
+  .hovers { grid-template-columns: repeat(2, 1fr); }
+  .hovers > div:nth-child(2) { border-right: none; padding-right: 0; }
+  .hovers > div:nth-child(3) { padding-left: 0; border-top: 1px solid rgba(0,0,0,0.1); }
+  .hovers > div:nth-child(4) { border-top: 1px solid rgba(0,0,0,0.1); }
+
+  .vision-dark-section .hero-title-grid { 
+    grid-template-columns: 1fr 1fr; 
+  }
+  
+  .visions-cols-dark { 
+    grid-template-columns: 1fr 1fr; 
+    gap: 2em; 
+  }
+  
+  /* Păstrăm alinierea la dreapta pentru al doilea titlu */
+  .vision-dark-section .hero-title-grid .title-column:last-child {
+    text-align: right;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-dark-section { padding: 6em 1.5em 4em; }
+
+  .team { padding: 4em 1.5em; }
+  .team-row { grid-template-columns: repeat(2, 1fr); gap: 1em; }
+
+  .hovers { grid-template-columns: 1fr; padding: 0 1.5em 4em; }
+  .hovers > div { border-right: none; border-top: 1px solid rgba(0,0,0,0.1); padding: 2em 0; }
+  .hovers > div:first-child { border-top: none; padding-top: 0; }
+
+  .about-subhero { padding: 4em 1.5em; }
+
+  .vision-dark-section { padding: 4em 1.5em; }
+  
+  /* MODIFICARE PENTRU MOBILE: 
+     Primul titlu în stânga sus, al doilea în dreapta jos, pe două rânduri */
+  .vision-dark-section .hero-title-grid { 
+    margin-bottom: 3em; 
+    padding-bottom: 2em;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 2em 1em;
+    grid-template-areas: 
+      "title1 ."
+      ". title2";
+    align-items: start;
+    min-height: 200px; /* Asigură spațiu pentru poziționarea jos */
+  }
+  
+  /* Primul titlu - stânga sus */
+  .vision-dark-section .hero-title-grid .title-column:first-child {
+    grid-area: title1;
+    text-align: left;
+    align-self: start;
+  }
+  
+  /* Al doilea titlu - dreapta jos */
+  .vision-dark-section .hero-title-grid .title-column:last-child {
+    grid-area: title2;
+    text-align: right;
+    align-self: end;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+  
+  /* Asigură că textul din al doilea titlu rămâne pe două rânduri și aliniat la dreapta */
+  .vision-dark-section .hero-title-grid .title-column:last-child .multi-line-titles {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 100%;
+  }
+  
+  .vision-dark-section .hero-title-grid .title-column:last-child .multi-line-titles h1,
+  .vision-dark-section .hero-title-grid .title-column:last-child .multi-line-titles .h1 {
+    text-align: right;
+    width: 100%;
+  }
+  
+  .multi-line-titles h1 { 
+    font-size: var(--title-font-size); 
+  }
+  
+  .visions-cols-dark { 
+    grid-template-columns: 1fr; 
+    gap: 2em; 
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-dark-section h1 { font-size: var(--title-font-size); }
+  .h3-hero { font-size: 14px; }
+  .team-row { grid-template-columns: 1fr; }
+  .about-subhero h2 { font-size: 20px; }
+  .visions-cols-dark .vision-desc p { font-size: 13px; }
+  
+  /* Ajustări fine pentru ecrane foarte mici */
+  .vision-dark-section .hero-title-grid {
+    gap: 1em;
+    min-height: 180px;
+  }
+  .awards {
+  margin-top: 4rem;
+  }
+}
+
+/* Asigură că pe toate ecranele, al doilea titlu rămâne aliniat la dreapta */
+.vision-dark-section .hero-title-grid .title-column:last-child .multi-line-titles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.vision-dark-section .hero-title-grid .title-column:last-child .multi-line-titles h1,
+.vision-dark-section .hero-title-grid .title-column:last-child .multi-line-titles .h1 {
+  text-align: right;
+}
+
+.about-cta-final {
+  background: var(--bg);
+  padding: 9vh 5vw 8vh;
+  position: relative; z-index: 10; overflow: hidden;
+  /* FIX PRINCIPAL: suprascrie height-ul inline din JS */
+  height: auto !important;
+}
+.about-cta-final::before {
+  content: '';
+  position: absolute; top: 0; left: 5vw; right: 5vw; height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(212,102,60,0.2) 20%, rgba(212,102,60,0.2) 80%, transparent 100%);
+}
+.about-cta-final-inner {
+  max-width: 1300px; margin: 0 auto 6vh;
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: end; gap: 3rem;
+  position: relative; z-index: 1;
+}
+.about-cta-final-title {
+  font-size: var(--h1-size) !important;
+  font-weight: 400; line-height: 0.95; color: var(--text2);
+  letter-spacing: -0.03em; max-width: 100%; word-break: break-word;
+  font-family: 'Playfair Display', serif;
+}
+.about-cta-final-title em {
+  background: linear-gradient(105deg, #d4663c 0%, #ea580c 45%, #c9a96e 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  font-style: italic;
+}
+.about-cta-final-right {
+  display: flex; flex-direction: column; align-items: flex-end;
+  gap: 1.5rem; flex-shrink: 0; padding-bottom: 0.5rem; max-width: 300px;
+}
+.about-cta-final-sub {
+  font-family: 'DM Sans', sans-serif; font-size: 13px; line-height: 1.75;
+  color: var(--text2); text-align: right; margin: 0;
+}
+.about-cta-final-btns { display: flex; gap: 1rem; align-items: center; }
+.about-cta-btn-primary {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+  letter-spacing: 0.14em; text-decoration: none; color: #fff;
+  background: linear-gradient(105deg, #7c2d12 0%, #ea580c 50%, #fb923c 100%);
+  padding: 0.65rem 1.25rem; border-radius: 6px;
+  box-shadow: 0 4px 20px rgba(212, 102, 60, 0.3);
+  transition: opacity 0.25s ease, box-shadow 0.25s ease; white-space: nowrap;
+}
+.about-cta-btn-primary:hover { opacity: 0.88; box-shadow: 0 8px 32px rgba(212, 102, 60, 0.4); }
+
+.about-cta-final-stats {
+  max-width: 1300px; 
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  padding: 10vh 0 !important;
+  gap: 2rem;
+  border-top: 1px solid rgba(28, 16, 9, 0.08); padding-top: 5vh;
+}
+.about-cta-stat {
+  background: var(--c-dark);
+  padding: 2.5rem;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 102, 60, 0.22);
+  box-shadow: 0 4px 20px rgba(212, 102, 60, 0.3);
+  box-sizing: border-box;
+}
+
+/* Exact same gradients + aspect as .founder-stat-item (mapped 1:1 to the 3 cards) */
+.about-cta-final-stats .about-cta-stat:nth-child(1) {
+  background: radial-gradient(
+    ellipse 70% 60% at 5% 55%,
+    rgba(28, 16, 9, 0.767) 0%,
+    rgba(28, 16, 9, 0.911) 60%,
+    #1c1009 100%
+  );
+}
+.about-cta-final-stats .about-cta-stat:nth-child(2) {
+  background: radial-gradient(
+    ellipse 80% 60% at 15% 95%,
+    rgba(28, 16, 9, 0.767) 0%,
+    rgba(28, 16, 9, 0.911) 60%,
+    #1c1009 100%
+  );
+  backdrop-filter: blur(60px) saturate(9);
+  -webkit-backdrop-filter: blur(60px) saturate(9);
+}
+.about-cta-final-stats .about-cta-stat:nth-child(3) {
+  background: radial-gradient(
+    ellipse 80% 60% at 90% 10%,
+    rgba(28, 16, 9, 0.74) 0%,
+    rgba(28, 16, 9, 0.801) 42%,
+    #1c1009 100%
+  );
+  backdrop-filter: blur(60px) saturate(9);
+  -webkit-backdrop-filter: blur(60px) saturate(9);
+}
+
+.about-cta-stat-value {
+  display: block;
+  font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4vw, 4.5rem);
+  font-weight: 400; letter-spacing: -0.03em; line-height: 1; margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #852b0d 0%, #f0722f 50%, #fb923c 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.about-cta-stat-label {
+  display: block; font-family: 'DM Sans', sans-serif;
+  font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(250, 247, 243, 0.7); margin-bottom: 0.75rem;
+}
+.about-cta-stat-desc {
+  font-family: 'DM Sans', sans-serif; font-size: 12px; line-height: 1.5;
+  color: rgba(250, 247, 243, 0.8); margin: 0;
+}
+
+/* Small gradient icons after stat values */
+.about-cta-stat-value,
+.founder-stat-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-value-icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  flex-shrink: 0;
+}
+
+.stat-value-icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: baseline;
+  flex-shrink: 0;
+}
+
+.gradient-star {
+  background: linear-gradient(135deg, #852b0d 0%, #f0722f 50%, #fb923c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  vertical-align: baseline;
+  line-height: 1;
+}
+
+
+@media (max-width: 1024px) {
+  .about-cta-final-inner { gap: 2rem; }
+  .about-cta-final-right { max-width: 240px; }
+  .about-cta-stat { padding: 2rem; }
+}
+@media (max-width: 768px) {
+  .about-cta-final { padding: 7vh 1.5rem 6vh; }
+  .about-cta-final::before { left: 1.5rem; right: 1.5rem; }
+  .about-cta-final-inner { grid-template-columns: 1fr; gap: 2.5rem; margin-bottom: 4vh; }
+  .about-cta-final-title { font-size: clamp(2.4rem, 8vw, 4rem) !important; line-height: 1 !important; }
+  .about-cta-final-right { max-width: 100%; align-items: flex-start; }
+  .about-cta-final-sub { text-align: left; }
+  .about-cta-btn-primary { width: 100%; justify-content: center; }
+  .about-cta-final-stats { grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-top: 4vh; }
+  /* FIX: padding absolut identic pe toate 3 carduri */
+  .about-cta-stat { padding: 1.25rem; border-radius: 12px; }
+}
+@media (max-width: 560px) {
+  .about-cta-final { padding: 6vh 1.25rem 5vh; }
+  .about-cta-final-stats { grid-template-columns: 1fr; gap: 0.75rem; padding-top: 3vh; }
+  /* FIX: padding identic pe fiecare card stivuit */
+  .about-cta-stat { padding: 1.5rem !important; border-radius: 12px; border: 1px solid rgba(212, 102, 60, 0.15) !important; }
+  .about-cta-stat-value { font-size: clamp(2rem, 10vw, 3rem); }
+}
+@media (max-width: 480px) {
+  .about-cta-final-title { font-size: clamp(2rem, 10vw, 3rem) !important; hyphens: auto; }
+}
+@media (max-width: 360px) {
+  .about-cta-final-title { font-size: 1.9rem !important; }
+  .about-cta-btn-primary { font-size: 13px; padding: 0.6rem 1rem; }
+  .about-cta-stat { padding: 1.25rem !important; }
+}

@@ -1,0 +1,654 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+:root {
+  --bg: #f1ded2;
+  --text: #f56d1e;
+  --text2: #000;
+  --project: #b0b0b0;
+  --project-text: #d87236;
+  --title-font-family: 'Playfair Display', serif;
+  --title-font-size: clamp(2.4rem, 8vw, 9rem);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html.lenis,
+html.lenis * {
+  scroll-behavior: auto !important;
+}
+html.lenis {
+  height: auto !important;
+  overflow: visible !important;
+}
+/* Asigură-te că body nu are overflow hidden */
+body {
+  height: auto !important;
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg) !important;
+}
+
+.transition-overlay {
+  background: #d87236;  
+  opacity: 0.95;        
+}
+.cohere-overlay {
+  transform-origin: bottom;  
+}
+/* animated grains/noise overlay */
+.page-transition-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #d87236;     
+  opacity: 0.9;              
+  z-index: 9999;
+  pointer-events: none;    
+}  
+@keyframes bg-animation {
+  0% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(-5%, -5%);
+  }
+  20% {
+    transform: translate(-10%, 5%);
+  }
+  30% {
+    transform: translate(5%, -10%);
+  }
+  40% {
+    transform: translate(-5%, 15%);
+  }
+  50% {
+    transform: translate(-10%, 5%);
+  }
+  60% {
+    transform: translate(15%, 0);
+  }
+  70% {
+    transform: translate(0, 10%);
+  }
+  80% {
+    transform: translate(-15%, 0);
+  }
+  90% {
+    transform: translate(10%, 5%);
+  }
+  100% {
+    transform: translate(5%, 0);
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+}
+.gradient-text {
+  background: linear-gradient(90deg, #662009 0%, #863013 30% , #831304 60%, #fb923c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+  line-height: inherit;
+}
+h1 {
+  font-size: var(--title-font-size);
+  line-height: 0.82 !important;
+  letter-spacing: -5px;
+  font-family: var(--title-font-family);
+}
+.h1 {
+  font-size: var(--title-font-size);
+  line-height: 0.82 !important;
+  letter-spacing: -5px;
+}
+
+/* Shared title style for all AnimatedH1 / AnimatedH1MultiLine components */
+.page-title {
+  font-family: var(--title-font-family) !important;
+  font-size: var(--title-font-size) !important;
+  line-height: 1.05;
+  margin: 0;
+}
+/* Wrapper-ul general pentru multi-line */
+.multi-line-titles {
+  line-height: 0.82;
+}
+/* Fiecare linie wrapper – pentru control fin */
+.line-wrapper {
+  margin-top: 0;  /* default, override în inline style */
+}
+/* Dacă descenderii se taie urât (ex: g,j,p,q,y,ț) */
+.line-wrapper + .line-wrapper {
+  margin-top: -0.65rem !important;  /* fallback dacă inline nu merge */
+}
+/* Mobile – mărește puțin spațiul ca să nu se suprapună haotic */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 4.8rem;  /* sau calc(6.5rem * 0.7) */
+    line-height: 0.85;
+  }
+  .line-wrapper + .line-wrapper {
+    margin-top: -1.2rem !important;
+  }
+}
+h2 {
+  font-size: 3.375rem;
+  line-height: 0.85;
+  letter-spacing: -3px;
+  background: linear-gradient(-90deg, #852b0d 0%, #f0722f 30%, #831304 60%, #fb923c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.h3 {
+  font-size: 3.375rem;
+  line-height: 0.85;
+  letter-spacing: -3px;
+    background: linear-gradient(90deg, #7c2d12 0%, #ea580c 30%, #f97316 60%, #df8943 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+h3 {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+p {
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+}
+
+a {
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.75rem;
+}
+#secondary-h3{
+  font-family: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+}
+
+h1,
+h2,
+h3,
+p,
+a {
+  position: relative;
+  color: var(--text);
+}
+
+
+
+.news-img img{
+  border-radius: 8px !important;
+}
+.location-img  img{
+  border-radius: 8px;
+}
+.hero-imgs img {
+    border-radius: 8px;
+}
+
+
+/* ──────────────────────────────────────────────────────────────
+   MASK GRADIENT CLASSES - pentru tranziții armonioase cu #f1ded2
+   ────────────────────────────────────────────────────────────── */
+
+/* ============================================================
+   CLASA PRINCIPALĂ - se aplică pe footer
+   ============================================================ */
+.mask-gradient-wave {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-cases, #1a0e0a);
+  width: 100%;
+  /* Asigură că nu există spațiu gol sus */
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* ============================================================
+   STRATUL DE FUNDAL CU MASK - ascunde linia de tranziție
+   ============================================================ */
+.mask-gradient-wave .bg-mask-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--bg-cases, #1a0e0a);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.01) 1%,
+    rgba(0, 0, 0, 0.02) 3%,
+    rgba(0, 0, 0, 0.05) 6%,
+    rgba(0, 0, 0, 0.10) 10%,
+    rgba(0, 0, 0, 0.18) 16%,
+    rgba(0, 0, 0, 0.28) 24%,
+    rgba(0, 0, 0, 0.40) 34%,
+    rgba(0, 0, 0, 0.55) 44%,
+    black 52%,
+    black 48%,
+    rgba(0, 0, 0, 0.55) 56%,
+    rgba(0, 0, 0, 0.40) 66%,
+    rgba(0, 0, 0, 0.28) 76%,
+    rgba(0, 0, 0, 0.18) 84%,
+    rgba(0, 0, 0, 0.10) 90%,
+    rgba(0, 0, 0, 0.05) 94%,
+    rgba(0, 0, 0, 0.02) 97%,
+    rgba(0, 0, 0, 0.01) 99%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.01) 1%,
+    rgba(0, 0, 0, 0.02) 3%,
+    rgba(0, 0, 0, 0.05) 6%,
+    rgba(0, 0, 0, 0.10) 10%,
+    rgba(0, 0, 0, 0.18) 16%,
+    rgba(0, 0, 0, 0.28) 24%,
+    rgba(0, 0, 0, 0.40) 34%,
+    rgba(0, 0, 0, 0.55) 44%,
+    black 52%,
+    black 48%,
+    rgba(0, 0, 0, 0.55) 56%,
+    rgba(0, 0, 0, 0.40) 66%,
+    rgba(0, 0, 0, 0.28) 76%,
+    rgba(0, 0, 0, 0.18) 84%,
+    rgba(0, 0, 0, 0.10) 90%,
+    rgba(0, 0, 0, 0.05) 94%,
+    rgba(0, 0, 0, 0.02) 97%,
+    rgba(0, 0, 0, 0.01) 99%,
+    transparent 100%
+  );
+}
+
+/* ============================================================
+   BLEND TOP - tranziție EXTINSĂ de la #f1ded2 la culoarea închisă
+   ============================================================ */
+.mask-gradient-wave .blend-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 400px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    #f1ded2 0%,
+    #f1ded2 3%,
+    rgba(241, 222, 210, 0.97) 6%,
+    rgba(241, 222, 210, 0.92) 10%,
+    rgba(241, 222, 210, 0.85) 16%,
+    rgba(241, 222, 210, 0.75) 22%,
+    rgba(241, 222, 210, 0.62) 30%,
+    rgba(241, 222, 210, 0.48) 38%,
+    rgba(241, 222, 210, 0.35) 46%,
+    rgba(241, 222, 210, 0.24) 54%,
+    rgba(241, 222, 210, 0.15) 62%,
+    rgba(241, 222, 210, 0.09) 72%,
+    rgba(241, 222, 210, 0.05) 82%,
+    rgba(241, 222, 210, 0.02) 92%,
+    transparent 100%
+  );
+}
+
+/* ============================================================
+   BLEND BOTTOM - tranziție EXTINSĂ de la culoarea închisă la #f1ded2
+   ============================================================ */
+.mask-gradient-wave .blend-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 400px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    #f1ded2 0%,
+    #f1ded2 3%,
+    rgba(241, 222, 210, 0.97) 6%,
+    rgba(241, 222, 210, 0.92) 10%,
+    rgba(241, 222, 210, 0.85) 16%,
+    rgba(241, 222, 210, 0.75) 22%,
+    rgba(241, 222, 210, 0.62) 30%,
+    rgba(241, 222, 210, 0.48) 38%,
+    rgba(241, 222, 210, 0.35) 46%,
+    rgba(241, 222, 210, 0.24) 54%,
+    rgba(241, 222, 210, 0.15) 62%,
+    rgba(241, 222, 210, 0.09) 72%,
+    rgba(241, 222, 210, 0.05) 82%,
+    rgba(241, 222, 210, 0.02) 92%,
+    transparent 100%
+  );
+}
+
+/* ============================================================
+   CONȚINUT - totul deasupra fundalului
+   ============================================================ */
+.mask-gradient-wave .content {
+  position: relative;
+  z-index: 1;
+  /* Asigură că nu există spațiu gol sus */
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   STILURI EXISTENTE FOOTER
+   ────────────────────────────────────────────────────────────── */
+
+/* Mesajul de programare SUS - eliminăm orice spațiu la început */
+.footer-message {
+  background: rgba(255, 252, 245, 0.03);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  border-bottom: 0.5px solid rgba(255, 252, 245, 0.06);
+  position: relative;
+  z-index: 1;
+  margin-top: 0;
+  padding-top: 2.5rem;
+}
+
+.footer-message-text {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: rgba(20, 20, 20, 0.904);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Restul stilurilor footer-ului tău */
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3rem 4rem;
+  gap: 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-row-top {
+  border-bottom: 0.5px solid rgba(255, 252, 245, 0.06);
+  padding-top: 1.5rem;
+}
+
+.footer-row-bottom {
+  padding: 1rem 4rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  flex: 1;
+}
+
+.footer-links a {
+  color: rgba(255, 252, 245, 0.6);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #fffcf5;
+}
+
+.footer-cta {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.foot-hook {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.6rem, 2.5vw, 2.8rem);
+  font-weight: 400;
+  color: #fffcf5;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.footer-buttons-same-width {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-same-width {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  min-width: 200px;
+  flex: 1;
+}
+
+.btn-online {
+  background: linear-gradient(-90deg, #7c2d12 0%, #ea580c 35%, #f97316 65%, #fb923c 100%);
+  color: #fffcf5;
+  border: none;
+}
+
+.btn-online:hover {
+  transform: scale(1.02);
+  opacity: 0.88;
+}
+
+.btn-phone {
+  background: transparent;
+  color: #fffcf5;
+  border: 0.5px solid rgba(255, 252, 245, 0.2);
+}
+
+.btn-phone:hover {
+  background: rgba(255, 252, 245, 0.05);
+  border-color: rgba(255, 252, 245, 0.4);
+}
+
+.btn-whatsapp {
+  background: #25d366;
+  color: #fff;
+  border: none;
+}
+
+.btn-whatsapp:hover {
+  transform: scale(1.02);
+  opacity: 0.9;
+}
+
+.footer-map-container {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.footer-map {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.footer-outro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.footer-outro-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.footer-outro-content h1 {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 400;
+  color: rgba(255, 252, 245, 0.6);
+  margin: 0;
+  letter-spacing: 0.05em;
+}
+
+.footer-outro-content span {
+  font-size: 0.75rem;
+  color: rgba(255, 252, 245, 0.3);
+  letter-spacing: 0.03em;
+}
+
+.whatsapp-link {
+  color: #25d366 !important;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .footer-row {
+    flex-direction: column;
+    padding: 2rem;
+    gap: 2rem;
+  }
+  
+  .footer-row-bottom {
+    padding: 1.5rem 2rem;
+  }
+  
+  .footer-buttons-same-width {
+    flex-direction: column;
+  }
+  
+  .btn-same-width {
+    min-width: unset;
+    width: 100%;
+  }
+  
+  .footer-outro-content {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-message {
+    padding: 1.5rem 1rem;
+  }
+  
+  .footer-message-text {
+    font-size: 1rem;
+  }
+  
+  .footer-row {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 900px) {
+  html {
+    overflow-x: hidden;
+  }
+  h1 {
+    font-size: 4rem;
+    line-height: 0.85;
+    letter-spacing: -2.5px;
+  }
+
+  h2 {
+    font-size: 2rem;
+    letter-spacing: -1.5px;
+  }
+}
+
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 40px;
+  }
+}
+
+/* Cookie Banner Styling */
+.cookie-banner {
+  background: rgba(28, 16, 9, 0.705) !important;
+  backdrop-filter: blur(60px) saturate(9) !important;
+  -webkit-backdrop-filter: blur(60px) saturate(9) !important;
+  border: 1px solid rgba(212, 102, 60, 0.22) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35), 0 2px 8px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.04) !important;
+  color: #fffcf5 !important;
+  font-size: 1.05rem !important;
+  line-height: 1.55 !important;
+  width: min(820px, 92vw) !important;
+  bottom: 16px !important;
+  position: fixed !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 9999 !important;
+}
+
+.cookie-modal-content {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+.cookie-modal-content::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, and Opera */
+}
+
+/* Transparent scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}

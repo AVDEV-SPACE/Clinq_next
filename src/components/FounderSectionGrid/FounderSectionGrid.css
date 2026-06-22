@@ -1,0 +1,281 @@
+/* ═══════════════════════════════════════════════════════════════════
+   3. DOCTOR / FOUNDER (EDITORIAL WARM CREAM LAYOUT)
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Containerele pentru scroll-ul sticky */
+.founder-scroll-wrapper {
+  position: relative;
+  height: 400vh;
+  background-color: #f7f4ee; /* Warm Cream din imagine */
+}
+
+.founder-sticky-window {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+}
+
+.founder-section {
+  width: 100%;
+  max-width: 1400px;
+  height: 85vh;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Canvasul interior stil revistă */
+.founder-canvas {
+  width: 100%;
+  height: 100%;
+  background-color: #fcfbfa; /* Fundalul curat din card */
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Editorial Top Header */
+.founder-editorial-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.editorial-tag {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  tracking-spacing: 0.15em;
+  letter-spacing: 0.2em;
+  color: #8c8a85;
+}
+
+.editorial-agency {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: right;
+  color: #1a1a1a;
+  font-weight: 500;
+}
+
+/* Grid asimetric central */
+.founder-container {
+  display: grid;
+  grid-template-columns: 1.2fr 4fr 2.3fr; /* Raport optim pentru cele 3 coloane */
+  gap: 3.5rem;
+  align-items: center;
+  width: 100%;
+  margin: auto 0;
+}
+
+/* Titluri rafinate fără gradient */
+.founder-title-wrapper {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.founder-title-line h1 {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-size: clamp(2rem, 3.2vw, 3.5rem) !important;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #121212;
+  letter-spacing: -0.01em;
+}
+
+/* Text & paragrafe */
+.founder-content-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding-right: 2rem;
+}
+
+.founder-quote p {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: #2b2b2b;
+  margin: 0;
+  font-style: italic;
+}
+
+.founder-description p {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #66635f;
+  margin: 0;
+}
+
+/* Butonul minimalist negru */
+.editorial-btn {
+  background: #1a1a1a;
+  color: #ffffff;
+  border: none;
+  border-radius: 0;
+  padding: 0.8rem 1.8rem;
+  font-family: -apple-system, sans-serif;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.editorial-btn:hover {
+  background: #3a3a3a;
+}
+
+/* Imagini structură */
+.founder-image-wrapper {
+  width: 100%;
+  overflow: hidden;
+  background-color: #f0ede6;
+}
+
+.aspect-secondary {
+  aspect-ratio: 3/4;
+}
+
+.aspect-main {
+  aspect-ratio: 4/5;
+  max-width: 340px;
+  margin-left: auto;
+}
+
+.founder-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.02) brightness(0.98);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   FOUNDER STATS (Restilizat tip grid orizontal curat, jos)
+   ═══════════════════════════════════════════════════════════════════ */
+.founder-stats {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  width: 100%;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding-top: 1.5rem;
+  margin: 0;
+}
+
+.founder-stat-item {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 1rem 2rem 1rem 0; /* Padding discret pe dreapta pentru spațiere la expansiune */
+}
+
+/* Exact same base as .choose-us-card + radial transition (ellipse 80% 60% at 50% -10%)
+   Darkest shade starts a bit higher than the middle
+*/
+.founder-stat-item:nth-child(1) {
+  background: radial-gradient(
+    ellipse 80% 60% at 50% -10%,
+    rgba(28, 16, 9, 0.705) 0%,
+    rgba(28, 16, 9, 0.705) 38%,
+    #120a06 100%
+  );
+}
+.founder-stat-item:nth-child(2) {
+  background: radial-gradient(
+    ellipse 80% 60% at 50% -10%,
+    rgba(28, 16, 9, 0.705) 0%,
+    rgba(28, 16, 9, 0.705) 40%,
+    #0f0805 100%
+  );
+}
+.founder-stat-item:nth-child(3) {
+  background: radial-gradient(
+    ellipse 80% 60% at 50% -10%,
+    rgba(28, 16, 9, 0.705) 0%,
+    rgba(28, 16, 9, 0.705) 42%,
+    #120a06 100%
+  );
+}
+
+/* Eliminat fundaluri, umbre sau borduri rotunjite */
+.founder-stat-item:hover {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.founder-stat-value {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 2.5vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  color: #121212; /* Text simplu, elegant, fără gradient */
+}
+
+.founder-stat-label {
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #8c8a85;
+}
+
+/* Responsive logic */
+@media (max-width: 1024px) {
+  .founder-container {
+    gap: 1.5rem;
+  }
+  .col-left {
+    display: none; /* Ascundem imaginea mică pe ecrane medii/mici */
+  }
+  .founder-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .founder-sticky-window {
+    padding: 1rem;
+  }
+  .founder-canvas {
+    padding: 1.5rem;
+    height: auto;
+    max-height: none;
+    overflow-y: auto;
+  }
+  .founder-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .aspect-main {
+    max-width: 100%;
+    aspect-ratio: 4/3;
+  }
+  .founder-stats {
+    flex-wrap: wrap !important;
+    gap: 1rem;
+  }
+  .founder-stat-item {
+    flex-basis: calc(50% - 1rem) !important;
+    opacity: 1 !important; /* Dezactivăm animația pe mobil pentru lizibilitate */
+  }
+}

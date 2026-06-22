@@ -1,0 +1,147 @@
+/* ═══════════════════════════════════════════════════════════════════
+   3. DOCTOR / FOUNDER
+   ═══════════════════════════════════════════════════════════════════ */
+.founder-section {
+  padding: 6rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  background-color: var(--bg);
+}
+.founder-title-wrapper { margin-bottom: 1rem; }
+.founder-title-line1 {
+  overflow: hidden;
+  margin: 0; padding: 0;
+  font-size: var(--h1-size) !important;
+  font-weight: 700;
+  background: linear-gradient(-90deg, #852b0d 0%, #f0722f 30%, #831304 60%, #fb923c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+}
+.founder-container {
+  display: grid;
+  grid-template-columns: 1.5fr 2.5fr;
+  gap: 4rem;
+  align-items: center;
+}
+.founder-image-col { position: relative; }
+.founder-image-wrapper { position: relative; width: 100%; aspect-ratio: 1/1; overflow: hidden; }
+.founder-image-wrapper img { width: 100%; height: 100%; object-fit: cover; border-radius: 0.5rem; }
+.founder-content-col { display: flex; flex-direction: column; gap: 1.5rem; }
+.founder-quote p { font-size: 1.1rem; line-height: 1.6; color: #333; margin: 0; font-style: italic; }
+.founder-description p { font-size: 1rem; line-height: 1.6; color: #444; margin: 0; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   3. DOCTOR — founder-stats restyled identic cu about-cta-stat
+   ═══════════════════════════════════════════════════════════════════ */
+.founder-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border-top: none;
+  border-bottom: none;
+}
+
+.founder-stat-item {
+  background: var(--c-dark);
+  padding: 2.5rem;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 102, 60, 0.15);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;   /* aliniat stânga ca în CTA */
+  text-align: left;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Exact same base as .choose-us-card + radial transition (ellipse 80% 60% at 50% -10%)
+   Darkest shade starts a bit higher than the middle
+*/
+.founder-stats > div:nth-child(1) {
+  background: radial-gradient(
+    ellipse 80% 60% at 50% -10%,
+    rgba(28, 16, 9, 0.705) 0%,
+    rgba(28, 16, 9, 0.705) 38%,
+    #120a06 100%
+  );
+}
+.founder-stats > div:nth-child(3) {
+  background: radial-gradient(
+    ellipse 80% 60% at 50% -10%,
+    rgba(28, 16, 9, 0.705) 0%,
+    rgba(28, 16, 9, 0.705) 40%,
+    #0f0805 100%
+  );
+}
+.founder-stats > div:nth-child(5) {
+  background: radial-gradient(
+    ellipse 80% 60% at 50% -10%,
+    rgba(28, 16, 9, 0.705) 0%,
+    rgba(28, 16, 9, 0.705) 42%,
+    #120a06 100%
+  );
+}
+
+.founder-stat-item:hover {
+  border-color: rgba(212, 102, 60, 0.4);
+  box-shadow: 0 8px 30px rgba(28, 16, 8, 0.25);
+}
+
+.founder-stat-value {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 4vw, 4.5rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #852b0d 0%, #f0722f 50%, #fb923c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.founder-stat-label {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(250, 247, 243, 0.7);
+  margin-bottom: 0;   /* fără desc în founder, deci fără margin extra */
+}
+
+/* divider-ul nu mai e necesar — ascuns */
+.founder-stat-divider {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .founder-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .founder-stat-item {
+    padding: 1.25rem;
+    border-radius: 12px;
+  }
+  .founder-stat-value {
+    font-size: clamp(1.6rem, 6vw, 2.5rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .founder-stats {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .founder-stat-item {
+    padding: 1.5rem !important;
+  }
+}
