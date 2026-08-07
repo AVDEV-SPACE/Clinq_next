@@ -194,7 +194,7 @@
 .article-grid-item {
   position: relative;
   min-height: 380px;
-  border-radius: 28px;
+  border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 25px 60px rgba(0,0,0,0.15);
   background: var(--bg-subtle);
@@ -283,7 +283,7 @@
 @media (max-width: 480px) {
   .article-grid-item {
     aspect-ratio: 3 / 2;
-    border-radius: 20px;
+    border-radius: 8px;
   }
 }
 

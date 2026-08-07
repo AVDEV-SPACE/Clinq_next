@@ -39,7 +39,7 @@ const Navbar = () => {
       {/* NAVBAR PILL DEFAULT */}
       <nav className="navbar">
         <Link href="/" className="navbar-logo" onClick={() => setMenuOpen(false)}>
-          Marinescu
+          Deental
         </Link>
 
         <div className="navbar-right">
@@ -79,6 +79,7 @@ const Navbar = () => {
               { href: '/Despre-noi', label: 'Despre Noi' },
               { href: '/articole', label: 'Articole' },
               { href: '/Prog-custom', label: 'Programare' },
+              { href: '/contact', label: 'Contact' },
             ].map(({ href, label }, i) => (
               <a
                 key={href}

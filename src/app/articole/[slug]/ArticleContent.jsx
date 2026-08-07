@@ -184,7 +184,7 @@ const ParallaxImage = ({ src, alt, index = 0 }) => {
     >
       <motion.div
         className="parallax-image-wrapper"
-        style={{ y, position: 'relative' }}
+        style={{ y }}
       >
         <Image src={src} alt={alt} fill style={{ objectFit: 'cover' }} />
       </motion.div>

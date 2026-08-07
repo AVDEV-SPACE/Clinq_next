@@ -10,15 +10,10 @@ import Footer from "@/components/Footer";
 import { articles } from "@/components/Articole/articles/data/articles";
 import "@/components/Articole/articlepage.css";
 
-// ===============================================
-// ANIMATED TEXT COMPONENTS - FIXED WITH useInView
-// ===============================================
-
-// Component for animated text reveal
 const AnimatedText = ({ children, delay = 0 }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  
+
   return (
     <motion.div
       ref={ref}
@@ -31,11 +26,10 @@ const AnimatedText = ({ children, delay = 0 }) => {
   );
 };
 
-// Component for animated paragraphs (text descriptiv)
 const AnimatedParagraph = ({ children, delay = 0 }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  
+
   return (
     <motion.p
       ref={ref}
@@ -49,12 +43,11 @@ const AnimatedParagraph = ({ children, delay = 0 }) => {
   );
 };
 
-// Component for animated headings
 const AnimatedHeading = ({ children, level = 2, delay = 0 }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const Tag = `h${level}`;
-  
+
   return (
     <motion.div
       ref={ref}
@@ -68,13 +61,10 @@ const AnimatedHeading = ({ children, level = 2, delay = 0 }) => {
   );
 };
 
-// ===============================================
-// PARALLAX IMAGE COMPONENT - FIXED WITH SCALE ANIMATION
-// ===============================================
 const ParallaxImage = ({ src, alt, speed = -0.10 }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-150px" });
-  
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
@@ -93,22 +83,19 @@ const ParallaxImage = ({ src, alt, speed = -0.10 }) => {
         ease: [0.15, 0.56, 0.35, 0.94],
       }}
     >
-      <motion.div className="parallax-image-wrapper" style={{ y, position: 'relative' }}>
+      <motion.div className="parallax-image-wrapper" style={{ y }}>
         <Image src={src} alt={alt} fill style={{ objectFit: 'cover' }} />
       </motion.div>
     </motion.div>
   );
 };
 
-// ===============================================
-// ANIMATED HERO TITLE - FONT MARE + ANIMAȚIE
-// ===============================================
 const AnimatedHeroTitle = ({ title }) => {
   const splitTextIntoLines = (text) => {
     const words = text.split(' ');
     const lines = [];
     let currentLine = [];
-    
+
     words.forEach((word, index) => {
       currentLine.push(word);
       if (currentLine.length >= 4 || index === words.length - 1) {
@@ -116,7 +103,7 @@ const AnimatedHeroTitle = ({ title }) => {
         currentLine = [];
       }
     });
-    
+
     return lines;
   };
 
@@ -131,11 +118,11 @@ const AnimatedHeroTitle = ({ title }) => {
   return (
     <div className="hero-title-wrapper">
       {lines.map((line, lineIndex) => (
-        <div 
-          key={lineIndex} 
+        <div
+          key={lineIndex}
           className="hero-title-line"
-          style={{ 
-            overflow: 'hidden', 
+          style={{
+            overflow: 'hidden',
             position: 'relative',
             display: 'block'
           }}
@@ -144,12 +131,12 @@ const AnimatedHeroTitle = ({ title }) => {
             className="h1 gradient-text"
             initial={{ y: "100%" }}
             animate={isVisible ? { y: 0 } : { y: "100%" }}
-            transition={{ 
-              duration: 1.2, 
-              delay: 0.2 + (lineIndex * 0.15), 
+            transition={{
+              duration: 1.2,
+              delay: 0.2 + (lineIndex * 0.15),
               ease: [0.83, 0, 0.17, 1],
             }}
-            style={{ 
+            style={{
               display: 'inline-block',
               position: 'relative',
               zIndex: 1,
@@ -165,12 +152,6 @@ const AnimatedHeroTitle = ({ title }) => {
   );
 };
 
-// ===============================================
-// ANIMATED SUBTITLE - ANIMAȚIE
-// ===============================================
-// ===============================================
-// ANIMATED SUBTITLE - ANIMAȚIE CU CLIP PROTECTAT
-// ===============================================
 const AnimatedSubtitle = ({ subtitle }) => {
   const [isVisible, setIsVisible] = useState(false);
 
@@ -180,31 +161,29 @@ const AnimatedSubtitle = ({ subtitle }) => {
   }, []);
 
   return (
-    <div 
+    <div
       className="subtitle-wrapper"
-      style={{ 
-        overflow: 'hidden', 
+      style={{
+        overflow: 'hidden',
         marginTop: '1rem',
         position: 'relative',
         display: 'block',
-        // Adaugă o bordura invizibilă pentru a forța clip-ul
         border: '1px solid transparent'
       }}
     >
       <motion.div
         className="subtitle-container"
-        initial={{ y: "120%" }} // Puțin mai mult pentru siguranță
+        initial={{ y: "120%" }}
         animate={isVisible ? { y: 0 } : { y: "120%" }}
-        transition={{ 
-          duration: 1.2, 
-          delay: 0.8, 
-          ease: [0.83, 0, 0.17, 1] 
+        transition={{
+          duration: 1.2,
+          delay: 0.8,
+          ease: [0.83, 0, 0.17, 1]
         }}
-        style={{ 
+        style={{
           position: 'relative',
           display: 'inline-block',
           willChange: 'transform',
-          // Asigură-te că textul nu depășește containerul
           width: '100%'
         }}
       >
@@ -214,80 +193,77 @@ const AnimatedSubtitle = ({ subtitle }) => {
   );
 };
 
-// ===============================================
-// FUNCTIONS FOR ARTICLE DATA
-// ===============================================
 const getArticleImages = (id) => {
   const images = {
-    1: [
-      { src: "/assets/services4.png", alt: "Design digital al zâmbetului" },
-      { src: "/assets/patient3.jfif", alt: "Fațete ceramice premium" },
-      { src: "/assets/happy-patient2.jpg", alt: "Rezultat final estetică dentară" },
-      { src: "/assets/salon2.jfif", alt: "Cabinet stomatologie estetică" }
+    9: [
+      { src: "/assets/services4.webp", alt: "Design digital al zâmbetului" },
+      { src: "/assets/patient3.webp", alt: "Fațete ceramice premium" },
+      { src: "/assets/happy-patient2.webp", alt: "Rezultat final estetică dentară" },
+      { src: "/assets/salon2.webp", alt: "Cabinet stomatologie estetică" }
     ],
-    2: [
-      { src: "/assets/salon2.jfif", alt: "Cabinet modern albire dentară" },
+    10: [
+      { src: "/assets/salon2.webp", alt: "Cabinet modern albire dentară" },
       { src: "/assets/patient.avif", alt: "Pacient zâmbind după albire" },
       { src: "/assets/dental_patient.avif", alt: "Sistem ZOOM! profesional" },
-      { src: "/assets/happy-patient2.jpg", alt: "Rezultat albire profesională" }
+      { src: "/assets/happy-patient2.webp", alt: "Rezultat albire profesională" }
     ],
-    3: [
+    11: [
       { src: "/assets/salon1.jfif", alt: "Tehnologie implantologie dentară" },
-      { src: "/assets/services4.png", alt: "Implanturi Straumann și Megagen" },
-      { src: "/assets/patient3.jfif", alt: "Rezultat implant dentar" },
+      { src: "/assets/services4.webp", alt: "Implanturi Straumann și Megagen" },
+      { src: "/assets/patient3.webp", alt: "Rezultat implant dentar" },
       { src: "/assets/patient.avif", alt: "Pacient după implant" }
     ],
-    4: [
-      { src: "/assets/happy-patient2.jpg", alt: "Fațete E-max aplicare" },
+    12: [
+      { src: "/assets/happy-patient2.webp", alt: "Fațete E-max aplicare" },
       { src: "/assets/patient.avif", alt: "Transformare completă cu fațete" },
-      { src: "/assets/salon2.jfif", alt: "Cabinet estetică dentară" },
-      { src: "/assets/services4.png", alt: "Fațete ceramice premium" }
+      { src: "/assets/salon2.webp", alt: "Cabinet estetică dentară" },
+      { src: "/assets/services4.webp", alt: "Fațete ceramice premium" }
     ],
     5: [
-      { src: "/assets/services4.png", alt: "Gutiere Invisalign transparente" },
-      { src: "/assets/patient3.jfif", alt: "Tratament ortodontic invizibil" },
+      { src: "/assets/services4.webp", alt: "Gutiere Invisalign transparente" },
+      { src: "/assets/patient3.webp", alt: "Tratament ortodontic invizibil" },
       { src: "/assets/dental_patient.avif", alt: "Rezultat Invisalign final" },
       { src: "/assets/salon1.jfif", alt: "Cabinet ortodonție modernă" }
     ],
     6: [
       { src: "/assets/salon1.jfif", alt: "Laser dentar Waterlase" },
       { src: "/assets/patient.avif", alt: "Tratament parodontită" },
-      { src: "/assets/happy-patient2.jpg", alt: "Gingii sănătoase după tratament" },
-      { src: "/assets/services4.png", alt: "Tehnologie laser dentară" }
+      { src: "/assets/happy-patient2.webp", alt: "Gingii sănătoase după tratament" },
+      { src: "/assets/services4.webp", alt: "Tehnologie laser dentară" }
     ],
     7: [
       { src: "/assets/dental_patient.avif", alt: "Copil periaj preventiv" },
-      { src: "/assets/salon2.jfif", alt: "Cabinet prevenție dentară" },
-      { src: "/assets/patient3.jfif", alt: "Control dentar regulat" },
-      { src: "/assets/happy-patient2.jpg", alt: "Familie la dentist" }
+      { src: "/assets/salon2.webp", alt: "Cabinet prevenție dentară" },
+      { src: "/assets/patient3.webp", alt: "Control dentar regulat" },
+      { src: "/assets/happy-patient2.webp", alt: "Familie la dentist" }
     ],
     8: [
-      { src: "/assets/services4.png", alt: "Radiografie digitală panoramică" },
+      { src: "/assets/services4.webp", alt: "Radiografie digitală panoramică" },
       { src: "/assets/salon1.jfif", alt: "CBCT 3D tehnologie" },
       { src: "/assets/patient.avif", alt: "Diagnostic precis radiologie" },
       { src: "/assets/dental_patient.avif", alt: "Echipament radiologie modernă" }
     ],
-    9: [
-      { src: "/assets/happy-patient2.jpg", alt: "Copil fericit la dentist" },
-      { src: "/assets/salon2.jfif", alt: "Cabinet pedodonție modern" },
-      { src: "/assets/patient3.jfif", alt: "Tratament preventiv copii" },
+    1: [
+      { src: "/assets/happy-patient2.webp", alt: "Copil fericit la dentist" },
+      { src: "/assets/salon2.webp", alt: "Cabinet pedodonție modern" },
+      { src: "/assets/patient3.webp", alt: "Tratament preventiv copii" },
       { src: "/assets/patient.avif", alt: "Stomatologie pediatrică" }
     ],
-    10: [
+    2: [
       { src: "/assets/patient.avif", alt: "Coroană zirconiu montare" },
-      { src: "/assets/services4.png", alt: "Laborator CAD-CAM" },
+      { src: "/assets/services4.webp", alt: "Laborator CAD-CAM" },
       { src: "/assets/dental_patient.avif", alt: "Rezultat coroană ceramică" },
       { src: "/assets/salon1.jfif", alt: "Tehnologie protetică dentară" }
     ],
-    11: [
+    3: [
       { src: "/assets/salon1.jfif", alt: "Mediu relaxant cabinet" },
-      { src: "/assets/happy-patient2.jpg", alt: "Pacient fără frică dentist" },
-      { src: "/assets/patient3.jfif", alt: "Anestezie modernă nedureroasă" },
-      { src: "/assets/services4.png", alt: "Tehnologie confort pacient" }
+      { src: "/assets/happy-patient2.webp", alt: "Pacient fără frică dentist" },
+      { src: "/assets/patient3.webp", alt: "Anestezie modernă nedureroasă" },
+      { src: "/assets/services4.webp", alt: "Tehnologie confort pacient" }
     ],
-    12: [
-      { src: "/assets/services4.png", alt: "Scaner intraoral 3Shape" },
-      { src: "/assets/salon2.jfif", alt: "Tehnologie digitală avansată" },
+    4: [
+      { src: "/assets/services4.webp", alt: "Scaner intraoral 3Shape" },
+      { src: "/assets/salon2.webp", alt: "Tehnologie digitală avansată" },
       { src: "/assets/patient.avif", alt: "Design CAD-CAM precis" },
       { src: "/assets/dental_patient.avif", alt: "Stomatologie digitală" }
     ]
@@ -295,24 +271,18 @@ const getArticleImages = (id) => {
 
   return images[id] || [
     { src: "/assets/patient.avif", alt: "Pacient zâmbind" },
-    { src: "/assets/happy-patient2.jpg", alt: "Rezultat tratament" },
-    { src: "/assets/salon2.jfif", alt: "Cabinet modern" },
-    { src: "/assets/services4.png", alt: "Tehnologie avansată" }
+    { src: "/assets/happy-patient2.webp", alt: "Rezultat tratament" },
+    { src: "/assets/salon2.webp", alt: "Cabinet modern" },
+    { src: "/assets/services4.webp", alt: "Tehnologie avansată" }
   ];
 };
 
-// ===============================================
-// ARTICLE CONTENT COMPONENTS - FIXED
-// ===============================================
-
-// Component for article date
 const ArticleDate = ({ date }) => (
   <AnimatedText delay={0}>
     <p className="article-date">{date}</p>
   </AnimatedText>
 );
 
-// Component for intro text
 const ArticleIntro = ({ text }) => (
   <div style={{ marginBottom: '2.5rem' }}>
     <AnimatedParagraph delay={0.1}>
@@ -321,7 +291,6 @@ const ArticleIntro = ({ text }) => (
   </div>
 );
 
-// Component for article section (heading + paragraph)
 const ArticleSection = ({ title, content, delay = 0 }) => (
   <div style={{ marginBottom: '2.5rem' }}>
     <AnimatedHeading level={2} delay={delay}>
@@ -335,17 +304,14 @@ const ArticleSection = ({ title, content, delay = 0 }) => (
   </div>
 );
 
-// ===============================================
-// ANIMATED IMAGE ROWS - FIXED
-// ===============================================
 const AnimatedImageRow = ({ images, speed, className }) => {
   return (
     <div className={`article-images-row ${className}`}>
       {images.map((img, index) => (
-        <ParallaxImage 
-          key={index} 
-          src={img.src} 
-          alt={img.alt} 
+        <ParallaxImage
+          key={index}
+          src={img.src}
+          alt={img.alt}
           speed={speed}
         />
       ))}
@@ -353,14 +319,11 @@ const AnimatedImageRow = ({ images, speed, className }) => {
   );
 };
 
-// ===============================================
-// MAIN PAGE COMPONENT
-// ===============================================
 const ArticlePage = () => {
   const params = useParams();
   const slug = params.slug;
   const [isPageLoaded, setIsPageLoaded] = useState(false);
-  
+
   const article = articles.find((a) => a.slug === slug);
 
   useEffect(() => {
@@ -389,10 +352,9 @@ const ArticlePage = () => {
   const firstRowImages = articleImages.slice(0, 2);
   const secondRowImages = articleImages.slice(2, 4);
 
-  // Get article sections for ALL articles
   const getArticleSections = (id) => {
     const sections = {
-      1: {
+      9: {
         date: "10 Ianuarie 2025",
         intro: "Stomatologia estetică a devenit în 2025 cea mai căutată ramură a medicinei dentare, iar pacienții nu mai acceptă compromisuri când vine vorba de zâmbet. La  Dental Baia Mare combinăm cele mai avansate tehnologii digitale cu experiența medicilor specialiști pentru a oferi transformări complete: fațete ceramice, coroane integral ceramice, albire profesională și implanturi premium – toate personalizate 100% după anatomia și dorințele fiecărui pacient.",
         sections: [
@@ -414,7 +376,7 @@ const ArticlePage = () => {
           }
         ]
       },
-      2: {
+      10: {
         date: "15 Februarie 2025",
         intro: "Albirea profesională a dinților este în 2025 cea mai rapidă și eficientă metodă de a obține un zâmbet strălucitor, fără a compromise sănătatea smalțului. Tehnologiile moderne au eliminat complet riscurile de sensibilitate, iar rezultatele sunt vizibile imediat și perfect uniforme. La Dental folosim exclusiv sisteme premium validate clinic de mii de pacienți mulțumiți.",
         sections: [
@@ -432,7 +394,7 @@ const ArticlePage = () => {
           }
         ]
       },
-      3: {
+      11: {
         date: "8 Martie 2025",
         intro: "Implanturile dentare reprezintă în 2025 singura soluție completă și definitivă pentru înlocuirea dinților lipsă, restaurând atât rădăcina, cât și coroana cu funcționalitate și estetică identică dinților naturali. Datorită tehnologiei digitale și materialelor premium, procedura a devenit rapidă, predictibilă și complet nedureroasă pentru pacient.",
         sections: [
@@ -454,7 +416,7 @@ const ArticlePage = () => {
           }
         ]
       },
-      4: {
+      12: {
         date: "23 Aprilie 2025",
         intro: "Fațetele dentare sunt în 2025 cea mai populară soluție estetică pentru un zâmbet perfect, corectând instantaneu forma, culoarea și micile defecte de aliniere. Pacienții aleg între fațete ceramice (E-max, zirconiu) și fațete din compozit – fiecare cu avantaje clare în funcție de buget, durabilitate și complexitatea cazului.",
         sections: [
@@ -564,7 +526,7 @@ const ArticlePage = () => {
           }
         ]
       },
-      9: {
+      1: {
         date: "30 Septembrie 2025",
         intro: "Stomatologia pediatrică modernă nu mai are nimic în comun cu experiențele traumatizante din trecut. La Dental transformăm complet vizita la dentist pentru copii într-o experiență plăcută, relaxantă și chiar distractivă. Scopul nostru este să creăm amintiri pozitive, astfel încât cei mici să vină cu drag la controale toată viața.",
         sections: [
@@ -586,7 +548,7 @@ const ArticlePage = () => {
           }
         ]
       },
-      10: {
+      2: {
         date: "22 Octombrie 2025",
         intro: "Coroanele integral ceramice oferă în 2025 cea mai naturală și rezistentă soluție pentru dinții devitalizați, fracturați sau grav distruși. Aspectul este identic cu dinții naturali, iar durabilitatea depășește 20 de ani cu o igienă corectă.",
         sections: [
@@ -608,7 +570,7 @@ const ArticlePage = () => {
           }
         ]
       },
-      11: {
+      3: {
         date: "17 Noiembrie 2025",
         intro: "Frica de dentist este în 2025 doar un mit depășit. Tehnologia și tehnicile moderne au eliminat aproape complet durerea din stomatologie, iar tratamentele se fac în confort total, similar unei vizite la spa.",
         sections: [
@@ -630,7 +592,7 @@ const ArticlePage = () => {
           }
         ]
       },
-      12: {
+      4: {
         date: "5 Decembrie 2025",
         intro: "Stomatologia digitală este prezentul și viitorul medicinei dentare. La Dental lucrăm 100% digital – de la diagnostic până la lucrarea finală – pentru precizie maximă, timp redus și confort total al pacientului.",
         sections: [
@@ -670,7 +632,6 @@ const ArticlePage = () => {
     <>
       <Navbar />
 
-      {/* HERO SECTION */}
       <div className="article-hero">
         <div className="section-hero">
           {isPageLoaded && (
@@ -682,27 +643,21 @@ const ArticlePage = () => {
         </div>
       </div>
 
-      {/* PRIMUL RÂND DE IMAGINI (după hero) - ANIMAT CU SCALE */}
       <AnimatedImageRow images={firstRowImages} speed={-0.35} className="first-row" />
 
-      {/* CONTENT SECTION - TOATE ELEMENTELE ANIMATE CU useInView */}
       <article className="article-content">
         <div className="article-wrapper">
-          {/* Data articolului - animată */}
           <ArticleDate date={articleData.date} />
-          
-          {/* Introducere - animată */}
+
           <ArticleIntro text={articleData.intro} />
-          
-          {/* Prima secțiune cu titlu și paragraf - ambele animate */}
-          <ArticleSection 
+
+          <ArticleSection
             title={firstSection.title}
             content={firstSection.content}
             delay={0}
           />
 
-          {/* A doua secțiune cu titlu și paragraf - ambele animate */}
-          <ArticleSection 
+          <ArticleSection
             title={secondSection.title}
             content={secondSection.content}
             delay={0}
@@ -710,14 +665,12 @@ const ArticlePage = () => {
         </div>
       </article>
 
-      {/* AL DOILEA RÂND DE IMAGINI - ANIMAT CU SCALE */}
       <AnimatedImageRow images={secondRowImages} speed={-0.28} className="second-row" />
 
-      {/* RESTUL SECȚIUNILOR - TOATE ANIMATE CU useInView */}
       <article className="article-content">
         <div className="article-wrapper">
           {remainingSections.map((section, index) => (
-            <ArticleSection 
+            <ArticleSection
               key={index}
               title={section.title}
               content={section.content}
@@ -727,7 +680,6 @@ const ArticlePage = () => {
         </div>
       </article>
 
-      {/* BACK TO ARTICLES - ANIMAT */}
       <div className="back-to-articles">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

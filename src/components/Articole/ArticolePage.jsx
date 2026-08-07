@@ -2,6 +2,7 @@
 'use client'
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useParams, Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { articles } from "./articles/data/articles";
@@ -23,8 +24,8 @@ const ParallaxImage = ({ src, alt, speed = -0.10 }) => {
 
   return (
     <div className="article-grid-item" ref={ref}>
-      <motion.div className="parallax-image-wrapper" style={{ y }}>
-        <img src={src} alt={alt} loading="lazy" />
+      <motion.div className="parallax-image-wrapper" style={{ y, position: 'relative', width: '100%', height: '100%' }}>
+        <Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
       </motion.div>
     </div>
   );

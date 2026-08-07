@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useCallback } from "react";
+import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 
 const AnimatedTitle = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) => {
@@ -139,10 +140,13 @@ export default function FounderSection() {
 
             {/* IMAGE */}
             <div style={{ position: "relative", overflow: "hidden" }}>
-              <img
-                src="/assets/doctor.jpg"
+              <Image
+                src="/assets/happy-patient2.webp"
                 alt="Dr. Marinescu Dan"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                fill
+                sizes="(max-width: 768px) 100vw, 45vw"
+                priority
+                style={{ objectFit: "cover" }}
               />
               <span style={{
                 position: "absolute", top: "1.5rem", left: "1.5rem",

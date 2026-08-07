@@ -96,43 +96,44 @@ const UsVision = () => {
       const stickyWrapper = stickyWrapperRef.current;
       const container = containerRef.current;
       const section = sectionRef.current;
-      
+
+      if (!stickyWrapper || !container || !section) return;
+
       // Obține dimensiunile
       const containerRect = container.getBoundingClientRect();
       const wrapperRect = stickyWrapper.getBoundingClientRect();
       const sectionRect = section.getBoundingClientRect();
-      
+
       // Poziția inițială relativă la secțiune
       const initialOffset = wrapperRect.top - sectionRect.top;
       // Distanța maximă = înălțimea containerului - înălțimea wrapper-ului - padding-bottom dorit (7em = 112px)
       const maxDistance = containerRect.height - wrapperRect.height - 112; // 112px = 7rem
-      
+
       // ScrollTrigger pentru efectul sticky
-      ScrollTrigger.create({
+      // Tipat explicit ca ScrollTrigger.Vars pentru a evita eroarea TS
+      // "Object literal may only specify known properties, and 'onComplete'
+      // does not exist in type 'StaticVars'" — cauzată de inferența greșită
+      // de tip pe proprietatea `end` (funcție care întoarce string).
+      const stConfig: ScrollTrigger.Vars = {
         trigger: section,
         start: "top top",
         end: () => `+=${maxDistance + initialOffset}`,
         onUpdate: (self) => {
           const progress = self.progress;
           let yOffset = progress * maxDistance;
-          
+
           // Limitează offset-ul la maxim
           yOffset = Math.min(Math.max(yOffset, 0), maxDistance);
-          
+
           // Aplică transform
           gsap.set(stickyWrapper, {
             y: yOffset,
             position: 'relative'
           });
-        },
-        onComplete: () => {
-          // La final, păstrează poziția finală cu padding-bottom
-          gsap.set(stickyWrapper, {
-            y: maxDistance,
-            position: 'relative'
-          });
         }
-      });
+      };
+
+      ScrollTrigger.create(stConfig);
 
       // Cards stagger reveal
       cardRefs.current.forEach((card, i) => {
@@ -158,15 +159,15 @@ const UsVision = () => {
   }
 
   return (
-    <section ref={sectionRef} id="valori" className="vision-section-padding mask-gradient-wave" 
+    <section ref={sectionRef} id="valori" className="vision-section-padding mask-gradient-wave"
     style={{ background: 'var(--c-dark)', position: 'relative', overflow: 'visible' }}
     >
       {/* Straturile de fundal */}
       <div className="bg-mask-layer" />
       <div className="blend-bottom" />
-      
+
       <div ref={containerRef} className="vision-section-container" style={{ position: 'relative', zIndex: 10, paddingBottom: '7em' }}>
-        
+
         {/* Label with wipe effect */}
         <div style={{ position: 'relative', display: 'inline-block', overflow: 'hidden', marginBottom: '40px' }}>
           <span style={{
@@ -189,15 +190,15 @@ const UsVision = () => {
           <section className="about-subhero">
             <AnimatedText delay={0.3}>
               <h2>
-                La Dental, ne dedicăm exclusiv excelenței în stomatologie. 
-                Fiecare tratament este personalizat, realizat cu tehnologii de ultimă generație 
-                și materiale premium, pentru a-ți oferi nu doar un zâmbet perfect, 
+                La Dental, ne dedicăm exclusiv excelenței în stomatologie.
+                Fiecare tratament este personalizat, realizat cu tehnologii de ultimă generație
+                și materiale premium, pentru a-ți oferi nu doar un zâmbet perfect,
                 ci și încredere deplină în sănătatea și estetica dentară.
               </h2>
             </AnimatedText>
           </section>
         </div>
-        
+
         {/* Outer: flex row — cards left */}
         <div className="vision-outer">
           <div className="vision-cards-col">

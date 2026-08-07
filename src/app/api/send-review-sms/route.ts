@@ -9,7 +9,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabaseClient';
+import { sql } from '@/lib/db';
 import twilio from 'twilio';
 import sgMail from '@sendgrid/mail';
 
@@ -32,6 +32,25 @@ if (SENDGRID_API_KEY) {
 // Link-uri
 const REVIEW_LINK = process.env.CLINIC_REVIEW_LINK || `https://search.google.com/local/writereview?placeid=ChIJNxs6dpPdN0cRA9MzECpheQs`;
 const GOOGLE_REVIEW_URL = `https://search.google.com/local/writereview?placeid=ChIJNxs6dpPdN0cRA9MzECpheQs`;
+
+type PendingReview = {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  service: string;
+  sent: boolean;
+  failed_attempts: number | null;
+  review_scheduled_for: string;
+};
+
+// Verificare runtime a env vars Neon — nu blocăm build-ul, dar
+// oprim execuția clar dacă cineva apelează endpoint-ul fără config corect.
+function assertDbEnv() {
+  if (!process.env.DATABASE_URL) {
+    throw new Error('Lipsește DATABASE_URL în variabilele de mediu.');
+  }
+}
 
 function getReviewEmailHTML(name: string, service: string) {
   return `
@@ -79,8 +98,9 @@ function getReviewEmailHTML(name: string, service: string) {
   `;
 }
 
-async function sendReviewSMS(review: any) {
-  const message = `Buna ${name}! Ne-ar bucura mult un review sincer despre vizita ta la Dentaal: ${REVIEW_LINK} Multumim!`;
+async function sendReviewSMS(review: PendingReview) {
+  // FIX: era `name` (variabilă nedefinită) — trebuie `review.name`
+  const message = `Buna ${review.name}! Ne-ar bucura mult un review sincer despre vizita ta la Dentaal: ${REVIEW_LINK} Multumim!`;
 
   const formattedPhone = review.phone.startsWith('+') 
     ? review.phone 
@@ -95,7 +115,7 @@ async function sendReviewSMS(review: any) {
   return sms;
 }
 
-async function sendReviewEmail(review: any) {
+async function sendReviewEmail(review: PendingReview) {
   await sgMail.send({
     to: review.email,
     from: { email: SENDGRID_FROM_EMAIL, name: ' Dental' },
@@ -106,14 +126,21 @@ async function sendReviewEmail(review: any) {
 
 export async function POST(request: NextRequest) {
   console.log('🚀 API /send-reviews apelat la:', new Date().toISOString());
-  
+
+  try {
+    assertDbEnv();
+  } catch (err: any) {
+    console.error('Config error:', err.message);
+    return NextResponse.json({ error: err.message }, { status: 500 });
+  }
+
   try {
     // 1. Verifică autentificarea (permise request-uri de la Vercel Cron)
     const authHeader = request.headers.get('authorization');
     const userAgent = request.headers.get('user-agent');
-    
+
     const isVercelCron = userAgent?.toLowerCase().includes('vercel');
-    
+
     console.log('📋 Request info:', {
       userAgent,
       hasAuth: !!authHeader,
@@ -131,20 +158,13 @@ export async function POST(request: NextRequest) {
     // 2. Găsește toate review-urile care trebuie trimise
     const now = new Date().toISOString();
     console.log('🔍 Căutare review-uri până la:', now);
-    
-    const { data: pendingReviews, error: fetchError } = await supabase
-      .from('pending_reviews')
-      .select('*')
-      .eq('sent', false)
-      .lte('review_scheduled_for', now);  // ✅ FIX: folosește coloana corectă!
 
-    if (fetchError) {
-      console.error('❌ Fetch error:', fetchError);
-      return NextResponse.json({ 
-        error: fetchError.message,
-        details: 'Eroare la citirea din baza de date'
-      }, { status: 500 });
-    }
+    const pendingReviews = (await sql`
+      SELECT *
+      FROM pending_reviews
+      WHERE sent = false
+        AND review_scheduled_for <= ${now}
+    `) as PendingReview[];
 
     console.log(`📊 Review-uri găsite: ${pendingReviews?.length || 0}`);
 
@@ -166,7 +186,7 @@ export async function POST(request: NextRequest) {
     // 3. Trimite review-uri pentru fiecare programare
     for (const review of pendingReviews) {
       console.log(`\n🔄 Procesare review pentru: ${review.name} (${review.email})`);
-      
+
       let smsOk = false;
       let emailOk = false;
 
@@ -195,32 +215,29 @@ export async function POST(request: NextRequest) {
       // 4. Update status în baza de date
       if (smsOk || emailOk) {
         // Dacă cel puțin unul a mers, marchează ca trimis
-        const updateResult = await supabase
-          .from('pending_reviews')
-          .update({ 
-            sent: true,
-            sms_sent: smsOk,
-            email_sent: emailOk,
-            sent_at: new Date().toISOString()
-          })
-          .eq('id', review.id);
-
-        if (updateResult.error) {
-          console.error(`❌ Eroare update pentru ID ${review.id}:`, updateResult.error);
-        } else {
+        try {
+          await sql`
+            UPDATE pending_reviews
+            SET sent = true,
+                sms_sent = ${smsOk},
+                email_sent = ${emailOk},
+                sent_at = ${new Date().toISOString()}
+            WHERE id = ${review.id}
+          `;
           console.log(`✅ Status actualizat pentru ID ${review.id}`);
+        } catch (updateErr: any) {
+          console.error(`❌ Eroare update pentru ID ${review.id}:`, updateErr.message);
         }
       } else {
         // Ambele au eșuat, actualizează failed_attempts
         const failedAttempts = (review.failed_attempts || 0) + 1;
-        await supabase
-          .from('pending_reviews')
-          .update({ 
-            failed_attempts: failedAttempts,
-            last_error: 'Both SMS and Email failed'
-          })
-          .eq('id', review.id);
-        
+        await sql`
+          UPDATE pending_reviews
+          SET failed_attempts = ${failedAttempts},
+              last_error = 'Both SMS and Email failed'
+          WHERE id = ${review.id}
+        `;
+
         console.log(`⚠️ Ambele canale eșuate pentru ID ${review.id}, încercări: ${failedAttempts}`);
       }
     }
@@ -238,7 +255,7 @@ export async function POST(request: NextRequest) {
     };
 
     console.log('\n📊 REZULTAT FINAL:', finalStats);
-    
+
     return NextResponse.json(finalStats);
 
   } catch (error: any) {
@@ -253,30 +270,38 @@ export async function POST(request: NextRequest) {
 
 // GET pentru testare manuală și debugging
 export async function GET() {
-  const now = new Date().toISOString();
-  
-  console.log('🔍 GET request - verificare review-uri pending');
-  
-  const { data: pending, error } = await supabase
-    .from('pending_reviews')
-    .select('*')
-    .eq('sent', false)
-    .lte('review_scheduled_for', now);
+  try {
+    assertDbEnv();
+  } catch (err: any) {
+    console.error('Config error:', err.message);
+    return NextResponse.json({ error: err.message }, { status: 500 });
+  }
 
-  if (error) {
+  const now = new Date().toISOString();
+
+  console.log('🔍 GET request - verificare review-uri pending');
+
+  try {
+    const pending = await sql`
+      SELECT *
+      FROM pending_reviews
+      WHERE sent = false
+        AND review_scheduled_for <= ${now}
+    `;
+
+    const response = { 
+      pending: pending || [],
+      count: pending?.length || 0,
+      current_time: now,
+      message: 'Use POST with proper authentication to send reviews',
+      note: 'Vercel Cron poate apela POST fără autentificare'
+    };
+
+    console.log('📊 GET response:', response);
+
+    return NextResponse.json(response);
+  } catch (error: any) {
     console.error('❌ Eroare GET:', error);
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
-
-  const response = { 
-    pending: pending || [],
-    count: pending?.length || 0,
-    current_time: now,
-    message: 'Use POST with proper authentication to send reviews',
-    note: 'Vercel Cron poate apela POST fără autentificare'
-  };
-
-  console.log('📊 GET response:', response);
-  
-  return NextResponse.json(response);
 }

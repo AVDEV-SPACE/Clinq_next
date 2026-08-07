@@ -3,6 +3,7 @@
 
 import React, { useRef, useEffect, useState } from "react";
 import { motion, useInView } from "framer-motion";
+import Image from "next/image";
 import "./Servici.css";
 import Navbar from "../Navbar";
 import Footer from "../Footer";
@@ -43,7 +44,7 @@ const ProjectItem = ({ to, imgSrc, title, subtitle, index, delay = 0 }) => {
           <p className="project-year">/2025</p>
         </div>
         <div className="project-link-img">
-          <img src={imgSrc} alt={title} />
+          <Image src={imgSrc} alt={title} fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
         </div>
       </div>
 

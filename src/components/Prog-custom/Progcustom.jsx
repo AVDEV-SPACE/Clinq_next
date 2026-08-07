@@ -3,6 +3,7 @@
 
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { motion, useInView } from 'framer-motion';
+import Image from 'next/image';
 import "./prog-custom.css";
 import Navbar from "../Navbar";
 import Footer from "../Footer";
@@ -192,44 +193,56 @@ const Progcustom = () => {
 
         {/* ── SIDEBAR STÂNGA ── */}
         <aside className="booking-sidebar">
-          <div>
-            <h3 className="booking-sidebar-title">
-              Zâmbetul tău<br />
-              merită <em>îngrijire</em>
-            </h3>
+          <div className="booking-sidebar-visual" aria-hidden="true">
+            <Image
+              src="/assets/happy-patient.webp"
+              alt=""
+              fill
+              style={{ objectFit: 'cover' }}
+              sizes="(max-width: 1024px) 100vw, 40vw"
+            />
           </div>
 
-          <p className="booking-sidebar-desc">
-            Completează formularul si vom confirma în secunde programrea. 
-            Sigur, Eficient — 24/7 online.
-          </p>
+          <div className="booking-sidebar-content">
+            <div>
+              <h3 className="booking-sidebar-title">
+                Zâmbetul tău<br />
+                merită <em>îngrijire</em>
+              </h3>
+            </div>
 
-          <div className="booking-sidebar-features">
-            {[
-              ["Programare online simplă", "→"],
-              ["Confirmare prin email & SMS", "→"],
-              ["Anulare cu 24h în avans", "→"],
-              ["Echipă de 8 specialiști", "→"],
-            ].map(([text, icon]) => (
-              <div className="booking-feature" key={text}>
-                <span>{text}</span>
-                <span className="booking-feature-icon">{icon}</span>
-              </div>
-            ))}
-          </div>
+            <p className="booking-sidebar-desc">
+              Completează formularul si vom confirma în secunde programrea.
+              Sigur, Eficient — 24/7 online.
+            </p>
 
-          <div className="booking-schedule">
-            <p className="booking-schedule-title">Program cabinet</p>
-            {[
-              ["Luni & Miercuri", "14:00 – 19:00"],
-              ["Marți / Joi / Vineri", "09:00 – 13:00"],
-              ["Sâmbătă & Duminică", "Închis"],
-            ].map(([day, hours]) => (
-              <div className="booking-schedule-row" key={day}>
-                <span>{day}</span>
-                <span>{hours}</span>
-              </div>
-            ))}
+            <div className="booking-sidebar-features">
+              {[
+                ["Programare online simplă", "→"],
+                ["Confirmare prin email & SMS", "→"],
+                ["Anulare cu 24h în avans", "→"],
+                ["Echipă de 8 specialiști", "→"],
+              ].map(([text, icon]) => (
+                <div className="booking-feature" key={text}>
+                  <span>{text}</span>
+                  <span className="booking-feature-icon">{icon}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="booking-schedule">
+              <p className="booking-schedule-title">Program cabinet</p>
+              {[
+                ["Luni & Miercuri", "14:00 – 19:00"],
+                ["Marți / Joi / Vineri", "09:00 – 13:00"],
+                ["Sâmbătă & Duminică", "Închis"],
+              ].map(([day, hours]) => (
+                <div className="booking-schedule-row" key={day}>
+                  <span>{day}</span>
+                  <span>{hours}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </aside>
 

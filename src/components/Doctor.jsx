@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 
 // ─── AnimatedH1 ───────────────────────────────────────────────────────────────
@@ -101,15 +102,15 @@ export default function FounderSection() {
             animate={isImgInView ? { scale: 1, opacity: 1 } : {}}
             transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
           >
-            <img
-              src="/assets/doctor.jpg"
+            <Image
+              src="/assets/happy-patient2.webp"
               alt="Dr. Marinescu Dan"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              priority
               style={{
-                width: "100%",
-                height: "100%",
                 objectFit: "cover",
                 objectPosition: "center top",
-                display: "block",
               }}
             />
             {/* subtil gradient bottom */}

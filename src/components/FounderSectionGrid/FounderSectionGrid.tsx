@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useCallback } from "react";
+import Image from "next/image";
 import { motion, useInView } from 'framer-motion';
 import './FounderSectionGrid.css'
 
@@ -141,7 +142,7 @@ export default function FounderSectionGrid() {
               {/* Imaginea 1 (Stânga - secundară) */}
               <div className="founder-image-col col-left">
                 <div className="founder-image-wrapper aspect-secondary">
-                  <img src="/assets/clinic_detail.jpg" alt="Cabinet Detaliu" />
+                  <Image src="/assets/salon.webp" alt="Cabinet Detaliu" fill sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: 'cover' }} />
                 </div>
               </div>
 
@@ -182,7 +183,7 @@ export default function FounderSectionGrid() {
               {/* Imaginea 2 (Dreapta - principală) */}
               <div className="founder-image-col col-right">
                 <div className="founder-image-wrapper aspect-main">
-                  <img src="/assets/doctor.jpg" alt="Dr. Marinescu Dan" />
+                  <Image src="/assets/happy-patient2.webp" alt="Dr. Marinescu Dan" fill sizes="(max-width: 768px) 100vw, 33vw" priority style={{ objectFit: 'cover' }} />
                 </div>
               </div>
 

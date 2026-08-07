@@ -1,6 +1,7 @@
 'use client'
 import React, { useRef, useEffect, useState } from 'react';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
+import Image from 'next/image';
 import './about.css';
 import Footer from '../Footer';
 import Navbar from '../Navbar';
@@ -18,7 +19,7 @@ import FounderSectionGrid2 from '../FounderSectionGrid2/FounderSectionGrid2';
 const ParallaxImage = ({ src, alt = "", delay = 0 }: { src: string; alt?: string; delay?: number }) => {
   const ref = useRef(null);
   const [mounted, setMounted] = useState(false);
-  
+
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [-60, 60]);
 
@@ -27,12 +28,9 @@ const ParallaxImage = ({ src, alt = "", delay = 0 }: { src: string; alt?: string
   }, []);
 
   return (
-    <div ref={ref} className="overflow-hidden hero-imgs" style={{ width: '100%', height: '100%' }}>
-      <motion.img
+    <div ref={ref} className="overflow-hidden hero-imgs" style={{ width: '100%', height: '100%', position: 'relative' }}>
+      <motion.div
         key={mounted ? 'mounted' : 'unmounted'}
-        src={src}
-        alt={alt}
-        loading="eager"
         initial={{ scale: 1.05, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 1.2, ease: [0.25, 0.46, 0.45, 0.94], delay }}
@@ -40,11 +38,22 @@ const ParallaxImage = ({ src, alt = "", delay = 0 }: { src: string; alt?: string
           y,
           width: '100%',
           height: '120%',
-          objectFit: 'cover',
-          objectPosition: 'center',
-          display: 'block',
+          position: 'absolute',
+          inset: 0,
         }}
-      />
+      >
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          priority={delay < 0.3}
+          style={{
+            objectFit: 'cover',
+            objectPosition: 'center',
+          }}
+        />
+      </motion.div>
     </div>
   );
 };
@@ -60,8 +69,9 @@ const ScaleImage = ({ src, alt = "", className = "" }: { src: string; alt?: stri
       initial={{ scale: 0.95, opacity: 0 }}
       animate={isInView ? { scale: 1, opacity: 1 } : { scale: 0.95, opacity: 0 }}
       transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
+      style={{ position: 'relative', width: '100%', height: '100%' }}
     >
-      <img src={src} alt={alt} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+      <Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
     </motion.div>
   );
 };
@@ -197,14 +207,14 @@ const reviewsData = [
 ];
 
 const cazuri = [
-  { name: "Restaurare dentară completă", tags: "coroane E-max + fațete ceramice", year: "2025", image: "/assets/salon.avif" },
-  { name: "Implant cu încărcare imediată", tags: "implant premium cu încărcare imediată + coroană provizorie", year: "2025", image: "/assets/patient3.jfif" },
-  { name: "Albire profesională ZOOM!", tags: "albire cu laser + kit de menținere acasă", year: "2025", image: "/assets/happy-patient.webp" },
-  { name: "Tratament de canal microscopic", tags: "endodonție microscopică + reconstrucție", year: "2024", image: "/assets/salon1.jfif" },
-  { name: "Fațete dentare premium E-max", tags: "6 fațete pentru zâmbet hollywoodian", year: "2025", image: "/assets/salon2.jfif" },
-  { name: "Detartraj + Air Flow complet", tags: "igienizare profesională completă", year: "2024", image: "/assets/salon3.jpg" },
-  { name: "Tratament parodontoză cu laser", tags: "terapie parodontală Waterlase", year: "2025", image: "/assets/doctor.jpg" },
-  { name: "Reabilitare orală totală All-on-6", tags: "implanturi + proteze zirconiu", year: "2025", image: "/assets/happy-patient2.jpg" },
+  { name: "Restaurare dentară completă", tags: "coroane E-max + fațete ceramice", year: "2025", image: "/assets/salon.webp" },
+  { name: "Implant cu încărcare imediată", tags: "implant premium cu încărcare imediată + coroană provizorie", year: "2025", image: "/assets/patient3.webp" },
+  { name: "Albire profesională ZOOM!", tags: "albire cu laser + kit de menținere", year: "2025", image: "/assets/happy-patient.webp" },
+  { name: "Tratament de canal microscopic", tags: "endodonție microscopică + reconstrucție", year: "2024", image: "/assets/salon2.webp" },
+  { name: "Fațete dentare premium E-max", tags: "6 fațete pentru zâmbet hollywoodian", year: "2025", image: "/assets/salon2.webp" },
+  { name: "Detartraj + Air Flow complet", tags: "igienizare profesională completă", year: "2024", image: "/assets/salon2.webp" },
+  { name: "Tratament parodontoză cu laser", tags: "terapie parodontală Waterlase", year: "2025", image: "/assets/happy-patient2.webp" },
+  { name: "Reabilitare orală totală All-on-6", tags: "implanturi + proteze zirconiu", year: "2025", image: "/assets/happy-patient2.webp" },
 ];
 
 // Helper function to get initials for avatar
@@ -333,7 +343,7 @@ const About = () => {
           </div>
           <div className="study-shots">
             <div className="study-shot">
-              <ParallaxImage src="/assets/services4.png" alt="Tratamente" delay={0.25} />
+              <ParallaxImage src="/assets/services4.webp" alt="Tratamente" delay={0.25} />
             </div>
             <div className="study-shot">
               <ParallaxImage src="/assets/happy-patient2.jpg" alt="Pacient fericit" delay={0.4} />
@@ -421,7 +431,7 @@ const About = () => {
 
           <div className="founder-image-col">
             <div className="founder-image-wrapper">
-              <img src="/assets/Marinescu-cabinet.png" alt="Dr. Marinescu Dan" />
+              <Image src="/assets/happy-patient2.webp" alt="Pacient fericit — Deental" fill sizes="(max-width: 768px) 100vw, 50vw" priority style={{ objectFit: 'cover' }} />
             </div>
           </div>
 
@@ -430,7 +440,7 @@ const About = () => {
             <div className="founder-title-wrapper">
               <div className="founder-title-line1">
                 <AnimatedH1 delay={0.2}>
-                  <span style={{ fontSize: '4rem', display: 'inline-block' }}>Dr. Marinescu Dan</span>
+                  <span className="founder-name">Tehnologie premium</span>
                 </AnimatedH1>
               </div>
             </div>
@@ -441,53 +451,55 @@ const About = () => {
               <p>Dr. Marinescu este membru al Academiei Europene de Estetică Dentară și a tratat peste 5.000 de pacienți, specializându-se în cazuri complexe de reabilitare orală.</p>
             </div>
 
-            <div className="founder-stats">
-              <div className="founder-stat-item">
-                <span className="founder-stat-value">
-                  5000+
-                  <span className="stat-value-icon-wrapper">
-                    <svg viewBox="0 0 24 24" fill="none" className="stat-value-icon">
-                      <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="url(#stat-grad4)" strokeWidth="2" strokeLinecap="round"/>
-                      <circle cx="9" cy="7" r="4" stroke="url(#stat-grad4)" strokeWidth="2"/>
-                      <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="url(#stat-grad4)" strokeWidth="2" strokeLinecap="round"/>
-                      <defs>
-                        <linearGradient id="stat-grad4" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-                          <stop stopColor="#852b0d"/><stop offset="0.5" stopColor="#f0722f"/><stop offset="1" stopColor="#fb923c"/>
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                  </span>
+          </div>
+
+          <div className="founder-stats">
+            <div className="founder-stat-item">
+              <span className="founder-stat-value">
+                5000+
+                <span className="stat-value-icon-wrapper">
+                  <svg viewBox="0 0 24 24" fill="none" className="stat-value-icon">
+                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="url(#stat-grad4)" strokeWidth="2" strokeLinecap="round"/>
+                    <circle cx="9" cy="7" r="4" stroke="url(#stat-grad4)" strokeWidth="2"/>
+                    <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="url(#stat-grad4)" strokeWidth="2" strokeLinecap="round"/>
+                    <defs>
+                      <linearGradient id="stat-grad4" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                        <stop stopColor="#852b0d"/><stop offset="0.5" stopColor="#f0722f"/><stop offset="1" stopColor="#fb923c"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
                 </span>
-                <span className="founder-stat-label">Pacienți Fericiți</span>
-              </div>
-              <div className="founder-stat-divider" />
-               <div className="founder-stat-item">
-                 <span className="founder-stat-value">
-                   8
-                   <span className="stat-value-icon-wrapper">
-                     <svg viewBox="0 0 24 24" fill="none" className="stat-value-icon">
-                       <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#stat-grad5)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                       <path d="M2 17L12 22L22 17" stroke="url(#stat-grad5)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                       <defs>
-                         <linearGradient id="stat-grad5" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-                           <stop stopColor="#852b0d"/><stop offset="0.5" stopColor="#f0722f"/><stop offset="1" stopColor="#fb923c"/>
-                         </linearGradient>
-                       </defs>
-                     </svg>
-                   </span>
-                 </span>
-                 <span className="founder-stat-label">Specialități medicale</span>
-               </div>
-               <div className="founder-stat-divider" />
-                <div className="founder-stat-item">
-                  <span className="founder-stat-value">
-                    4.8
-                    <span className="gradient-star">★</span>
-                  </span>
-                  <span className="founder-stat-label">din 111+ recenzii Google</span>
-                </div>
+              </span>
+              <span className="founder-stat-label">Pacienți Fericiți</span>
+            </div>
+            <div className="founder-stat-divider" />
+            <div className="founder-stat-item">
+              <span className="founder-stat-value">
+                8
+                <span className="stat-value-icon-wrapper">
+                  <svg viewBox="0 0 24 24" fill="none" className="stat-value-icon">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#stat-grad5)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="url(#stat-grad5)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <defs>
+                      <linearGradient id="stat-grad5" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                        <stop stopColor="#852b0d"/><stop offset="0.5" stopColor="#f0722f"/><stop offset="1" stopColor="#fb923c"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </span>
+              </span>
+              <span className="founder-stat-label">Specialități medicale</span>
+            </div>
+            <div className="founder-stat-divider" />
+            <div className="founder-stat-item">
+              <span className="founder-stat-value">
+                4.8
+                <span className="gradient-star">★</span>
+              </span>
+              <span className="founder-stat-label">din 111+ recenzii Google</span>
             </div>
           </div>
+
         </div>
       </section>
 

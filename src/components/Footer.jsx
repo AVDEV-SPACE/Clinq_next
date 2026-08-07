@@ -92,7 +92,7 @@ const Footer = () => {
         <div className="footer-row footer-row-bottom">
           <div className="footer-outro">
             <div className="footer-outro-content">
-              <h1>Marinescu</h1>
+              <h1>Deental</h1>
               <span>© Clinică stomatologică premium · Bulevardul Victor Babeș 29, Timișoara</span>
             </div>
           </div>

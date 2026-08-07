@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useCallback } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import './FounderSectionGrid2.css';
 
@@ -159,7 +160,7 @@ export default function FounderSectionGrid  () {  const wrapperRef = useRef<HTML
             {/* Image */}
             <div className="founder-image-col">
               <div className="founder-image-wrapper">
-                <img src="/assets/doctor.jpg" alt="Dr. Marinescu Dan" />
+                <Image src="/assets/happy-patient2.webp" alt="Dr. Marinescu Dan" fill sizes="(max-width: 768px) 100vw, 50vw" priority style={{ objectFit: 'cover' }} />
               </div>
             </div>
 

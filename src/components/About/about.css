@@ -297,24 +297,59 @@ p.study-title { margin-bottom: 0.35em; }
   -webkit-text-fill-color: transparent;
   background-clip: text;
   display: inline-block;
+  max-width: 100%;
 }
+.founder-name {
+  display: inline-block;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.1;
+}
+
+/* Desktop / tablet: [imagine | text] pe primul rând, stats pe toată lățimea dedesubt */
 .founder-container {
   display: grid;
   grid-template-columns: 1.5fr 2.5fr;
   gap: 4rem;
   align-items: center;
 }
-.founder-image-col { position: relative; }
+.founder-image-col { position: relative; min-width: 0; }
 .founder-image-wrapper { position: relative; width: 100%; aspect-ratio: 1/1; overflow: hidden; }
 .founder-image-wrapper img { width: 100%; height: 100%; object-fit: cover; border-radius: 0.5rem; }
-.founder-content-col { display: flex; flex-direction: column; gap: 1.5rem; }
+.founder-content-col { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
 .founder-quote p { font-size: 1.1rem; line-height: 1.6; color: #333; margin: 0; font-style: italic; }
 .founder-description p { font-size: 1rem; line-height: 1.6; color: #444; margin: 0; }
+
+/* Tablet lat — coloane mai strânse, dar tot pe rând */
+@media (max-width: 1100px) {
+  .founder-section { padding: 5rem 1.5rem; }
+  .founder-container { grid-template-columns: 1fr 1.4fr; gap: 2.5rem; }
+  .founder-content-col { gap: 1.25rem; }
+}
+
+/* Ecrane mici + mobil — totul în coloană */
+@media (max-width: 860px) {
+  .founder-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: stretch;
+  }
+  .founder-image-wrapper { aspect-ratio: 4 / 3; }
+  .founder-title-wrapper { margin-bottom: 0.5rem; }
+}
+
+@media (max-width: 640px) {
+  .founder-section { padding: 4rem 1.25rem; }
+  .founder-container { gap: 1.75rem; }
+  .founder-image-wrapper { aspect-ratio: 3 / 4; max-height: 70vh; }
+  .founder-quote p { font-size: 1rem; }
+  .founder-description p { font-size: 0.95rem; }
+}
 
 /* ═══════════════════════════════════════════════════════════════════
    3. DOCTOR — founder-stats restyled identic cu about-cta-stat
    ═══════════════════════════════════════════════════════════════════ */
 .founder-stats {
+  grid-column: 1 / -1;   /* rând propriu, sub imagine + text */
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
@@ -401,27 +436,24 @@ p.study-title { margin-bottom: 0.35em; }
   display: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
+  .founder-stats { gap: 1.25rem; }
+  .founder-stat-item { padding: 1.75rem; }
+}
+
+@media (max-width: 860px) {
   .founder-stats {
-    grid-template-columns: repeat(3, 1fr);
+    grid-column: auto;
+    grid-template-columns: 1fr;   /* în coloană pe ecrane mici + mobil */
     gap: 1rem;
+    margin: 0;
   }
   .founder-stat-item {
-    padding: 1.25rem;
+    padding: 1.5rem;
     border-radius: 12px;
   }
   .founder-stat-value {
-    font-size: clamp(1.6rem, 6vw, 2.5rem);
-  }
-}
-
-@media (max-width: 480px) {
-  .founder-stats {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-  }
-  .founder-stat-item {
-    padding: 1.5rem !important;
+    font-size: clamp(1.8rem, 7vw, 2.5rem);
   }
 }
 

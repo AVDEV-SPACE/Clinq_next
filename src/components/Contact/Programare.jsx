@@ -2,6 +2,7 @@
 'use client'
 
 import React, { useRef, useEffect } from "react";
+import Image from "next/image";
 import { motion, useInView } from 'framer-motion';
 import Navbar from "../Navbar";
 import Footer from "../Footer";
@@ -118,10 +119,12 @@ const Programare = () => {
           </div>
 
           <div className="location-img">
-            <img
-              src="/assets/salon.avif"
+            <Image
+              src="/assets/salon.webp"
               alt="Clinica Dental Baia Mare"
-              loading="lazy"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              style={{ objectFit: 'cover' }}
             />
           </div>
 

@@ -1,27 +1,17 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    remotePatterns: [], // adaugă aici pattern-urile tale dacă ai imagini externe
+    remotePatterns: [],
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
 
-  // Mutat din experimental → turbopack (obligatoriu în v16+)
-  turbopack: {
-    rules: {
-      // Suport SVG → React component cu @svgr/webpack
-      '*.svg': {
-        loaders: ['@svgr/webpack'],
-        as: '*.js',
-      },
-    },
-  },
+  turbopack: {},
 
   trailingSlash: false,
   reactStrictMode: true,
-
-  // Dacă ai nevoie de alte opțiuni experimentale (de obicei NU în prod)
-  // experimental: {
-  //   // doar dacă chiar folosești ceva nou din v16 și știi riscurile
-  // },
+  poweredByHeader: false,
 };
 
 export default nextConfig;

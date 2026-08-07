@@ -1,0 +1,177 @@
+/* ============================================
+   SERVICE PAGE — extensii peste articlepage.css
+   (FAQ, CTA, breadcrumb, servicii conexe)
+   ============================================ */
+
+.service-breadcrumb {
+  max-width: var(--article-max-width);
+  margin: 0 auto;
+  padding: 0 4rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.service-breadcrumb a {
+  color: var(--accent-blue);
+  text-decoration: none;
+}
+
+.service-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================
+   FAQ
+   ============================================ */
+.service-faq {
+  max-width: var(--article-max-width);
+  margin: 0 auto;
+  padding: 2rem 4rem 1rem;
+}
+
+.service-faq-title {
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  color: var(--accent-orange);
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.service-faq-item {
+  border-top: 1px solid rgba(37, 99, 235, 0.15);
+  padding: 1.6rem 0;
+}
+
+.service-faq-item:last-child {
+  border-bottom: 1px solid rgba(37, 99, 235, 0.15);
+}
+
+.service-faq-question {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.75rem;
+}
+
+.service-faq-answer {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ============================================
+   CTA
+   ============================================ */
+.service-cta {
+  max-width: var(--article-max-width);
+  margin: 3.5rem auto;
+  padding: 2.5rem;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.06) 0%, rgba(249, 115, 22, 0.06) 100%);
+  border: 1px solid rgba(37, 99, 235, 0.15);
+  text-align: center;
+}
+
+.service-cta-title {
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  color: var(--text-primary);
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+
+.service-cta-text {
+  color: var(--text-secondary);
+  margin: 0 0 1.5rem;
+  font-size: 1.05rem;
+}
+
+.service-cta-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.service-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.8rem;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-cta-btn--primary {
+  background: linear-gradient(90deg, #862e11 0%, #df8943 100%);
+  color: #fff;
+}
+
+.service-cta-btn--secondary {
+  background: transparent;
+  color: var(--accent-blue);
+  border: 2px solid rgba(37, 99, 235, 0.3);
+}
+
+.service-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* ============================================
+   SERVICII CONEXE
+   ============================================ */
+.service-related {
+  max-width: var(--article-max-width);
+  margin: 2rem auto 4rem;
+  padding: 0 4rem;
+}
+
+.service-related-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1.25rem;
+}
+
+.service-related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.service-related-card {
+  display: block;
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid rgba(37, 99, 235, 0.1);
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: 600;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.service-related-card span {
+  display: block;
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 0.35rem;
+}
+
+.service-related-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+@media (max-width: 768px) {
+  .service-breadcrumb,
+  .service-faq,
+  .service-related {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}

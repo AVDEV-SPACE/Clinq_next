@@ -1,7 +1,7 @@
 // app/api/send-review-emails/route.ts
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
-import { supabase } from '@/lib/supabaseClient';
+import { sql } from '@/lib/db';
 
 const transporter = nodemailer.createTransport({
   host: 'smtp.gmail.com',
@@ -19,6 +19,22 @@ const CRON_SECRET = process.env.CRON_SECRET || 'x7kP9mQzL2vR8tWnY4jF6hB3eG1cD5a'
 const REVIEW_FORM_BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://clinq-next.vercel.app';
 
 const GOOGLE_REVIEW_URL = `https://search.google.com/local/writereview?placeid=ChIJ7e2UjRXcN0cR_nJCHrIOFXw`;
+
+type PendingReview = {
+  id: string;
+  email: string;
+  name: string;
+  service: string;
+  phone: string | null;
+};
+
+// Verificare runtime a env vars Neon — nu blocăm build-ul, dar
+// oprim execuția clar dacă cineva apelează endpoint-ul fără config corect.
+function assertDbEnv() {
+  if (!process.env.DATABASE_URL) {
+    throw new Error('Lipsește DATABASE_URL în variabilele de mediu.');
+  }
+}
 
 /* ─────────────────────────────────────────────────────────────────────
    EMAIL REVIEW — Dentaal dental clinic brand
@@ -169,24 +185,25 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const now       = new Date().toISOString();
-  // YYYY-MM-DD — filtru strict: doar programările de AZI
-  const todayDate = new Date().toISOString().slice(0, 10);
+  try {
+    assertDbEnv();
+  } catch (err: any) {
+    console.error('Config error:', err.message);
+    return NextResponse.json({ error: err.message }, { status: 500 });
+  }
+
+  const now = new Date().toISOString();
+  // YYYY-MM-DD — filtru strict: doar rândurile create AZI
+  const todayCreated = now.split('T')[0];
 
   try {
-    // Get reviews for appointments CREATED TODAY where sent=false
-    const todayCreated = new Date().toISOString().split('T')[0];
-    const { data: pending, error: fetchErr } = await supabase
-      .from('pending_reviews')
-      .select('id, email, name, service, phone')
-      .eq('sent', false)
-      .like('created_at', `${todayCreated}%`)
-      .limit(20);
-
-    if (fetchErr) {
-      console.error('Supabase fetch error:', fetchErr);
-      return NextResponse.json({ error: fetchErr.message }, { status: 500 });
-    }
+    const pending = (await sql`
+      SELECT id, email, name, service, phone
+      FROM pending_reviews
+      WHERE sent = false
+        AND created_at::date = ${todayCreated}::date
+      LIMIT 20
+    `) as PendingReview[];
 
     if (!pending || pending.length === 0) {
       return NextResponse.json(
@@ -208,10 +225,11 @@ export async function POST(request: NextRequest) {
           html: getReviewEmailHTML(item.name, item.service, item.email),
         });
 
-        await supabase
-          .from('pending_reviews')
-          .update({ sent: true, sent_at: now })
-          .eq('id', item.id);
+        await sql`
+          UPDATE pending_reviews
+          SET sent = true, sent_at = ${now}
+          WHERE id = ${item.id}
+        `;
 
         successCount++;
         results.push({ email: item.email, status: 'success' });
@@ -219,10 +237,12 @@ export async function POST(request: NextRequest) {
         failedCount++;
         const errorMessage = err.message || 'Eroare necunoscută';
 
-        await supabase
-          .from('pending_reviews')
-          .update({ })
-          .eq('id', item.id);
+        await sql`
+          UPDATE pending_reviews
+          SET failed_attempts = COALESCE(failed_attempts, 0) + 1,
+              last_error = ${errorMessage}
+          WHERE id = ${item.id}
+        `;
 
         results.push({ email: item.email, status: 'failed', error: errorMessage });
         console.error(`Eroare trimitere review → ${item.email}:`, errorMessage);
@@ -250,19 +270,28 @@ export async function POST(request: NextRequest) {
 }
 
 export async function GET() {
-  const todayDate = new Date().toISOString().slice(0, 10);
-
-  const { data, error } = await supabase
-    .from('pending_reviews')
-    .select('id, email, name, service, phone, sent, sent_at, failed_attempts, last_error, review_email_scheduled_for, appointment_date')
-    .eq('sent', false)
-    .eq('appointment_date', todayDate)
-    .order('review_email_scheduled_for', { ascending: true })
-    .limit(10);
-
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  try {
+    assertDbEnv();
+  } catch (err: any) {
+    console.error('Config error:', err.message);
+    return NextResponse.json({ error: err.message }, { status: 500 });
   }
 
-  return NextResponse.json({ pending_count: data?.length || 0, items: data || [] });
+  const todayDate = new Date().toISOString().slice(0, 10);
+
+  try {
+    const data = await sql`
+      SELECT id, email, name, service, phone, sent, sent_at,
+             failed_attempts, last_error, review_email_scheduled_for, appointment_date
+      FROM pending_reviews
+      WHERE sent = false
+        AND appointment_date = ${todayDate}::date
+      ORDER BY review_email_scheduled_for ASC
+      LIMIT 10
+    `;
+
+    return NextResponse.json({ pending_count: data?.length || 0, items: data || [] });
+  } catch (err: any) {
+    return NextResponse.json({ error: err.message }, { status: 500 });
+  }
 }
