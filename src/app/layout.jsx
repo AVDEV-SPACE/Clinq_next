@@ -14,12 +14,16 @@ export const metadata = {
   verification: {
     google: 'verification-code',
   },
+  icons: {
+    icon: '/favicon.ico',
+  },
 };
 
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
   colorScheme: 'light',
+  themeColor: '#f1ded2',
 };
 
 export default function RootLayout({ children }) {
