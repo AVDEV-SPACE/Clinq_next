@@ -21,6 +21,18 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Reduce paint & composite for offscreen content */
+[class*="section"],
+[class*="component"] {
+  contain: layout style paint;
+}
 html.lenis,
 html.lenis * {
   scroll-behavior: auto !important;

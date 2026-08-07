@@ -81,11 +81,14 @@
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
   width: 30%;
+  height: 100%;
+  min-height: 200px;
 }
 .study-1 .study-copy { position: absolute; bottom: 0; padding: 1em; }
 p.study-title { margin-bottom: 0.35em; }
 .study-shots { width: 100%; display: flex; position: relative; z-index: 3; }
-.study-shot { flex: 1; }
+.study-shot { flex: 1; position: relative; min-height: 300px; }
+.study-shot .hero-imgs { height: 100%; }
 .study-shot:nth-child(1) { position: relative; z-index: 1; }
 .study-shot:nth-child(2) { position: relative; top: 15em; right: 1em; z-index: 2; }
 .study-shot-copy { position: absolute; bottom: 0; right: 0; color: #fff; padding: 2em; }
