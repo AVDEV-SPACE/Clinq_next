@@ -1,7 +1,6 @@
 'use client'
 import React, { useRef, useEffect, useState } from 'react';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
-import Image from 'next/image';
 import './about.css';
 import Footer from '../Footer';
 import Navbar from '../Navbar';
@@ -19,7 +18,7 @@ import FounderSectionGrid2 from '../FounderSectionGrid2/FounderSectionGrid2';
 const ParallaxImage = ({ src, alt = "", delay = 0 }: { src: string; alt?: string; delay?: number }) => {
   const ref = useRef(null);
   const [mounted, setMounted] = useState(false);
-
+  
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [-60, 60]);
 
@@ -28,9 +27,12 @@ const ParallaxImage = ({ src, alt = "", delay = 0 }: { src: string; alt?: string
   }, []);
 
   return (
-    <div ref={ref} className="overflow-hidden hero-imgs" style={{ width: '100%', height: '100%', position: 'relative' }}>
-      <motion.div
+    <div ref={ref} className="overflow-hidden hero-imgs" style={{ width: '100%', height: '100%' }}>
+      <motion.img
         key={mounted ? 'mounted' : 'unmounted'}
+        src={src}
+        alt={alt}
+        loading="eager"
         initial={{ scale: 1.05, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 1.2, ease: [0.25, 0.46, 0.45, 0.94], delay }}
@@ -38,22 +40,11 @@ const ParallaxImage = ({ src, alt = "", delay = 0 }: { src: string; alt?: string
           y,
           width: '100%',
           height: '120%',
-          position: 'absolute',
-          inset: 0,
+          objectFit: 'cover',
+          objectPosition: 'center',
+          display: 'block',
         }}
-      >
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          priority={delay < 0.3}
-          style={{
-            objectFit: 'cover',
-            objectPosition: 'center',
-          }}
-        />
-      </motion.div>
+      />
     </div>
   );
 };
@@ -69,9 +60,8 @@ const ScaleImage = ({ src, alt = "", className = "" }: { src: string; alt?: stri
       initial={{ scale: 0.95, opacity: 0 }}
       animate={isInView ? { scale: 1, opacity: 1 } : { scale: 0.95, opacity: 0 }}
       transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
-      style={{ position: 'relative', width: '100%', height: '100%' }}
     >
-      <Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
+      <img src={src} alt={alt} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
     </motion.div>
   );
 };
@@ -207,14 +197,14 @@ const reviewsData = [
 ];
 
 const cazuri = [
-  { name: "Restaurare dentară completă", tags: "coroane E-max + fațete ceramice", year: "2025", image: "/assets/salon.webp" },
-  { name: "Implant cu încărcare imediată", tags: "implant premium cu încărcare imediată + coroană provizorie", year: "2025", image: "/assets/patient3.webp" },
+  { name: "Restaurare dentară completă", tags: "coroane E-max + fațete ceramice", year: "2025", image: "/assets/salon.avif" },
+  { name: "Implant cu încărcare imediată", tags: "implant premium cu încărcare imediată + coroană provizorie", year: "2025", image: "/assets/patient3.jfif" },
   { name: "Albire profesională ZOOM!", tags: "albire cu laser + kit de menținere", year: "2025", image: "/assets/happy-patient.webp" },
-  { name: "Tratament de canal microscopic", tags: "endodonție microscopică + reconstrucție", year: "2024", image: "/assets/salon2.webp" },
-  { name: "Fațete dentare premium E-max", tags: "6 fațete pentru zâmbet hollywoodian", year: "2025", image: "/assets/salon2.webp" },
-  { name: "Detartraj + Air Flow complet", tags: "igienizare profesională completă", year: "2024", image: "/assets/salon2.webp" },
-  { name: "Tratament parodontoză cu laser", tags: "terapie parodontală Waterlase", year: "2025", image: "/assets/happy-patient2.webp" },
-  { name: "Reabilitare orală totală All-on-6", tags: "implanturi + proteze zirconiu", year: "2025", image: "/assets/happy-patient2.webp" },
+  { name: "Tratament de canal microscopic", tags: "endodonție microscopică + reconstrucție", year: "2024", image: "/assets/salon1.jfif" },
+  { name: "Fațete dentare premium E-max", tags: "6 fațete pentru zâmbet hollywoodian", year: "2025", image: "/assets/salon2.jfif" },
+  { name: "Detartraj + Air Flow complet", tags: "igienizare profesională completă", year: "2024", image: "/assets/salon3.jpg" },
+  { name: "Tratament parodontoză cu laser", tags: "terapie parodontală Waterlase", year: "2025", image: "/assets/doctor.jpg" },
+  { name: "Reabilitare orală totală All-on-6", tags: "implanturi + proteze zirconiu", year: "2025", image: "/assets/happy-patient2.jpg" },
 ];
 
 // Helper function to get initials for avatar
@@ -431,7 +421,7 @@ const About = () => {
 
           <div className="founder-image-col">
             <div className="founder-image-wrapper">
-              <Image src="/assets/happy-patient2.webp" alt="Pacient fericit — Deental" fill sizes="(max-width: 768px) 100vw, 50vw" priority style={{ objectFit: 'cover' }} />
+              <img src="/assets/happy-patient2.webp" alt="Pacient fericit — Deental" />
             </div>
           </div>
 
