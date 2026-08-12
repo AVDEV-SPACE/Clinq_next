@@ -41,7 +41,10 @@ const Footer = () => {
               <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" title="TikTok" className="social-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                   <circle cx="12" cy="12" r="11" fill="currentColor"/>
-                  <path d="M16 8a3 3 0 0 1-3 3v5a2 2 0 0 1-2-2v-6a3 3 0 0 0-3-3v2a1 1 0 1 0 0 2v4a3 3 0 0 0 3 3h2v-4a2 2 0 0 0 2-2v-2a4 4 0 0 0-4-4v2a2 2 0 0 1 2 2" fill="white"/>
+                  <g fill="white">
+                    <path d="M12 5a1 1 0 0 0-1 1v7a2 2 0 1 1-2-2 1 1 0 0 0 0-2 4 4 0 1 0 4 4V6a1 1 0 0 0-1-1z"/>
+                    <circle cx="16" cy="8" r="1.5" fill="white"/>
+                  </g>
                 </svg>
               </a>
             </div>
