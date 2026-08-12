@@ -438,7 +438,7 @@ const About = () => {
               <p>"Fiecare pacient merită nu doar un zâmbet sănătos, ci o operă de artă care să le reflecte personalitatea."</p>
             </div>
             <div className="founder-description">
-              <p>Dr. Marinescu este membru al Academiei Europene de Estetică Dentară și a tratat peste 5.000 de pacienți, specializându-se în cazuri complexe de reabilitare orală.</p>
+              <p>Dr. Stefan este membru al Academiei Europene de Estetică Dentară și a tratat peste 5.000 de pacienți, specializându-se în cazuri complexe de reabilitare orală.</p>
             </div>
 
           </div>

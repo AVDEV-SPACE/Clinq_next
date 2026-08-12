@@ -100,6 +100,7 @@ const CaseRow = ({
   return (
     <div
       ref={rowRef}
+      className="case-row"
       style={{
         display: "grid",
         gridTemplateColumns: "1fr 1fr",

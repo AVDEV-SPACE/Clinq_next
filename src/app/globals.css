@@ -161,6 +161,10 @@ h1 {
   .line-wrapper + .line-wrapper {
     margin-top: -1.2rem !important;
   }
+  .case-row {
+    grid-template-columns: 1fr !important;
+    gap: 2rem 0 !important;
+  }
 }
 h2 {
   font-size: 3.375rem;
@@ -411,6 +415,36 @@ a {
 
 .footer-row-bottom {
   padding: 1rem 4rem;
+}
+
+.footer-links-section {
+  flex: 1;
+}
+
+.footer-social-links {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  align-items: center;
+}
+
+.footer-social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: rgba(255, 252, 245, 0.6);
+  transition: color 0.3s ease;
+}
+
+.footer-social-links a:hover {
+  color: #fffcf5;
+}
+
+.footer-social-links svg {
+  width: 24px;
+  height: 24px;
 }
 
 .footer-links {
