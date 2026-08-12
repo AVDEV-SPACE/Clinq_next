@@ -434,17 +434,21 @@ a {
   justify-content: center;
   width: 44px;
   height: 44px;
-  color: rgba(255, 252, 245, 0.6);
-  transition: color 0.3s ease;
+  border-radius: 50%;
+  background: linear-gradient(-90deg, #7c2d12 0%, #ea580c 35%, #f97316 65%, #fb923c 100%);
+  color: #fffcf5;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .footer-social-links a:hover {
-  color: #fffcf5;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
 }
 
 .footer-social-links svg {
   width: 24px;
   height: 24px;
+  color: #fffcf5;
 }
 
 .footer-links {
