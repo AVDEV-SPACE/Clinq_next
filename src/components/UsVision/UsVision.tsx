@@ -72,23 +72,15 @@ const PILLARS = [
 const UsVision = () => {
   const [mounted, setMounted] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
   const labelWipeRef = useRef<HTMLDivElement>(null);
-  const stickyWrapperRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => { setMounted(true); }, []);
 
   useEffect(() => {
-    if (!mounted || !sectionRef.current || !stickyWrapperRef.current || !containerRef.current) return;
+    if (!mounted || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      const section = sectionRef.current;
-      const stickyWrapper = stickyWrapperRef.current;
-      const container = containerRef.current;
-
-      if (!section || !stickyWrapper || !container) return;
-
       // Label wipe
       if (labelWipeRef.current) {
         gsap.set(labelWipeRef.current, { scaleX: 1 });
@@ -97,22 +89,6 @@ const UsVision = () => {
           scrollTrigger: { trigger: labelWipeRef.current, start: 'top 90%', toggleActions: 'play none none none', once: true },
         });
       }
-
-      // Pin sticky wrapper with reliable calculation
-      const wrapperHeight = stickyWrapper.offsetHeight;
-      const containerHeight = container.offsetHeight;
-      const maxScroll = Math.max(0, containerHeight - wrapperHeight);
-
-      gsap.to(stickyWrapper, {
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: `+=${maxScroll}`,
-          pin: true,
-          pinSpacing: false,
-          markers: false,
-        },
-      });
 
       // Cards stagger reveal
       cardRefs.current.forEach((card, i) => {
@@ -145,7 +121,7 @@ const UsVision = () => {
       <div className="bg-mask-layer" />
       <div className="blend-bottom" />
 
-      <div ref={containerRef} className="vision-section-container" style={{ position: 'relative', zIndex: 10, paddingBottom: '7em' }}>
+      <div className="vision-section-container" style={{ position: 'relative', zIndex: 10, paddingBottom: '7em' }}>
 
         {/* Outer: flex row — cards left */}
         <div className="vision-outer">
