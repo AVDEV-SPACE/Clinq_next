@@ -130,6 +130,7 @@ const UsVision = () => {
               <div
                 key={i}
                 ref={el => { cardRefs.current[i] = el; }}
+                id={i === 2 ? 'vision-card-third' : undefined}
                 className="vision-card-wrapper"
                 style={{ transform: `translateX(${CARD_OFFSET_X[i]})`, marginBottom: '2em' }}
               >

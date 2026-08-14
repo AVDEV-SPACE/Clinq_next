@@ -147,7 +147,6 @@ const AnimatedHoverItem = ({ children, delay = 0 }) => {
 const DespreNoi = () => {
   // TODO: Adaugă medicii reali cu titlurile verificate și recunoscute de Ministerul Sănătății (Art. 16 Cod Deontologic CMSR)
   const teamRef = useRef(null);
-  const usVisionRef = useRef(null);
 
   const teamMembers1 = [
     { name: "Dr. Stefanescu", spec: "Medic Stomatolog", img: "doctor.jpg" },
@@ -157,34 +156,46 @@ const DespreNoi = () => {
   const teamMembers2 = [];
 
   useEffect(() => {
-    if (!teamRef.current || !usVisionRef.current) return;
+    if (!teamRef.current) return;
 
     const stickyContainer = document.querySelector('.team-sticky-title-container');
     if (!stickyContainer) return;
 
-    // Calculate scroll distance
-    const teamTop = teamRef.current.offsetTop;
-    const usVisionTop = usVisionRef.current.offsetTop;
-    const scrollDistance = usVisionTop - teamTop;
+    // Find third UsVision card and calculate distance
+    const findEndPoint = () => {
+      const thirdCard = document.getElementById('vision-card-third');
+      if (!thirdCard) return null;
+      return thirdCard.offsetTop;
+    };
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        stickyContainer,
-        { position: 'fixed', top: '50%', transform: 'translateY(-50%)', zIndex: 15 },
-        {
-          scrollTrigger: {
-            trigger: teamRef.current,
-            start: 'top top',
-            end: `+=${scrollDistance}`,
-            pin: true,
-            pinSpacing: false,
-            markers: false,
-          },
-        }
-      );
-    });
+    // Wait for DOM to render all elements
+    const timer = setTimeout(() => {
+      const thirdCardTop = findEndPoint();
+      if (!thirdCardTop) return;
 
-    return () => ctx.revert();
+      const teamTop = teamRef.current.offsetTop;
+      const scrollDistance = thirdCardTop - teamTop;
+
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          stickyContainer,
+          { position: 'fixed', top: '50%', transform: 'translateY(-50%)', zIndex: 15 },
+          {
+            scrollTrigger: {
+              trigger: teamRef.current,
+              start: 'top top',
+              end: `+=${scrollDistance}`,
+              pin: true,
+              pinSpacing: false,
+            },
+          }
+        );
+      });
+
+      return () => ctx.revert();
+    }, 150);
+
+    return () => clearTimeout(timer);
   }, []);
 
   return (
@@ -233,7 +244,7 @@ const DespreNoi = () => {
 
       </section>
 
-      <div ref={usVisionRef}>
+      <div>
         <UsVision />
       </div>
 
