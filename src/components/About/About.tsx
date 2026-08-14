@@ -396,7 +396,9 @@ const About = () => {
               desc: "Suntem alături de tine 24/7 în caz de urgențe stomatologice. Oferim asistență rapidă și eficientă pentru orice problemă dentară neașteptată.",
               icon: (
                 <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
-                  <path d="M22 16.92V19.92C22.001 20.48 21.737 21.01 21.284 21.35C20.831 21.69 20.24 21.8 19.69 21.64C16.56 20.67 13.67 19.01 11.26 16.79C9.02 14.76 7.27 12.27 6.2 9.51C5.99 8.96 6.1 8.34 6.45 7.89C6.8 7.44 7.34 7.17 7.91 7.17H10.91C11.7 7.17 12.38 7.72 12.52 8.5C12.66 9.25 12.89 9.98 13.22 10.67C13.42 11.09 13.32 11.58 12.99 11.9L11.64 13.25C13.57 16.11 16.04 18.46 18.89 19.76L20.24 18.41C20.56 18.08 21.05 17.98 21.47 18.18C22.16 18.51 22.89 18.74 23.64 18.88C24.43 19.02 25 19.71 25 20.51" stroke="url(#g4)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M12 22C17.523 22 22 17.523 22 12C22 6.477 17.523 2 12 2C6.477 2 2 6.477 2 12C2 17.523 6.477 22 12 22Z" stroke="url(#g4)" strokeWidth="1.5"/>
+                  <path d="M12 6V12M12 16H12.01" stroke="url(#g4)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M3 12H21M12 3V21" stroke="url(#g4)" strokeWidth="1" strokeOpacity="0.3" strokeLinecap="round"/>
                   <defs><linearGradient id="g4" x1="2" y1="2" x2="23" y2="22" gradientUnits="userSpaceOnUse"><stop stopColor="#852b0d"/><stop offset="0.5" stopColor="#f0722f"/><stop offset="1" stopColor="#fb923c"/></linearGradient></defs>
                 </svg>
               ),
