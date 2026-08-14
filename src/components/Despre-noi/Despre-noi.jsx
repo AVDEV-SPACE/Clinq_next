@@ -183,10 +183,11 @@ const DespreNoi = () => {
           </div>
         </div>
 
-      <div ref={teamRef} className="team-section-wrapper">
-        {/* STICKY TITLE */}
-        <div className={`team-sticky-title ${stickyActive ? 'is-sticky' : 'is-hidden'}`}>
-          <AnimatedText delay={0.2}>
+      <div ref={teamRef} className={`team-section-wrapper ${stickyActive ? 'is-sticky' : 'is-hidden'}`}>
+
+        {/* STICKY TITLE - PLAIN TEXT IN CENTER */}
+        <div className="team-sticky-title-container">
+          <AnimatedText delay={0.2} className="team-sticky-title">
             <p>
               La Dental, ne dedicăm exclusiv excelenței în stomatologie.
               Fiecare tratament este personalizat, realizat cu tehnologii de ultimă generație
@@ -196,23 +197,19 @@ const DespreNoi = () => {
           </AnimatedText>
         </div>
 
-        <div className="team">
-          <div className="team-row">
-            {teamMembers1.map((member, i) => (
-              <div key={member.name} className={i === 1 ? 'team-member-second' : ''}>
-                <AnimatedTeamMember member={member} delay={0.1 + i * 0.1} />
-              </div>
-            ))}
+        {/* TEAM MEMBERS AS FRAME CORNERS */}
+        <div className="team-frame">
+          {/* TOP-LEFT: First Member */}
+          <div className="team-corner team-corner--top-left">
+            <AnimatedTeamMember member={teamMembers1[0]} delay={0.1} />
           </div>
-          <div className="team-row">
-            {teamMembers2.map((member, i) => (
-              <AnimatedTeamMember key={member.name} member={member} delay={0.1 + i * 0.1} />
-            ))}
-            {[...Array(4)].map((_, i) => (
-              <div className="team-member" key={`empty-${i}`}></div>
-            ))}
+
+          {/* BOTTOM-RIGHT: Second Member */}
+          <div className="team-corner team-corner--bottom-right">
+            <AnimatedTeamMember member={teamMembers1[1]} delay={0.2} />
           </div>
         </div>
+
       </div>
 
       </section>

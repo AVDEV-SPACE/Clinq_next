@@ -110,90 +110,86 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
 }
 
 /* ============================================
-   TEAM SECTION WITH STICKY TITLE
+   TEAM SECTION WITH STICKY TITLE & FRAME
    ============================================ */
 
 .team-section-wrapper {
   position: relative;
   z-index: 2;
-}
-
-.team-sticky-title {
-  position: sticky;
-  top: 100px;
-  z-index: 15;
-  max-width: 320px;
-  pointer-events: none;
-  padding: 2em 2em;
-  background: rgba(28, 16, 9, 0.95);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(212, 102, 60, 0.2);
-  border-radius: 8px;
-  margin: 2em 0 2em 2em;
+  padding: 8em 2em;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   opacity: 1;
   transition: opacity 0.3s ease;
 }
 
-.team-sticky-title.is-hidden {
+.team-section-wrapper.is-hidden {
   opacity: 0;
   pointer-events: none;
 }
 
+/* STICKY TITLE CONTAINER — CENTER POSITION */
+.team-sticky-title-container {
+  position: sticky;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 15;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  pointer-events: none;
+}
+
+.team-sticky-title {
+  text-align: center;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
 .team-sticky-title p {
-  font-family: 'DM Sans', sans-serif;
-  font-size: clamp(12px, 1.1vw, 14px);
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(18px, 2vw, 32px);
   font-weight: 400;
-  line-height: 1.7;
-  color: rgba(250, 247, 243, 0.72);
+  font-style: italic;
+  line-height: 1.8;
+  background: linear-gradient(-90deg, #852b0d 0%, #f0722f 30%, #831304 60%, #fb923c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   margin: 0;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
 }
 
-.team {
-  padding: 3em 1em 3em;
-  position: relative;
-  z-index: 2;
+/* TEAM FRAME — CORNERS POSITIONING */
+.team-frame {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  pointer-events: none;
 }
 
-/* Second team member — positioned at bottom-left */
-.team-member-second {
-  position: relative;
+.team-corner {
+  position: fixed;
+  z-index: 12;
+  pointer-events: auto;
+  max-width: 200px;
 }
 
-.team-member-second .team-member {
-  position: relative;
+/* TOP-LEFT CORNER */
+.team-corner--top-left {
+  top: clamp(40px, 8vh, 120px);
+  left: clamp(20px, 3vw, 60px);
 }
 
-.team-section-label {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text);
-  display: flex;
-  align-items: center;
-  gap: 0.6em;
-  margin-bottom: 3em;
-}
-
-.team-section-label::before {
-  content: '';
-  width: 24px;
-  height: 1px;
-  background: var(--text);
-  display: inline-block;
-}
-
-.team-row {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 1.5em;
-  margin-bottom: 1.5em;
-}
-
-.team-row:last-child {
-  grid-template-columns: repeat(6, 1fr);
+/* BOTTOM-RIGHT CORNER */
+.team-corner--bottom-right {
+  bottom: clamp(40px, 8vh, 120px);
+  right: clamp(20px, 3vw, 60px);
 }
 
 .team-member {
@@ -205,8 +201,9 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
   width: 100%;
   aspect-ratio: 3/4;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 8px;
   background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(212, 102, 60, 0.2);
 }
 
 .team-img img {
@@ -229,16 +226,16 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
 /* nume — vizibil pe fundal dark */
 .team-info p:first-child {
   font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
-  color: rgba(250, 247, 243, 0.9);   /* ← fix: cream */
+  color: rgba(250, 247, 243, 0.9);
   margin-bottom: 0.2em;
 }
 
 /* specializare — mai discret dar tot vizibil */
 .team-info p:last-child {
-  font-size: 11px;
-  color: rgba(250, 247, 243, 0.45);  /* ← fix: cream muted */
+  font-size: 10px;
+  color: rgba(250, 247, 243, 0.45);
   font-style: italic;
   font-family: 'Montserrat', sans-serif;
 }
@@ -323,7 +320,22 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
    ============================================ */
 
 @media (max-width: 1024px) {
-  .team-row { grid-template-columns: repeat(3, 1fr); }
+  .team-section-wrapper {
+    padding: 6em 1.5em;
+    min-height: 80vh;
+  }
+
+  .team-sticky-title p {
+    font-size: clamp(16px, 1.8vw, 26px);
+  }
+
+  .team-corner--top-left {
+    max-width: 180px;
+  }
+
+  .team-corner--bottom-right {
+    max-width: 180px;
+  }
 
   .hovers { grid-template-columns: repeat(2, 1fr); }
   .hovers > div:nth-child(2) { border-right: none; padding-right: 0; }
@@ -348,20 +360,27 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
 @media (max-width: 768px) {
   .hero-dark-section { padding: 6em 1.5em 4em; }
 
-  .team-sticky-title {
-    max-width: 280px;
-    margin: 1.5em 0 1.5em 1.5em;
-    padding: 1.5em;
-    top: 80px;
+  .team-section-wrapper {
+    padding: 5em 1.5em;
+    min-height: 70vh;
   }
 
   .team-sticky-title p {
-    font-size: 12px;
-    line-height: 1.6;
+    font-size: clamp(14px, 1.5vw, 20px);
+    line-height: 1.7;
   }
 
-  .team { padding: 4em 1.5em; }
-  .team-row { grid-template-columns: repeat(2, 1fr); gap: 1em; }
+  .team-corner--top-left {
+    max-width: 160px;
+    top: clamp(30px, 6vh, 80px);
+    left: clamp(15px, 2.5vw, 40px);
+  }
+
+  .team-corner--bottom-right {
+    max-width: 160px;
+    bottom: clamp(30px, 6vh, 80px);
+    right: clamp(15px, 2.5vw, 40px);
+  }
 
   .hovers { grid-template-columns: 1fr; padding: 0 1.5em 4em; }
   .hovers > div { border-right: none; border-top: 1px solid rgba(0,0,0,0.1); padding: 2em 0; }
@@ -434,19 +453,28 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
   .hero-dark-section h1 { font-size: var(--title-font-size); }
   .h3-hero { font-size: 14px; }
 
-  .team-sticky-title {
-    max-width: 240px;
-    margin: 1em 0 1em 1em;
-    padding: 1.25em;
-    top: 70px;
+  .team-section-wrapper {
+    padding: 3em 1em;
+    min-height: 60vh;
   }
 
   .team-sticky-title p {
-    font-size: 11px;
-    line-height: 1.5;
+    font-size: 14px;
+    line-height: 1.6;
   }
 
-  .team-row { grid-template-columns: 1fr; }
+  .team-corner--top-left {
+    max-width: 140px;
+    top: 20px;
+    left: 10px;
+  }
+
+  .team-corner--bottom-right {
+    max-width: 140px;
+    bottom: 20px;
+    right: 10px;
+  }
+
   .about-subhero h2 { font-size: 20px; }
   .visions-cols-dark .vision-desc p { font-size: 13px; }
   
