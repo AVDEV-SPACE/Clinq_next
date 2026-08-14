@@ -168,36 +168,19 @@ const UsVision = () => {
 
       <div ref={containerRef} className="vision-section-container" style={{ position: 'relative', zIndex: 10, paddingBottom: '7em' }}>
 
-        {/* Label with wipe effect */}
-        <div style={{ position: 'relative', display: 'inline-block', overflow: 'hidden', marginBottom: '40px' }}>
-          <span style={{
-            fontSize: '11px', fontWeight: 700, letterSpacing: '0.24em',
-            textTransform: 'uppercase',
-            color: '#d4663c',
-            fontFamily: "'Inter', sans-serif",
-            position: 'relative', zIndex: 2,
-          }}>
-            Valorile noastre
-          </span>
-          <div
-            ref={labelWipeRef}
-            style={{ position: 'absolute', inset: 0, background: '#d4663c', transformOrigin: 'left', pointerEvents: 'none', zIndex: 3 }}
-          />
-        </div>
+        {/* Top-Left Corner Text */}
+        <AnimatedText delay={0.2} className="vision-corner-text vision-corner--top-left">
+          <p>
+            La Dental, ne dedicăm exclusiv excelenței în stomatologie.
+          </p>
+        </AnimatedText>
 
-        {/* Wrapper pentru sticky - controlat de GSAP */}
-        <div ref={stickyWrapperRef} className="sticky-wrapper">
-          <section className="about-subhero">
-            <AnimatedText delay={0.3}>
-              <h2>
-                La Dental, ne dedicăm exclusiv excelenței în stomatologie.
-                Fiecare tratament este personalizat, realizat cu tehnologii de ultimă generație
-                și materiale premium, pentru a-ți oferi nu doar un zâmbet perfect,
-                ci și încredere deplină în sănătatea și estetica dentară.
-              </h2>
-            </AnimatedText>
-          </section>
-        </div>
+        {/* Bottom-Right Corner Text */}
+        <AnimatedText delay={0.4} className="vision-corner-text vision-corner--bottom-right">
+          <p>
+            Fiecare tratament este personalizat, realizat cu tehnologii de ultimă generație și materiale premium, pentru a-ți oferi nu doar un zâmbet perfect, ci și încredere deplină în sănătatea și estetica dentară.
+          </p>
+        </AnimatedText>
 
         {/* Outer: flex row — cards left */}
         <div className="vision-outer">
@@ -207,7 +190,7 @@ const UsVision = () => {
                 key={i}
                 ref={el => { cardRefs.current[i] = el; }}
                 className="vision-card-wrapper"
-                style={{ width: '100%', transform: `translateX(${CARD_OFFSET_X[i]})`, marginBottom: '2em' }}
+                style={{ transform: `translateX(${CARD_OFFSET_X[i]})`, marginBottom: '2em' }}
               >
                 <div className="vision-card">
                   <span className="vision-card__badge">{pillar.badge}</span>
