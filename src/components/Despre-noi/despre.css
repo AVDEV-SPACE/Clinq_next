@@ -110,13 +110,59 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
 }
 
 /* ============================================
-   TEAM (rămâne în interiorul hero dark)
+   TEAM SECTION WITH STICKY TITLE
    ============================================ */
+
+.team-section-wrapper {
+  position: relative;
+  z-index: 2;
+}
+
+.team-sticky-title {
+  position: sticky;
+  top: 100px;
+  z-index: 15;
+  max-width: 320px;
+  pointer-events: none;
+  padding: 2em 2em;
+  background: rgba(28, 16, 9, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 102, 60, 0.2);
+  border-radius: 8px;
+  margin: 2em 0 2em 2em;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.team-sticky-title.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.team-sticky-title p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(12px, 1.1vw, 14px);
+  font-weight: 400;
+  line-height: 1.7;
+  color: rgba(250, 247, 243, 0.72);
+  margin: 0;
+  letter-spacing: 0.01em;
+}
 
 .team {
   padding: 3em 1em 3em;
   position: relative;
   z-index: 2;
+}
+
+/* Second team member — positioned at bottom-left */
+.team-member-second {
+  position: relative;
+}
+
+.team-member-second .team-member {
+  position: relative;
 }
 
 .team-section-label {
@@ -302,6 +348,18 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
 @media (max-width: 768px) {
   .hero-dark-section { padding: 6em 1.5em 4em; }
 
+  .team-sticky-title {
+    max-width: 280px;
+    margin: 1.5em 0 1.5em 1.5em;
+    padding: 1.5em;
+    top: 80px;
+  }
+
+  .team-sticky-title p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
   .team { padding: 4em 1.5em; }
   .team-row { grid-template-columns: repeat(2, 1fr); gap: 1em; }
 
@@ -375,6 +433,19 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
 @media (max-width: 480px) {
   .hero-dark-section h1 { font-size: var(--title-font-size); }
   .h3-hero { font-size: 14px; }
+
+  .team-sticky-title {
+    max-width: 240px;
+    margin: 1em 0 1em 1em;
+    padding: 1.25em;
+    top: 70px;
+  }
+
+  .team-sticky-title p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
   .team-row { grid-template-columns: 1fr; }
   .about-subhero h2 { font-size: 20px; }
   .visions-cols-dark .vision-desc p { font-size: 13px; }

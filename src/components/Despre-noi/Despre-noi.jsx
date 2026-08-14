@@ -142,11 +142,31 @@ const AnimatedHoverItem = ({ children, delay = 0 }) => {
 
 const DespreNoi = () => {
   // TODO: Adaugă medicii reali cu titlurile verificate și recunoscute de Ministerul Sănătății (Art. 16 Cod Deontologic CMSR)
+  const teamRef = useRef(null);
+  const usVisionRef = useRef(null);
+  const [stickyActive, setStickyActive] = useState(true);
+
   const teamMembers1 = [
-    { name: "Dr. Marinescu Dan", spec: "Medic Stomatolog", img: "doctor.jpg" },
+    { name: "Dr. Stefanescu", spec: "Medic Stomatolog", img: "doctor.jpg" },
+    { name: "Maria Popescu", spec: "Manager Clinic", img: "assistant.jpg" },
   ];
 
   const teamMembers2 = [];
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!teamRef.current || !usVisionRef.current) return;
+
+      const teamRect = teamRef.current.getBoundingClientRect();
+      const usVisionRect = usVisionRef.current.getBoundingClientRect();
+
+      // Stop sticky when UsVision section is reached
+      setStickyActive(usVisionRect.top > window.innerHeight * 0.3);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <div className="about-page">
@@ -163,26 +183,43 @@ const DespreNoi = () => {
           </div>
         </div>
 
-      <div className="team">
-        <div className="team-row">
-          {teamMembers1.map((member, i) => (
-            <AnimatedTeamMember key={member.name} member={member} delay={0.1 + i * 0.1} />
-          ))}
+      <div ref={teamRef} className="team-section-wrapper">
+        {/* STICKY TITLE */}
+        <div className={`team-sticky-title ${stickyActive ? 'is-sticky' : 'is-hidden'}`}>
+          <AnimatedText delay={0.2}>
+            <p>
+              La Dental, ne dedicăm exclusiv excelenței în stomatologie.
+              Fiecare tratament este personalizat, realizat cu tehnologii de ultimă generație
+              și materiale premium, pentru a-ți oferi nu doar un zâmbet perfect,
+              ci și încredere deplină în sănătatea și estetica dentară.
+            </p>
+          </AnimatedText>
         </div>
-        <div className="team-row">
-          {teamMembers2.map((member, i) => (
-            <AnimatedTeamMember key={member.name} member={member} delay={0.1 + i * 0.1} />
-          ))}
-          {[...Array(4)].map((_, i) => (
-            <div className="team-member" key={`empty-${i}`}></div>
-          ))}
+
+        <div className="team">
+          <div className="team-row">
+            {teamMembers1.map((member, i) => (
+              <div key={member.name} className={i === 1 ? 'team-member-second' : ''}>
+                <AnimatedTeamMember member={member} delay={0.1 + i * 0.1} />
+              </div>
+            ))}
+          </div>
+          <div className="team-row">
+            {teamMembers2.map((member, i) => (
+              <AnimatedTeamMember key={member.name} member={member} delay={0.1 + i * 0.1} />
+            ))}
+            {[...Array(4)].map((_, i) => (
+              <div className="team-member" key={`empty-${i}`}></div>
+            ))}
+          </div>
         </div>
       </div>
 
       </section>
 
-
-      <UsVision />
+      <div ref={usVisionRef}>
+        <UsVision />
+      </div>
 
       {/* ── SECȚIUNE DARK (Zâmbetul tău merită + paragrafe) ── */}
       {/* <section className="vision-dark-section">
