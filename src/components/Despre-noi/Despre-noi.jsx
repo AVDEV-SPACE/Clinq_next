@@ -157,14 +157,13 @@ const DespreNoi = () => {
     const handleScroll = () => {
       if (!teamRef.current || !usVisionRef.current) return;
 
-      const teamRect = teamRef.current.getBoundingClientRect();
       const usVisionRect = usVisionRef.current.getBoundingClientRect();
 
-      // Stop sticky when UsVision section is reached
-      setStickyActive(usVisionRect.top > window.innerHeight * 0.3);
+      // Stop sticky when UsVision section starts appearing (top of viewport)
+      setStickyActive(usVisionRect.top > window.innerHeight);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
