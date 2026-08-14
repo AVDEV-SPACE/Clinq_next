@@ -161,20 +161,16 @@ const DespreNoi = () => {
     const stickyContainer = document.querySelector('.team-sticky-title-container');
     if (!stickyContainer) return;
 
-    // Find third UsVision card and calculate distance
-    const findEndPoint = () => {
-      const thirdCard = document.getElementById('vision-card-third');
-      if (!thirdCard) return null;
-      return thirdCard.offsetTop;
-    };
-
-    // Wait for DOM to render all elements
+    // Wait for all elements to render (increased timeout)
     const timer = setTimeout(() => {
-      const thirdCardTop = findEndPoint();
-      if (!thirdCardTop) return;
+      const thirdCard = document.getElementById('vision-card-third');
+      if (!thirdCard || !teamRef.current) return;
 
       const teamTop = teamRef.current.offsetTop;
+      const thirdCardTop = thirdCard.offsetTop;
       const scrollDistance = thirdCardTop - teamTop;
+
+      if (scrollDistance <= 0) return; // Safety check
 
       const ctx = gsap.context(() => {
         gsap.fromTo(
@@ -190,10 +186,10 @@ const DespreNoi = () => {
             },
           }
         );
-      });
+      }, teamRef);
 
       return () => ctx.revert();
-    }, 150);
+    }, 500); // Increased from 150ms to 500ms
 
     return () => clearTimeout(timer);
   }, []);
