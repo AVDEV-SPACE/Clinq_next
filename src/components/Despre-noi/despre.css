@@ -121,26 +121,19 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 1;
-  transition: opacity 0.3s ease;
 }
 
-.team-section-wrapper.is-hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* STICKY TITLE CONTAINER — CENTER POSITION */
+/* STICKY TITLE CONTAINER — PINNED BY GSAP */
 .team-sticky-title-container {
-  position: sticky;
-  top: 50%;
-  transform: translateY(-50%);
   z-index: 15;
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
   pointer-events: none;
-  will-change: transform;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
 }
 
 .team-sticky-title {

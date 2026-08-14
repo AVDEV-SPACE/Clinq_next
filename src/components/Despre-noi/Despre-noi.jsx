@@ -1,12 +1,16 @@
 'use client'
-import React, { useRef, useEffect, useState } from "react";
+import React, { useRef, useEffect } from "react";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import "./despre.css";
 import Navbar from "../Navbar";
 import Footer from "../Footer";
 import Link from "next/link";
 import UsVision from "../UsVision/UsVision";
+
+gsap.registerPlugin(ScrollTrigger);
 
 
 
@@ -144,7 +148,6 @@ const DespreNoi = () => {
   // TODO: Adaugă medicii reali cu titlurile verificate și recunoscute de Ministerul Sănătății (Art. 16 Cod Deontologic CMSR)
   const teamRef = useRef(null);
   const usVisionRef = useRef(null);
-  const [stickyActive, setStickyActive] = useState(true);
 
   const teamMembers1 = [
     { name: "Dr. Stefanescu", spec: "Medic Stomatolog", img: "doctor.jpg" },
@@ -154,17 +157,27 @@ const DespreNoi = () => {
   const teamMembers2 = [];
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (!teamRef.current || !usVisionRef.current) return;
+    if (!teamRef.current || !usVisionRef.current) return;
 
-      const usVisionRect = usVisionRef.current.getBoundingClientRect();
+    const ctx = gsap.context(() => {
+      const stickyContainer = document.querySelector('.team-sticky-title-container');
+      if (!stickyContainer) return;
 
-      // Stop sticky when UsVision section starts appearing (top of viewport)
-      setStickyActive(usVisionRect.top > window.innerHeight);
-    };
+      // Pin the title to viewport while scrolling through team section
+      ScrollTrigger.create({
+        trigger: teamRef.current,
+        start: 'top top',
+        end: () => {
+          const usVisionTop = usVisionRef.current?.offsetTop || 0;
+          return `${usVisionTop}px`;
+        },
+        pin: stickyContainer,
+        pinSpacing: false,
+        markers: false,
+      });
+    });
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -182,7 +195,7 @@ const DespreNoi = () => {
           </div>
         </div>
 
-      <div ref={teamRef} className={`team-section-wrapper ${stickyActive ? 'is-sticky' : 'is-hidden'}`}>
+      <div ref={teamRef} className="team-section-wrapper">
 
         {/* STICKY TITLE - PLAIN TEXT IN CENTER */}
         <div className="team-sticky-title-container">
