@@ -168,20 +168,6 @@ const UsVision = () => {
 
       <div ref={containerRef} className="vision-section-container" style={{ position: 'relative', zIndex: 10, paddingBottom: '7em' }}>
 
-        {/* Top-Left Corner Text */}
-        <AnimatedText delay={0.2} className="vision-corner-text vision-corner--top-left">
-          <p>
-            La Dental, ne dedicăm exclusiv excelenței în stomatologie.
-          </p>
-        </AnimatedText>
-
-        {/* Bottom-Right Corner Text */}
-        <AnimatedText delay={0.4} className="vision-corner-text vision-corner--bottom-right">
-          <p>
-            Fiecare tratament este personalizat, realizat cu tehnologii de ultimă generație și materiale premium, pentru a-ți oferi nu doar un zâmbet perfect, ci și încredere deplină în sănătatea și estetica dentară.
-          </p>
-        </AnimatedText>
-
         {/* Outer: flex row — cards left */}
         <div className="vision-outer">
           <div className="vision-cards-col">

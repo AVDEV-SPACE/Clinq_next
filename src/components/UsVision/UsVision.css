@@ -22,35 +22,6 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
   overflow: visible;
 }
 
-/* CORNER TEXT — AWWARDS STYLE DESIGN */
-.vision-corner-text {
-  position: fixed;
-  z-index: 20;
-  max-width: 280px;
-  pointer-events: none;
-}
-
-.vision-corner-text p {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(11px, 1.2vw, 14px);
-  font-weight: 400;
-  line-height: 1.6;
-  color: rgba(250, 247, 243, 0.65);
-  margin: 0;
-  letter-spacing: 0.02em;
-}
-
-.vision-corner--top-left {
-  top: clamp(20px, 4vh, 60px);
-  left: clamp(15px, 3vw, 40px);
-}
-
-.vision-corner--bottom-right {
-  bottom: clamp(20px, 4vh, 60px);
-  right: clamp(15px, 3vw, 40px);
-  text-align: right;
-}
-
 /* Sticky wrapper - rămâne la 2em de sus */
 .sticky-wrapper {
   position: sticky;
@@ -218,46 +189,7 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
   }
 }
 
-@media (max-width: 768px) {
-  .vision-corner-text {
-    max-width: 220px;
-  }
-
-  .vision-corner-text p {
-    font-size: clamp(10px, 1vw, 12px);
-  }
-
-  .vision-corner--top-left {
-    top: clamp(15px, 3vh, 40px);
-    left: clamp(12px, 2.5vw, 25px);
-  }
-
-  .vision-corner--bottom-right {
-    bottom: clamp(15px, 3vh, 40px);
-    right: clamp(12px, 2.5vw, 25px);
-  }
-}
-
 @media (max-width: 480px) {
-  .vision-corner-text {
-    max-width: 180px;
-  }
-
-  .vision-corner-text p {
-    font-size: 10px;
-    line-height: 1.5;
-  }
-
-  .vision-corner--top-left {
-    top: 12px;
-    left: 12px;
-  }
-
-  .vision-corner--bottom-right {
-    bottom: 12px;
-    right: 12px;
-  }
-
   .vision-card {
     padding: 1.5rem;
   }
