@@ -1,6 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* FORCE MONTSERRAT EVERYWHERE - HIGHEST PRIORITY */
+* {
+  font-family: inherit;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.page-title, .gradient-text,
+.title, .heading,
+[class*="title"], [class*="heading"],
+.vision-card__title,
+.founder-title-line1,
+.founder-title-line,
+.nav-overlay-link,
+.navbar-logo {
+  font-family: 'Montserrat', sans-serif !important;
+  font-weight: 400 !important;
+}
 
 
 
@@ -10,7 +31,10 @@
   --text2: #000;
   --project: #b0b0b0;
   --project-text: #d87236;
-  --title-font-family: 'Playfair Display', serif;
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display-serif: 'Montserrat', sans-serif;
+  --title-font-family: var(--font-display-serif);
+  --title-font-weight: 400;
   --title-font-size: clamp(2.4rem, 8vw, 9rem);
 }
 
@@ -51,6 +75,10 @@ body {
   height: 100%;
   overflow-x: hidden;
   background-color: var(--bg) !important;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 .transition-overlay {
@@ -111,9 +139,12 @@ body {
 h1,
 h2,
 h3 {
-  font-weight: 400;
+  font-weight: 400 !important;
+  font-family: var(--font-display-serif) !important;
 }
 .gradient-text {
+  font-family: 'Montserrat', sans-serif !important;
+  font-weight: 400 !important;
   background: linear-gradient(90deg, #662009 0%, #863013 30% , #831304 60%, #fb923c 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -125,7 +156,8 @@ h1 {
   font-size: var(--title-font-size);
   line-height: 0.82 !important;
   letter-spacing: -5px;
-  font-family: var(--title-font-family);
+  font-family: 'Montserrat', sans-serif !important;
+  font-weight: 400 !important;
 }
 .h1 {
   font-size: var(--title-font-size);
@@ -135,10 +167,11 @@ h1 {
 
 /* Shared title style for all AnimatedH1 / AnimatedH1MultiLine components */
 .page-title {
-  font-family: var(--title-font-family) !important;
+  font-family: 'Montserrat', sans-serif !important;
   font-size: var(--title-font-size) !important;
   line-height: 1.05;
   margin: 0;
+  font-weight: 400 !important;
 }
 /* Wrapper-ul general pentru multi-line */
 .multi-line-titles {
@@ -170,6 +203,8 @@ h2 {
   font-size: 3.375rem;
   line-height: 0.85;
   letter-spacing: -3px;
+  font-family: 'Montserrat', sans-serif !important;
+  font-weight: 400 !important;
   background: linear-gradient(-90deg, #852b0d 0%, #f0722f 30%, #831304 60%, #fb923c 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -186,22 +221,32 @@ h2 {
 }
 h3 {
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
+  font-family: 'Montserrat', sans-serif !important;
+}
+
+/* FORCE MONTSERRAT pe ORICE titlu din app */
+h1, h2, h3, .page-title, .h1, .h2, .h3,
+.title, .heading, [class*="title"], [class*="heading"],
+.gradient-text, .vision-card__title {
+  font-family: 'Montserrat', 'Arial', sans-serif !important;
+  font-weight: 400 !important;
 }
 
 p {
   font-size: 0.75rem;
-  font-weight: 500;
-  font-family: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  font-weight: 400;
+  font-family: var(--font-sans);
 }
 
 a {
   text-decoration: none;
   font-weight: 500;
   font-size: 0.75rem;
+  font-family: var(--font-sans);
 }
 #secondary-h3{
-  font-family: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  font-family: var(--font-sans);
 }
 
 h1,
@@ -389,9 +434,9 @@ a {
 }
 
 .footer-message-text {
-  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-family: 'Montserrat', sans-serif !important;
   font-size: clamp(1.2rem, 2vw, 1.8rem);
-  font-weight: 300;
+  font-weight: 400 !important;
   letter-spacing: 0.02em;
   color: rgba(20, 20, 20, 0.904);
   margin: 0;
@@ -426,6 +471,7 @@ a {
   gap: 1.5rem;
   margin-bottom: 2rem;
   align-items: center;
+  justify-content: flex-start;
 }
 
 .footer-social-links a {
@@ -479,9 +525,9 @@ a {
 }
 
 .foot-hook {
-  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-family: 'Montserrat', sans-serif !important;
   font-size: clamp(1.6rem, 2.5vw, 2.8rem);
-  font-weight: 400;
+  font-weight: 400 !important;
   color: #fffcf5;
   margin: 0;
   line-height: 1.2;
@@ -569,8 +615,8 @@ a {
 }
 
 .footer-outro-content h1 {
-  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
-  font-weight: 400;
+  font-family: 'Montserrat', sans-serif !important;
+  font-weight: 400 !important;
   color: rgba(255, 252, 245, 0.6);
   margin: 0;
   letter-spacing: 0.05em;
