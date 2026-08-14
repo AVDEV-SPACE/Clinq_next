@@ -83,6 +83,12 @@ const UsVision = () => {
     if (!mounted || !sectionRef.current || !stickyWrapperRef.current || !containerRef.current) return;
 
     const ctx = gsap.context(() => {
+      const section = sectionRef.current;
+      const stickyWrapper = stickyWrapperRef.current;
+      const container = containerRef.current;
+
+      if (!section || !stickyWrapper || !container) return;
+
       // Label wipe
       if (labelWipeRef.current) {
         gsap.set(labelWipeRef.current, { scaleX: 1 });
@@ -92,48 +98,21 @@ const UsVision = () => {
         });
       }
 
-      // Calculăm distanța pentru sticky
-      const stickyWrapper = stickyWrapperRef.current;
-      const container = containerRef.current;
-      const section = sectionRef.current;
+      // Pin sticky wrapper with reliable calculation
+      const wrapperHeight = stickyWrapper.offsetHeight;
+      const containerHeight = container.offsetHeight;
+      const maxScroll = Math.max(0, containerHeight - wrapperHeight);
 
-      if (!stickyWrapper || !container || !section) return;
-
-      // Obține dimensiunile
-      const containerRect = container.getBoundingClientRect();
-      const wrapperRect = stickyWrapper.getBoundingClientRect();
-      const sectionRect = section.getBoundingClientRect();
-
-      // Poziția inițială relativă la secțiune
-      const initialOffset = wrapperRect.top - sectionRect.top;
-      // Distanța maximă = înălțimea containerului - înălțimea wrapper-ului - padding-bottom dorit (7em = 112px)
-      const maxDistance = containerRect.height - wrapperRect.height - 112; // 112px = 7rem
-
-      // ScrollTrigger pentru efectul sticky
-      // Tipat explicit ca ScrollTrigger.Vars pentru a evita eroarea TS
-      // "Object literal may only specify known properties, and 'onComplete'
-      // does not exist in type 'StaticVars'" — cauzată de inferența greșită
-      // de tip pe proprietatea `end` (funcție care întoarce string).
-      const stConfig: ScrollTrigger.Vars = {
-        trigger: section,
-        start: "top top",
-        end: () => `+=${maxDistance + initialOffset}`,
-        onUpdate: (self) => {
-          const progress = self.progress;
-          let yOffset = progress * maxDistance;
-
-          // Limitează offset-ul la maxim
-          yOffset = Math.min(Math.max(yOffset, 0), maxDistance);
-
-          // Aplică transform
-          gsap.set(stickyWrapper, {
-            y: yOffset,
-            position: 'relative'
-          });
-        }
-      };
-
-      ScrollTrigger.create(stConfig);
+      gsap.to(stickyWrapper, {
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: `+=${maxScroll}`,
+          pin: true,
+          pinSpacing: false,
+          markers: false,
+        },
+      });
 
       // Cards stagger reveal
       cardRefs.current.forEach((card, i) => {
