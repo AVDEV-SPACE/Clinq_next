@@ -159,22 +159,29 @@ const DespreNoi = () => {
   useEffect(() => {
     if (!teamRef.current || !usVisionRef.current) return;
 
-    const ctx = gsap.context(() => {
-      const stickyContainer = document.querySelector('.team-sticky-title-container');
-      if (!stickyContainer) return;
+    const stickyContainer = document.querySelector('.team-sticky-title-container');
+    if (!stickyContainer) return;
 
-      // Pin the title to viewport while scrolling through team section
-      ScrollTrigger.create({
-        trigger: teamRef.current,
-        start: 'top top',
-        end: () => {
-          const usVisionTop = usVisionRef.current?.offsetTop || 0;
-          return `${usVisionTop}px`;
-        },
-        pin: stickyContainer,
-        pinSpacing: false,
-        markers: false,
-      });
+    // Calculate scroll distance
+    const teamTop = teamRef.current.offsetTop;
+    const usVisionTop = usVisionRef.current.offsetTop;
+    const scrollDistance = usVisionTop - teamTop;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        stickyContainer,
+        { position: 'fixed', top: '50%', transform: 'translateY(-50%)', zIndex: 15 },
+        {
+          scrollTrigger: {
+            trigger: teamRef.current,
+            start: 'top top',
+            end: `+=${scrollDistance}`,
+            pin: true,
+            pinSpacing: false,
+            markers: false,
+          },
+        }
+      );
     });
 
     return () => ctx.revert();

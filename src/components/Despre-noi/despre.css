@@ -125,7 +125,6 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
 
 /* STICKY TITLE CONTAINER — PINNED BY GSAP */
 .team-sticky-title-container {
-  z-index: 15;
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
@@ -133,7 +132,7 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
+  will-change: transform;
 }
 
 .team-sticky-title {
