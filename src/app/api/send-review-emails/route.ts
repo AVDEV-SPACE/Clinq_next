@@ -1,18 +1,47 @@
-// app/api/send-review-emails/route.ts
+// src/app/api/send-reviews/route.ts
+/**
+ * 🎯 API MASTER pentru review-uri - OPTIMIZAT pentru Vercel Cron
+ *
+ * ✅ Funcționează cu cron-ul tău existent (zilnic la 20:00)
+ * ✅ Trimite AMBELE: SMS + Email
+ * ✅ Acceptă request-uri de la Vercel Cron fără autentificare
+ * ✅ Logging detaliat pentru debugging
+ */
+
 import { NextRequest, NextResponse } from 'next/server';
 import { sql } from '@/lib/db';
-import { sendMail } from '@/lib/mailer';
+import twilio from 'twilio';
+import sgMail from '@sendgrid/mail';
 
-const REVIEW_FORM_BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://clinq-next.vercel.app';
+// Configurare Twilio
+const twilioClient = twilio(
+  process.env.TWILIO_SID!,
+  process.env.TWILIO_TOKEN!
+);
 
-const GOOGLE_REVIEW_URL = `https://search.google.com/local/writereview?placeid=ChIJ7e2UjRXcN0cR_nJCHrIOFXw`;
+// Configurare SendGrid
+const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
+const SENDGRID_FROM_EMAIL = process.env.SENDGRID_FROM_EMAIL || process.env.EMAIL_FROM_ADDRESS || '';
+
+if (SENDGRID_API_KEY) {
+  sgMail.setApiKey(SENDGRID_API_KEY);
+} else {
+  console.error('❌ SENDGRID_API_KEY lipsă în variabilele de mediu!');
+}
+
+// Link-uri
+const REVIEW_LINK = process.env.CLINIC_REVIEW_LINK || `https://search.google.com/local/writereview?placeid=ChIJNxs6dpPdN0cRA9MzECpheQs`;
+const GOOGLE_REVIEW_URL = `https://search.google.com/local/writereview?placeid=ChIJNxs6dpPdN0cRA9MzECpheQs`;
 
 type PendingReview = {
   id: string;
-  email: string;
   name: string;
+  email: string;
+  phone: string;
   service: string;
-  phone: string | null;
+  sent: boolean;
+  failed_attempts: number | null;
+  review_scheduled_for: string;
 };
 
 // Verificare runtime a env vars Neon — nu blocăm build-ul, dar
@@ -23,160 +52,84 @@ function assertDbEnv() {
   }
 }
 
-/* ─────────────────────────────────────────────────────────────────────
-   EMAIL REVIEW — Dentaal dental clinic brand
-────────────────────────────────────────────────────────────────────*/
-function getReviewEmailHTML(name: string, service: string, email: string): string {
-  return /* html */ `
-<!DOCTYPE html>
-<html lang="ro">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mulțumim pentru vizită · Dentaal</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-</head>
-<body style="margin:0;padding:0;background:#dad3d3;font-family:'DM Sans',system-ui,sans-serif;">
-
-  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#dad3d3;padding:40px 16px;">
-    <tr>
-      <td align="center">
-        <table width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%;">
-
-          <!-- ══ HERO HEADER ══ -->
-          <tr>
-            <td style="background:linear-gradient(160deg,#2d1810 0%,#462513 100%);border-radius:16px 16px 0 0;padding:64px 48px 52px;text-align:center;border-bottom:1px solid #3d2a20;position:relative;">
-
-              <!-- Ornament -->
-              <div style="margin-bottom:28px;">
-                <span style="display:inline-block;width:48px;height:1px;background:linear-gradient(90deg,transparent,#d4663e);vertical-align:middle;"></span>
-                <span style="display:inline-block;width:5px;height:5px;background:#d4663e;border-radius:50%;margin:0 12px;vertical-align:middle;"></span>
-                <span style="display:inline-block;width:48px;height:1px;background:linear-gradient(90deg,#d4663e,transparent);vertical-align:middle;"></span>
-              </div>
-
-              <!-- Logo text -->
-              <h1 style="margin:0 0 6px;font-family:'Playfair Display',serif;font-size:52px;font-weight:400;font-style:italic;color:#faf7f3;letter-spacing:2px;line-height:1;">Dentaal</h1>
-              <p style="margin:0 0 36px;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:#faf7f3;">Clinică Stomatologică Premium</p>
-
-              <!-- Main headline -->
-              <h2 style="margin:0;font-family:'Playfair Display',serif;font-size:34px;font-weight:400;color:#faf7f3;line-height:1.3;">
-                Mulțumim pentru<br>
-                <em style="color:#faf7f3;">vizita ta</em>
-              </h2>
-
-            </td>
-          </tr>
-
-          <!-- ══ BODY ══ -->
-          <tr>
-            <td style="background:#faf7f3;padding:52px 48px 44px;">
-
-              <!-- Personalized message -->
-              <p style="margin:0 0 10px;font-family:'Playfair Display',serif;font-size:24px;font-style:italic;color:#2d1810;text-align:center;">
-                Bună, ${name}.
-              </p>
-              <p style="margin:0 0 36px;font-size:15px;color:#6b5040;line-height:1.8;text-align:center;">
-                Sperăm că serviciul de <strong style="color:#462513;">${service}</strong><br>
-                ți-a depășit așteptările și ai plecat cu un zâmbet sănătos.
-              </p>
-
-              <!-- Divider -->
-              <div style="text-align:center;margin-bottom:36px;">
-                <span style="display:inline-block;width:60px;height:1px;background:linear-gradient(90deg,transparent,#e8ddd5,transparent);vertical-align:middle;"></span>
-                <span style="display:inline-block;width:4px;height:4px;background:#d4663c;border-radius:50%;margin:0 10px;vertical-align:middle;opacity:0.5;"></span>
-                <span style="display:inline-block;width:60px;height:1px;background:linear-gradient(90deg,transparent,#e8ddd5,transparent);vertical-align:middle;"></span>
-              </div>
-
-              <!-- Review ask -->
-              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#fff;border-radius:14px;border:1px solid #e8ddd5;overflow:hidden;margin-bottom:32px;">
-                <tr>
-                  <td style="padding:36px 40px;text-align:center;">
-                    <!-- Stars -->
-                    <p style="margin:0 0 16px;font-size:28px;letter-spacing:6px;">⭐⭐⭐⭐⭐</p>
-                    <h3 style="margin:0 0 12px;font-family:'Playfair Display',serif;font-size:26px;font-weight:400;color:#2d1810;">Experiența ta contează</h3>
-                    <p style="margin:0 0 28px;font-size:14px;color:#9a7a6a;line-height:1.7;max-width:360px;margin-left:auto;margin-right:auto;">
-                      30 de secunde din timpul tău ne ajută să aducem mai mulți oameni spre experiența pe care tocmai ai trăit-o.
-                    </p>
-
-                    <!-- CTA Button -->
-                    <a href="${GOOGLE_REVIEW_URL}"
-                       style="display:inline-block;background:linear-gradient(135deg,#d4663c 0%,#d87236 100%);color:#fff;text-decoration:none;padding:16px 44px;border-radius:8px;font-weight:600;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;font-family:'DM Sans',sans-serif;">
-                      Lasă o recenzie →
-                    </a>
-
-                    <p style="margin:20px 0 0;font-size:12px;color:#b09080;">1 minut · Experiența ta contează</p>
-                  </td>
-                </tr>
-              </table>
-
-              <!-- Quote / brand statement -->
-              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#fff8f4;border-radius:10px;border-left:3px solid #d4663c;">
-                <tr>
-                  <td style="padding:24px 28px;">
-                    <p style="margin:0;font-family:'Playfair Display',serif;font-size:19px;font-style:italic;color:#6b5040;line-height:1.6;">
-                      „Fiecare pacient merită nu doar un zâmbet sănătos, ci o operă de artă care să le reflecte personalitatea."
-                    </p>
-                    <p style="margin:10px 0 0;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d4663c;">— Dr. Andrei Vasilescu</p>
-                  </td>
-                </tr>
-              </table>
-
-              <!-- Sign off -->
-              <p style="margin:40px 0 0;font-size:14px;color:#9a7a6a;text-align:center;line-height:1.7;">
-                Cu respect,<br>
-                <span style="font-family:'Playfair Display',serif;font-size:20px;color:#2d1810;font-style:italic;">Dr. Andrei Vasilescu & Echipa Dentaal</span>
-              </p>
-
-            </td>
-          </tr>
-
-          <!-- ══ FOOTER ══ -->
-          <tr>
-            <td style="background:#f5efe8;border-radius:0 0 16px 16px;padding:28px 48px;text-align:center;border-top:1px solid #e8ddd5;">
-              <div style="margin-bottom:14px;">
-                <span style="display:inline-block;width:24px;height:1px;background:#e8ddd5;vertical-align:middle;"></span>
-                <span style="display:inline-block;width:4px;height:4px;background:#d4663c;border-radius:50%;margin:0 8px;vertical-align:middle;opacity:0.4;"></span>
-                <span style="display:inline-block;width:24px;height:1px;background:#e8ddd5;vertical-align:middle;"></span>
-              </div>
-              <p style="margin:0 0 4px;font-size:12px;color:#b09080;letter-spacing:0.5px;">Clinica Dentaal · Strada Lalelelor nr.15</p>
-              <p style="margin:0 0 4px;font-size:12px;color:#b09080;">
-                <a href="tel:0745068273" style="color:#9a7a6a;text-decoration:none;">0745 068 273</a>
-                &nbsp;·&nbsp;
-                <a href="${REVIEW_FORM_BASE_URL}" style="color:#9a7a6a;text-decoration:none;">clinq-next.vercel.app</a>
-              </p>
-              <p style="margin:10px 0 0;font-size:11px;color:#c8b8ac;">© ${new Date().getFullYear()} Dentaal · Luni–Sâmbătă 9:00–19:00</p>
-            </td>
-          </tr>
-
-        </table>
-      </td>
-    </tr>
-  </table>
-
-</body>
-</html>`;
+function getReviewEmailHTML(name: string, service: string) {
+  return `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f5f5f5; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #FF6B35 0%, #FF8C42 100%); padding: 40px 30px; text-align: center; color: white; }
+        .header h1 { margin: 0; font-size: 28px; }
+        .content { padding: 40px 30px; text-align: center; }
+        .greeting { font-size: 18px; color: #333; margin-bottom: 20px; }
+        .message { color: #555; line-height: 1.6; margin: 20px 0; font-size: 16px; }
+        .cta { display: inline-block; background: #FF6B35; color: white; padding: 15px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; margin: 25px 0; }
+        .footer { background: #f5f5f5; padding: 20px; text-align: center; font-size: 12px; color: #999; }
+        .stars { font-size: 32px; margin: 15px 0; }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <div class="header">
+          <h1>✨ Mulțumim pentru vizită!</h1>
+        </div>
+        <div class="content">
+          <p class="greeting">Bună ${name}!</p>
+          <p class="message">
+            Sperăm că ai avut o experiență plăcută la Dental cu serviciul de <strong>${service}</strong>.<br><br>
+            Ne-ar ajuta enorm dacă ai lăsa un review pe Google. Îți ia doar 1 minut!
+          </p>
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <a href="${GOOGLE_REVIEW_URL}" class="cta">Lasă un review pe Google</a>
+          <p class="message">
+            Mulțumim pentru încredere!<br>
+            <strong>Echipa Dentaal</strong>
+          </p>
+        </div>
+        <div class="footer">
+         Dentaal | Strada Lalelelor nr.15
+        </div>
+      </div>
+    </body>
+    </html>
+  `;
 }
 
-/* ─────────────────────────────────────────────────────────────────────
-   API HANDLERS
-────────────────────────────────────────────────────────────────────*/
-export async function POST(request: NextRequest) {
-  const cronSecret = process.env.CRON_SECRET;
-  if (!cronSecret) {
-    console.error('Config error: lipsește CRON_SECRET în variabilele de mediu.');
-    return NextResponse.json(
-      { error: 'Server configuration error' },
-      { status: 500 }
-    );
+async function sendReviewSMS(review: PendingReview) {
+  // FIX: era `name` (variabilă nedefinită) — trebuie `review.name`
+  const message = `Buna ${review.name}! Ne-ar bucura mult un review sincer despre vizita ta la Dentaal: ${REVIEW_LINK} Multumim!`;
+
+  const formattedPhone = review.phone.startsWith('+')
+    ? review.phone
+    : `+40${review.phone.replace(/\D/g, '')}`;
+
+  const sms = await twilioClient.messages.create({
+    body: message,
+    from: process.env.TWILIO_NUMBER!,
+    to: formattedPhone,
+  });
+
+  return sms;
+}
+
+async function sendReviewEmail(review: PendingReview) {
+  if (!SENDGRID_FROM_EMAIL) {
+    throw new Error('Lipsește SENDGRID_FROM_EMAIL / EMAIL_FROM_ADDRESS în variabilele de mediu.');
   }
 
-  const authHeader = request.headers.get('authorization');
-  if (authHeader !== `Bearer ${cronSecret}`) {
-    return NextResponse.json(
-      { error: 'Unauthorized – invalid or missing token' },
-      { status: 401 }
-    );
-  }
+  await sgMail.send({
+    to: review.email,
+    from: { email: SENDGRID_FROM_EMAIL, name: ' Dental' },
+    subject: '🦷 Mulțumim pentru vizită! Ne lași un review?',
+    html: getReviewEmailHTML(review.name, review.service),
+  });
+}
+
+export async function POST(request: NextRequest) {
+  console.log('🚀 API /send-reviews apelat la:', new Date().toISOString());
 
   try {
     assertDbEnv();
@@ -185,83 +138,141 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: err.message }, { status: 500 });
   }
 
-  const now = new Date().toISOString();
-  // YYYY-MM-DD — filtru strict: doar rândurile create AZI
-  const todayCreated = now.split('T')[0];
-
   try {
-    const pending = (await sql`
-      SELECT id, email, name, service, phone
-      FROM pending_reviews
-      WHERE sent = false
-        AND created_at::date = ${todayCreated}::date
-      LIMIT 20
-    `) as PendingReview[];
+    // 1. Verifică autentificarea (permise request-uri de la Vercel Cron)
+    const authHeader = request.headers.get('authorization');
+    const userAgent = request.headers.get('user-agent');
+    const isVercelCron = userAgent?.toLowerCase().includes('vercel');
+    const cronSecret = process.env.CRON_SECRET;
 
-    if (!pending || pending.length === 0) {
-      return NextResponse.json(
-        { success: true, message: 'Nicio recenzie în așteptare', count: 0, current_time: now },
-        { status: 200 }
-      );
-    }
+    console.log('📋 Request info:', {
+      userAgent,
+      hasAuth: !!authHeader,
+      isVercelCron,
+    });
 
-    let successCount = 0;
-    let failedCount = 0;
-    const results: any[] = [];
-
-    for (const item of pending) {
-      try {
-        await sendMail({
-          to: item.email,
-          subject: `${item.name}, îți mulțumim pentru vizita ta 🦷`,
-          html: getReviewEmailHTML(item.name, item.service, item.email),
-          fromName: 'Clinica Dentaal',
-        });
-
-        await sql`
-          UPDATE pending_reviews
-          SET sent = true, sent_at = ${now}
-          WHERE id = ${item.id}
-        `;
-
-        successCount++;
-        results.push({ email: item.email, status: 'success' });
-      } catch (err: any) {
-        failedCount++;
-        const errorMessage = err.message || 'Eroare necunoscută';
-
-        await sql`
-          UPDATE pending_reviews
-          SET failed_attempts = COALESCE(failed_attempts, 0) + 1,
-              last_error = ${errorMessage}
-          WHERE id = ${item.id}
-        `;
-
-        results.push({ email: item.email, status: 'failed', error: errorMessage });
-        console.error(`Eroare trimitere review → ${item.email}:`, errorMessage);
+    if (!isVercelCron) {
+      if (!cronSecret) {
+        console.error('❌ CRON_SECRET lipsă în variabilele de mediu');
+        return NextResponse.json({ error: 'Server configuration error' }, { status: 500 });
+      }
+      if (authHeader !== `Bearer ${cronSecret}`) {
+        console.log('❌ Unauthorized request');
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
       }
     }
 
-    return NextResponse.json(
-      {
+    // 2. Găsește toate review-urile care trebuie trimise
+    const now = new Date().toISOString();
+    console.log('🔍 Căutare review-uri până la:', now);
+
+    const pendingReviews = (await sql`
+      SELECT *
+      FROM pending_reviews
+      WHERE sent = false
+        AND review_scheduled_for <= ${now}
+    `) as PendingReview[];
+
+    console.log(`📊 Review-uri găsite: ${pendingReviews?.length || 0}`);
+
+    if (!pendingReviews || pendingReviews.length === 0) {
+      console.log('ℹ️ Niciun review de trimis');
+      return NextResponse.json({
         success: true,
-        message: `${successCount} review-uri trimise, ${failedCount} eșuate`,
-        successCount,
-        failedCount,
-        results,
-        current_time: now,
+        message: 'No pending reviews to send',
+        count: 0,
+        timestamp: now,
+      });
+    }
+
+    let smsSuccess = 0;
+    let smsFailed = 0;
+    let emailSuccess = 0;
+    let emailFailed = 0;
+
+    // 3. Trimite review-uri pentru fiecare programare
+    for (const review of pendingReviews) {
+      console.log(`\n🔄 Procesare review pentru: ${review.name} (${review.email})`);
+
+      let smsOk = false;
+      let emailOk = false;
+
+      // Trimite SMS
+      try {
+        await sendReviewSMS(review);
+        smsSuccess++;
+        smsOk = true;
+        console.log(`✅ SMS trimis către: ${review.phone}`);
+      } catch (smsError: any) {
+        smsFailed++;
+        console.error(`❌ SMS eșuat pentru ${review.phone}:`, smsError.message);
+      }
+
+      // Trimite Email
+      try {
+        await sendReviewEmail(review);
+        emailSuccess++;
+        emailOk = true;
+        console.log(`✅ Email trimis către: ${review.email}`);
+      } catch (emailError: any) {
+        emailFailed++;
+        console.error(`❌ Email eșuat pentru ${review.email}:`, emailError.message);
+      }
+
+      // 4. Update status în baza de date
+      if (smsOk || emailOk) {
+        try {
+          await sql`
+            UPDATE pending_reviews
+            SET sent = true,
+                sms_sent = ${smsOk},
+                email_sent = ${emailOk},
+                sent_at = ${new Date().toISOString()}
+            WHERE id = ${review.id}
+          `;
+          console.log(`✅ Status actualizat pentru ID ${review.id}`);
+        } catch (updateErr: any) {
+          console.error(`❌ Eroare update pentru ID ${review.id}:`, updateErr.message);
+        }
+      } else {
+        const failedAttempts = (review.failed_attempts || 0) + 1;
+        await sql`
+          UPDATE pending_reviews
+          SET failed_attempts = ${failedAttempts},
+              last_error = 'Both SMS and Email failed'
+          WHERE id = ${review.id}
+        `;
+
+        console.log(`⚠️ Ambele canale eșuate pentru ID ${review.id}, încercări: ${failedAttempts}`);
+      }
+    }
+
+    // 5. Returnează rezultatul
+    const finalStats = {
+      success: true,
+      message: `Reviews processed successfully`,
+      timestamp: new Date().toISOString(),
+      stats: {
+        total: pendingReviews.length,
+        sms: { success: smsSuccess, failed: smsFailed },
+        email: { success: emailSuccess, failed: emailFailed },
       },
-      { status: 200 }
-    );
-  } catch (err: any) {
-    console.error('Critical error in send-review-emails:', err);
-    return NextResponse.json(
-      { error: 'Internal server error', details: err.message },
-      { status: 500 }
-    );
+    };
+
+    console.log('\n📊 REZULTAT FINAL:', finalStats);
+
+    return NextResponse.json(finalStats);
+  } catch (error: any) {
+    console.error('❌ EROARE GENERALĂ:', error);
+    return NextResponse.json({
+      success: false,
+      error: error.message,
+      timestamp: new Date().toISOString(),
+    }, { status: 500 });
   }
 }
 
+// GET pentru testare manuală și debugging
 export async function GET() {
   try {
     assertDbEnv();
@@ -270,21 +281,31 @@ export async function GET() {
     return NextResponse.json({ error: err.message }, { status: 500 });
   }
 
-  const todayDate = new Date().toISOString().slice(0, 10);
+  const now = new Date().toISOString();
+
+  console.log('🔍 GET request - verificare review-uri pending');
 
   try {
-    const data = await sql`
-      SELECT id, email, name, service, phone, sent, sent_at,
-             failed_attempts, last_error, review_email_scheduled_for, appointment_date
+    const pending = await sql`
+      SELECT *
       FROM pending_reviews
       WHERE sent = false
-        AND appointment_date = ${todayDate}::date
-      ORDER BY review_email_scheduled_for ASC
-      LIMIT 10
+        AND review_scheduled_for <= ${now}
     `;
 
-    return NextResponse.json({ pending_count: data?.length || 0, items: data || [] });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    const response = {
+      pending: pending || [],
+      count: pending?.length || 0,
+      current_time: now,
+      message: 'Use POST with proper authentication to send reviews',
+      note: 'Vercel Cron poate apela POST fără autentificare',
+    };
+
+    console.log('📊 GET response:', response);
+
+    return NextResponse.json(response);
+  } catch (error: any) {
+    console.error('❌ Eroare GET:', error);
+    return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }

@@ -35,7 +35,7 @@ const RESEND_KEY = process.env.RESEND_KEY || process.env.RESEND_API_KEY;
 
 /** Expeditorul implicit al platformei (SendGrid / SMTP). */
 export const FROM_EMAIL =
-  process.env.SENDGRID_FROM_EMAIL || process.env.EMAIL_FROM_ADDRESS || 'avdev.space@gmail.com';
+  process.env.SENDGRID_FROM_EMAIL || process.env.EMAIL_FROM_ADDRESS || '';
 
 /** Adresa pe care o citește clinica pentru notificările interne. */
 export const CLINIC_EMAIL = process.env.EMAIL_FROM_ADDRESS || FROM_EMAIL;
@@ -73,13 +73,14 @@ function transportOrder(): Transport[] {
 let smtpTransporter: nodemailer.Transporter | null = null;
 function getSmtpTransporter() {
   const pass = process.env.GMAIL_APP_PASSWORD || process.env.EMAIL_PASS;
-  if (!pass) return null;
+  const user = process.env.EMAIL_FROM_ADDRESS || FROM_EMAIL;
+  if (!pass || !user) return null;
   if (!smtpTransporter) {
     smtpTransporter = nodemailer.createTransport({
       host: 'smtp.gmail.com',
       port: 587,
       secure: false,
-      auth: { user: process.env.EMAIL_FROM_ADDRESS || FROM_EMAIL, pass },
+      auth: { user, pass },
       pool: true,
       maxConnections: 3,
     });
@@ -110,6 +111,7 @@ async function sendViaResend({ to, subject, html, fromName, replyTo }: MailInput
 
 async function sendViaSendGrid({ to, subject, html, fromName, replyTo }: MailInput) {
   if (!SENDGRID_API_KEY) throw new Error('SENDGRID_API_KEY lipsă');
+  if (!FROM_EMAIL) throw new Error('SENDGRID_FROM_EMAIL / EMAIL_FROM_ADDRESS lipsă');
   try {
     await sgMail.send({
       to,
@@ -128,9 +130,10 @@ async function sendViaSendGrid({ to, subject, html, fromName, replyTo }: MailInp
 
 async function sendViaSmtp({ to, subject, html, fromName, replyTo }: MailInput) {
   const transporter = getSmtpTransporter();
-  if (!transporter) throw new Error('neconfigurat (lipsește GMAIL_APP_PASSWORD / EMAIL_PASS)');
+  if (!transporter) throw new Error('neconfigurat (lipsește GMAIL_APP_PASSWORD / EMAIL_PASS sau EMAIL_FROM_ADDRESS)');
+  const user = process.env.EMAIL_FROM_ADDRESS || FROM_EMAIL;
   await transporter.sendMail({
-    from: `"${fromName || 'Clinica Dentaal'}" <${process.env.EMAIL_FROM_ADDRESS || FROM_EMAIL}>`,
+    from: `"${fromName || 'Clinica Dentaal'}" <${user}>`,
     to,
     subject,
     html,
