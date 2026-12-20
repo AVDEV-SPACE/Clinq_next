@@ -21,7 +21,8 @@ const twilioClient = twilio(
 
 // Configurare SendGrid
 const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
-const SENDGRID_FROM_EMAIL = process.env.SENDGRID_FROM_EMAIL || 'avdev.space@gmail.com';
+const SENDGRID_FROM_EMAIL =
+  process.env.SENDGRID_FROM_EMAIL || process.env.EMAIL_FROM_ADDRESS || '';
 
 if (SENDGRID_API_KEY) {
   sgMail.setApiKey(SENDGRID_API_KEY);
@@ -30,7 +31,9 @@ if (SENDGRID_API_KEY) {
 }
 
 // Link-uri
-const REVIEW_LINK = process.env.CLINIC_REVIEW_LINK || `https://search.google.com/local/writereview?placeid=ChIJNxs6dpPdN0cRA9MzECpheQs`;
+const REVIEW_LINK =
+  process.env.CLINIC_REVIEW_LINK ||
+  `https://search.google.com/local/writereview?placeid=ChIJNxs6dpPdN0cRA9MzECpheQs`;
 const GOOGLE_REVIEW_URL = `https://search.google.com/local/writereview?placeid=ChIJNxs6dpPdN0cRA9MzECpheQs`;
 
 type PendingReview = {
@@ -116,6 +119,12 @@ async function sendReviewSMS(review: PendingReview) {
 }
 
 async function sendReviewEmail(review: PendingReview) {
+  if (!SENDGRID_FROM_EMAIL) {
+    throw new Error(
+      'Lipsește SENDGRID_FROM_EMAIL / EMAIL_FROM_ADDRESS în variabilele de mediu.'
+    );
+  }
+
   await sgMail.send({
     to: review.email,
     from: { email: SENDGRID_FROM_EMAIL, name: ' Dental' },
@@ -260,11 +269,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(finalStats);
   } catch (error: any) {
     console.error('❌ EROARE GENERALĂ:', error);
-    return NextResponse.json({
-      success: false,
-      error: error.message,
-      timestamp: new Date().toISOString(),
-    }, { status: 500 });
+    return NextResponse.json(
+      {
+        success: false,
+        error: error.message,
+        timestamp: new Date().toISOString(),
+      },
+      { status: 500 }
+    );
   }
 }
 
