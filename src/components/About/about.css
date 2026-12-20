@@ -161,6 +161,162 @@ p.study-title { margin-bottom: 0.35em; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════
+   MOBILE HERO — aceeași compoziție ca pe desktop, scalată uniform
+   ───────────────────────────────────────────────────────────────────
+   Toate lungimile de pe desktop sunt convertite 1:1 în vw, cu referință
+   1440px (÷14.4). Restul valorilor (%, translate, flex) sunt deja
+   relative, deci colajul iese o scalare uniformă a celui de pe desktop,
+   cu factor = lățimea ecranului / 1440:
+
+     .hero-studies min-height   1260px (140vh) → 87.5vw
+     .hero-studies padding-top   225px  (25vh) → 15.6vw
+     .study-1                  500×500px       → 34.7×34.7vw
+     .study-2                  600×500px       → 41.7×34.7vw   top 5em → 5.6vw
+     .study-3                    300px         → 20.8vw
+     .study-shot(2) offset  top 240px/right 16 → 16.7vw / 1.1vw
+
+   Fiindcă `min-height` rămâne proporțional (87.5vw), procentele
+   `.study-1 { top: -29% }` și `.study-3 { bottom: 15% }` se rezolvă tot
+   proporțional — nu mai e nevoie să le convertesc.
+
+   Singura abatere e ancorarea pe verticală: pe desktop `.hero-container`
+   e 100vh și `.hero-studies` e tras înapoi cu -29rem. Raportul acela nu
+   se poate păstra pe un ecran în portret (aspect complet diferit) fără ca
+   imaginile să cadă sub fold, așa că titlul primește o înălțime mai mică
+   și colajul intră în flux normal — exact ca să stea în zona de mijloc.
+   ═══════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .hero {
+    height: auto !important;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 2rem;
+  }
+
+  .hero-container {
+    height: auto !important;
+    min-height: 38vh;
+    min-height: 38svh;
+    flex: 0 0 auto;
+    padding: 5rem 1.25rem 0;
+  }
+
+  .hero #secondary-h3,
+  .hero .hero-copy h3 {
+    width: 100%;
+    max-width: 30rem;
+  }
+
+  .hero-studies {
+    display: block !important;
+    position: relative;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 87.5vw !important;
+    margin: 0 !important;
+    padding: 15.6vw 5vw 0.3vh !important;
+    overflow: visible !important;
+  }
+
+  /* cele două imagini mari, al doilea decalat în jos-stânga */
+  .hero-studies .study-shots {
+    display: flex !important;
+    position: relative;
+    z-index: 3;
+    width: 100%;
+  }
+  .hero-studies .study-shot {
+    flex: 1 !important;
+    position: relative !important;
+    width: auto !important;
+    height: auto !important;
+    aspect-ratio: auto !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+  .hero-studies .study-shot:nth-child(1) {
+    inset: auto !important;
+    z-index: 1;
+  }
+  .hero-studies .study-shot:nth-child(2) {
+    top: 16.7vw !important;
+    right: 1.1vw !important;
+    left: auto !important;
+    bottom: auto !important;
+    z-index: 2;
+  }
+
+  /* cele trei imagini flotante */
+  .hero-studies .study-1,
+  .hero-studies .study-2,
+  .hero-studies .study-3 {
+    position: absolute !important;
+    height: auto !important;
+    aspect-ratio: auto !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+  }
+  .hero-studies .study-1 {
+    top: -29% !important; left: 0 !important;
+    right: auto !important; bottom: auto !important;
+    width: 34.7vw !important; height: 34.7vw !important;
+    padding: 0 !important;
+    transform: none !important;
+    z-index: 1;
+  }
+  .hero-studies .study-2 {
+    top: 5.6vw !important; left: 50% !important;
+    right: auto !important; bottom: auto !important;
+    width: 41.7vw !important; height: 34.7vw !important;
+    padding: 0.7vw !important;
+    transform: none !important;
+    z-index: 2;
+  }
+  .hero-studies .study-3 {
+    bottom: 15% !important; left: 25% !important;
+    top: auto !important; right: auto !important;
+    width: 20.8vw !important;
+    padding: 0 !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 4;
+  }
+
+  /* imaginea din study-1/study-2 e 30% din cutia ei, ca pe desktop */
+  .hero-studies .study-1 .study-img,
+  .hero-studies .study-2 .study-img {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 30% !important;
+    height: auto !important;
+  }
+  .hero-studies .study-3 .study-img {
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  /* proporția naturală a fiecărei imagini, ca pe desktop */
+  .hero-studies .hero-imgs { height: auto !important; }
+
+  /* Parallax-ul translatează imaginea ±60px — valoare absolută, deci pe
+     un colaj scalat la ~26% ar muta imaginile mici complet de pe poziție.
+     Îl oprim pe mobil ca aranjamentul să rămână cel de pe desktop. */
+  .hero-studies .hero-imgs img {
+    height: auto !important;
+    transform: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
    2. DE CE NOI
    ═══════════════════════════════════════════════════════════════════ */
 .hero-choose-us {
@@ -184,6 +340,9 @@ p.study-title { margin-bottom: 0.35em; }
   max-width: 1300px;
   margin: 0 auto;
 }
+
+/* varianta cu hero-ul optimizat: primul card urcă în hero, aici rămân 3 */
+.choose-us-grid--three { grid-template-columns: repeat(3, 1fr); }
 .choose-us-card {
   backdrop-filter: blur(60px) saturate(9);
   -webkit-backdrop-filter: blur(60px) saturate(9);
@@ -255,9 +414,9 @@ p.study-title { margin-bottom: 0.35em; }
 .card-content { display: flex; flex-direction: column; gap: 1rem; }
 .card-icon { width: 48px; height: 48px; }
 .card-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Montserrat', serif;
   font-size: clamp(1.3rem, 1.5vw, 1.8rem);
-  font-weight: 400;
+  font-weight: 400 !important;
   color: rgb(250, 247, 243);
   margin: 0;
   letter-spacing: -0.01em;
@@ -280,18 +439,23 @@ p.study-title { margin-bottom: 0.35em; }
 /* ═══════════════════════════════════════════════════════════════════
    3. DOCTOR / FOUNDER
    ═══════════════════════════════════════════════════════════════════ */
+/* Geometrie identică cu secțiunea why-us (.hero-choose-us + .choose-us-grid):
+   secțiunea ocupă toată lățimea și ține padding-ul, iar containerul se
+   plafonează la aceeași lățime ca grila de carduri de acolo. Așa rândul de
+   carduri de aici (.founder-stats, care ocupă tot containerul) se aliniază
+   exact cu cardurile din why-us. */
 .founder-section {
-  padding: 6rem 2rem;
-  max-width: 1400px;
-  margin: 0 auto;
+  padding: clamp(60px, 10vh, 100px) 5vw;
   background-color: var(--bg);
+  position: relative;
 }
 .founder-title-wrapper { margin-bottom: 1rem; }
 .founder-title-line1 {
   overflow: hidden;
   margin: 0; padding: 0;
-  font-size: var(--h1-size) !important;
-  font-weight: 700;
+  font-size: clamp(2.4rem, 8vw, 9rem) !important;
+  font-weight: 400 !important;
+  font-family: 'Montserrat', sans-serif !important;
   background: linear-gradient(-90deg, #852b0d 0%, #f0722f 30%, #831304 60%, #fb923c 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -301,8 +465,10 @@ p.study-title { margin-bottom: 0.35em; }
 }
 .founder-name {
   display: inline-block;
-  font-size: clamp(2rem, 5vw, 4rem);
-  line-height: 1.1;
+  font-size: clamp(2.4rem, 8vw, 9rem) !important;
+  font-family: 'Montserrat', sans-serif !important;
+  font-weight: 400 !important;
+  line-height: 0.82;
 }
 
 /* Desktop / tablet: [imagine | text] pe primul rând, stats pe toată lățimea dedesubt */
@@ -311,6 +477,9 @@ p.study-title { margin-bottom: 0.35em; }
   grid-template-columns: 1.5fr 2.5fr;
   gap: 4rem;
   align-items: center;
+  /* aceeași plafonare ca .choose-us-grid */
+  max-width: 1300px;
+  margin: 0 auto;
 }
 .founder-image-col { position: relative; min-width: 0; }
 .founder-image-wrapper { position: relative; width: 100%; aspect-ratio: 1/1; overflow: hidden; }
@@ -321,9 +490,13 @@ p.study-title { margin-bottom: 0.35em; }
 
 /* Tablet lat — coloane mai strânse, dar tot pe rând */
 @media (max-width: 1100px) {
-  .founder-section { padding: 5rem 1.5rem; }
   .founder-container { grid-template-columns: 1fr 1.4fr; gap: 2.5rem; }
   .founder-content-col { gap: 1.25rem; }
+}
+
+/* același breakpoint și aceeași valoare ca .hero-choose-us */
+@media (max-width: 768px) {
+  .founder-section { padding: 5rem 1.5rem; }
 }
 
 /* Ecrane mici + mobil — totul în coloană */
@@ -338,7 +511,6 @@ p.study-title { margin-bottom: 0.35em; }
 }
 
 @media (max-width: 640px) {
-  .founder-section { padding: 4rem 1.25rem; }
   .founder-container { gap: 1.75rem; }
   .founder-image-wrapper { aspect-ratio: 3 / 4; max-height: 70vh; }
   .founder-quote p { font-size: 1rem; }
@@ -407,9 +579,9 @@ p.study-title { margin-bottom: 0.35em; }
 
 .founder-stat-value {
   display: block;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Montserrat', serif;
   font-size: clamp(2.2rem, 4vw, 4.5rem);
-  font-weight: 400;
+  font-weight: 400 !important;
   letter-spacing: -0.03em;
   line-height: 1;
   margin-bottom: 0.5rem;
@@ -492,7 +664,7 @@ p.study-title { margin-bottom: 0.35em; }
 }
 .cases-meta { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem; padding-bottom: 0.4rem; }
 .cases-meta-count {
-  font-family: var(--f-display); font-size: clamp(2rem, 3.5vw, 3.8rem);
+  font-family: 'Montserrat', sans-serif; font-size: clamp(2rem, 3.5vw, 3.8rem);
   font-weight: 400; color: var(--c-orange); line-height: 1; letter-spacing: -0.03em;
 }
 .cases-meta-label {
@@ -533,7 +705,7 @@ p.study-title { margin-bottom: 0.35em; }
 .case-name, .case-tags, .case-date, .case-image { position: relative; z-index: 1; flex: unset !important; }
 .case-date { text-align: left !important; }
 .case-name p {
-  font-family: var(--f-display) !important; font-size: clamp(1rem, 1.45vw, 1.4rem) !important;
+  font-family: 'Montserrat', sans-serif !important; font-size: clamp(1rem, 1.45vw, 1.4rem) !important;
   font-weight: 400 !important; line-height: 1.2 !important; letter-spacing: -0.015em !important;
   color: rgba(250,247,243,0.88) !important; margin: 0 !important; padding-left: 1.5rem;
   transition: color 0.3s ease;
@@ -1015,7 +1187,7 @@ p.study-title { margin-bottom: 0.35em; }
 .news-date i { color: rgba(212,102,60,0.4) !important; }
 .news-desc { flex: 1; border-top: 1px solid rgba(250,247,243,0.08); padding-top: 0.75rem; }
 .news-desc p {
-  font-family: var(--f-display) !important; font-size: clamp(13px, 1.2vw, 16px) !important;
+  font-family: 'Montserrat', sans-serif !important; font-size: clamp(13px, 1.2vw, 16px) !important;
   font-weight: 400 !important; line-height: 1.35 !important; letter-spacing: -0.01em !important;
   color: rgba(250,247,243,0.72) !important; margin: 0 !important;
   display: -webkit-box !important; -webkit-line-clamp: 3 !important;
@@ -1165,7 +1337,7 @@ p.study-title { margin-bottom: 0.35em; }
 
 .about-cta-stat-value {
   display: block;
-  font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4vw, 4.5rem);
+  font-family: 'Montserrat', serif; font-size: clamp(2.2rem, 4vw, 4.5rem);
   font-weight: 400; letter-spacing: -0.03em; line-height: 1; margin-bottom: 0.5rem;
   background: linear-gradient(135deg, #852b0d 0%, #f0722f 50%, #fb923c 100%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
@@ -1300,4 +1472,83 @@ p.study-title { margin-bottom: 0.35em; }
   .case { flex-wrap: wrap; }
   .case-name, .case-tags, .case-date { flex: 100%; text-align: left; margin-bottom: 0.5em; }
   .case-image { margin-left: 0; margin-top: 1em; }
+}
+/* ═══════════════════════════════════════════════════════════════════
+   TRANZIȚII CREM ↔ ÎNCHIS — fix pentru linia gri de la marginea
+   secțiunilor întunecate (HeroCases1 și Articole)
+   ───────────────────────────────────────────────────────────────────
+   Aceeași cauză ca la footer: secțiunea are fundal închis pe TOATĂ
+   suprafața, iar tranziția spre crem e pictată de `.blend-top` /
+   `.blend-bottom`, div-uri absolute suprapuse peste el. Sunt două
+   straturi de pictură cu exact aceeași margine; când marginea secțiunii
+   cade pe un pixel fracționar (device mode la zoom 75/83%, DPR
+   non-întreg), primul/ultimul rând de pixeli al overlay-ului e acoperit
+   doar parțial, fundalul închis transpare și se vede ca o linie gri.
+
+   Se manifesta la:
+     · începutul secțiunii Reviews  → marginea DE JOS a lui HeroCases1
+     · începutul secțiunii Articole → marginea DE SUS a lui .hero-news
+
+   Fix: tranzițiile trec pe fundalul PROPRIU al secțiunii (un singur
+   strat, deci nicio suprapunere care să lase închisul să iasă), iar
+   overlay-urile sunt scoase. Stopurile sunt convertite 1:1 din
+   procentele originale raportate la cei 400px ai overlay-urilor, deci
+   aspectul rămâne identic.
+   ═══════════════════════════════════════════════════════════════════ */
+:root {
+  --wave-fade-top: linear-gradient(
+    to bottom,
+    #f1ded2 0, #f1ded2 12px,
+    rgba(241, 222, 210, 0.97) 24px,
+    rgba(241, 222, 210, 0.92) 40px,
+    rgba(241, 222, 210, 0.85) 64px,
+    rgba(241, 222, 210, 0.75) 88px,
+    rgba(241, 222, 210, 0.62) 120px,
+    rgba(241, 222, 210, 0.48) 152px,
+    rgba(241, 222, 210, 0.35) 184px,
+    rgba(241, 222, 210, 0.24) 216px,
+    rgba(241, 222, 210, 0.15) 248px,
+    rgba(241, 222, 210, 0.09) 288px,
+    rgba(241, 222, 210, 0.05) 328px,
+    rgba(241, 222, 210, 0.02) 368px,
+    rgba(241, 222, 210, 0) 400px
+  );
+  --wave-fade-bottom: linear-gradient(
+    to top,
+    #f1ded2 0, #f1ded2 12px,
+    rgba(241, 222, 210, 0.97) 24px,
+    rgba(241, 222, 210, 0.92) 40px,
+    rgba(241, 222, 210, 0.85) 64px,
+    rgba(241, 222, 210, 0.75) 88px,
+    rgba(241, 222, 210, 0.62) 120px,
+    rgba(241, 222, 210, 0.48) 152px,
+    rgba(241, 222, 210, 0.35) 184px,
+    rgba(241, 222, 210, 0.24) 216px,
+    rgba(241, 222, 210, 0.15) 248px,
+    rgba(241, 222, 210, 0.09) 288px,
+    rgba(241, 222, 210, 0.05) 328px,
+    rgba(241, 222, 210, 0.02) 368px,
+    rgba(241, 222, 210, 0) 400px
+  );
+}
+
+section.hc1-section,
+section.hero-news.mask-gradient-wave {
+  background-image: var(--wave-fade-top), var(--wave-fade-bottom) !important;
+  background-position: top center, bottom center !important;
+  background-size: 100% 400px, 100% 400px !important;
+  background-repeat: no-repeat, no-repeat !important;
+}
+
+section.hc1-section { background-color: #1a0e0a !important; }
+section.hero-news.mask-gradient-wave { background-color: var(--c-dark, #1c1009) !important; }
+
+/* overlay-urile erau sursa cusăturii — nu mai sunt necesare */
+section.hc1-section > .bg-mask-layer,
+section.hc1-section > .blend-top,
+section.hc1-section > .blend-bottom,
+section.hero-news.mask-gradient-wave > .bg-mask-layer,
+section.hero-news.mask-gradient-wave > .blend-top,
+section.hero-news.mask-gradient-wave > .blend-bottom {
+  display: none !important;
 }

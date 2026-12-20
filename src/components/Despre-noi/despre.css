@@ -33,7 +33,10 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
 .about-page {
   background: var(--bg);
   font-family: 'DM Sans', sans-serif;
-  overflow-x: hidden;
+  /* `overflow-x: hidden` forces overflow-y:auto → creates a scroll container
+     which breaks position:sticky and GSAP ScrollTrigger pinning.
+     `clip` blocks horizontal overflow without creating a scroll container. */
+  overflow-x: clip;
   position: relative;
 }
 
@@ -113,14 +116,18 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
    TEAM SECTION WITH STICKY TITLE & FRAME
    ============================================ */
 
+/* Standalone section — deliberately NOT nested inside .hero-dark-section,
+   whose `overflow: hidden` would clip the pinned title. */
 .team-section-wrapper {
   position: relative;
-  z-index: 2;
+  z-index: 40;
+  background: var(--c-dark);
   padding: 8em 2em;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: visible;
 }
 
 /* STICKY TITLE CONTAINER — PINNED BY GSAP */
@@ -132,13 +139,12 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
   display: flex;
   align-items: center;
   justify-content: center;
-  will-change: transform;
+  z-index: 45;
 }
 
 .team-sticky-title {
   text-align: center;
   opacity: 1;
-  transition: opacity 0.3s ease;
 }
 
 .team-sticky-title p {
@@ -155,22 +161,12 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
   letter-spacing: -0.01em;
 }
 
-/* TEAM FRAME — CORNERS POSITIONING */
-.team-frame {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 10;
-  pointer-events: none;
-}
-
+/* TEAM CORNERS — absolute inside the section (NOT fixed: fixed pulled them
+   out of flow and left the section as an empty gap). */
 .team-corner {
-  position: fixed;
-  z-index: 12;
-  pointer-events: auto;
-  max-width: 200px;
+  position: absolute;
+  z-index: 42;
+  width: clamp(140px, 15vw, 200px);
 }
 
 /* TOP-LEFT CORNER */
@@ -670,3 +666,337 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
   .about-cta-btn-primary { font-size: 13px; padding: 0.6rem 1rem; }
   .about-cta-stat { padding: 1.25rem !important; }
 }
+
+/* ============================================
+   TEAM — MOBILE: corners can't frame the title on a narrow viewport,
+   so fall back to a normal stacked flow (GSAP pin is disabled there too).
+   ============================================ */
+@media (max-width: 768px) {
+  .team-section-wrapper {
+    flex-direction: column;
+    gap: 2.5em;
+    min-height: auto;
+  }
+
+  .team-corner,
+  .team-corner--top-left,
+  .team-corner--bottom-right {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: min(220px, 60vw);
+    max-width: none;
+  }
+
+  .team-corner--top-left { align-self: flex-start; }
+  .team-corner--bottom-right { align-self: flex-end; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   HERO INTRO — conținutul mutat din FounderSection („/")
+   ───────────────────────────────────────────────────────────────────
+   Layout: titlu + citat + descriere + statistică, toate în stânga, pe o
+   singură coloană. Fundalul secțiunii e închis, deci textele sunt crem.
+   ═══════════════════════════════════════════════════════════════════ */
+.hero-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 1.25rem;
+  max-width: 46rem;
+}
+
+.hero-intro-quote {
+  display: block;
+  font-family: var(--f-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  font-style: italic;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  color: rgba(250, 247, 243, 0.82);
+}
+
+.hero-intro-desc {
+  display: block;
+  font-family: var(--f-sans, 'DM Sans', sans-serif);
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.7;
+  color: rgba(250, 247, 243, 0.58);
+}
+
+/* statistica — aceleași nuanțe ca .founder-stat-* de pe „/" */
+.hero-intro-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(212, 102, 60, 0.22);
+  width: 100%;
+  max-width: 20rem;
+}
+
+.hero-intro-stat-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2.2rem, 4vw, 4rem);
+  font-weight: 400 !important;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  background: linear-gradient(135deg, #852b0d 0%, #f0722f 50%, #fb923c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.hero-intro-stat-icon {
+  width: clamp(1.5rem, 2.2vw, 2.2rem);
+  height: clamp(1.5rem, 2.2vw, 2.2rem);
+  flex-shrink: 0;
+}
+
+.hero-intro-stat-label {
+  font-family: var(--f-sans, 'DM Sans', sans-serif);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(250, 247, 243, 0.7);
+}
+
+@media (max-width: 768px) {
+  .hero-intro { gap: 1rem; }
+  .hero-intro-stat { margin-top: 0.5rem; padding-top: 1.25rem; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   v2 — HERO cu imagine, TEAM în grilă, liste în stilul /Servici
+   (blocul vine ultimul: suprascrie regulile vechi, fără pin GSAP)
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── HERO: imagine descriptivă, ca pe celelalte rute ── */
+.hero-dark-section.hero-bd-host {
+  background: var(--c-dark);
+  padding: clamp(9rem, 22vh, 13rem) 2em clamp(6rem, 14vh, 9rem);
+  min-height: min(92vh, 860px);
+  display: flex;
+  align-items: flex-end;
+}
+/* văl întunecat: textul rămâne lizibil peste fotografie */
+.hero-dark-section.hero-bd-host::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(28, 16, 9, 0.82) 0%, rgba(28, 16, 9, 0.55) 45%, rgba(28, 16, 9, 0.12) 100%);
+  /* se stinge spre bottom: marginea de jos rămâne EXACT culoarea secțiunii următoare,
+     fără strat suplimentar care s-ar aduna peste fundal și ar crea o linie */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, rgba(0,0,0,0.6) 62%, rgba(0,0,0,0.25) 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 45%, rgba(0,0,0,0.6) 62%, rgba(0,0,0,0.25) 80%, transparent 100%);
+}
+.hero-dark-section.hero-bd-host::after { z-index: 1; }
+.hero-dark-section.hero-bd-host .hero-content { width: 100%; }
+
+/* ── TEAM: grilă stânga · declarație · dreapta ── */
+.team-section-wrapper {
+  display: block;
+  min-height: 0;
+  padding: clamp(5rem, 12vh, 9rem) clamp(1.5rem, 4vw, 4rem);
+  z-index: 1;
+}
+.team-grid {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(150px, 230px) minmax(0, 1fr) minmax(150px, 230px);
+  align-items: stretch;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+.team-cell--left { align-self: start; }
+.team-cell--right { align-self: end; }
+.team-cell--statement {
+  align-self: center;
+  position: sticky;
+  top: 30vh;
+}
+.team-section-wrapper .team-member { width: 100%; }
+.team-section-wrapper .team-img { position: relative; }
+.team-section-wrapper .team-img img { object-position: center top; }
+.team-sticky-title { max-width: 720px; margin: 0 auto; }
+.team-sticky-title p { padding-bottom: 0.1em; }
+
+@media (max-width: 900px) {
+  .team-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "statement statement" "left right";
+    gap: 2.5rem 1.25rem;
+  }
+  .team-cell--statement { grid-area: statement; position: static; }
+  .team-cell--left { grid-area: left; align-self: start; }
+  .team-cell--right { grid-area: right; align-self: start; }
+}
+
+/* ── LISTE (premii / standarde / presă / social) — ca /Servici ── */
+.despre-lists {
+  background: var(--bg);
+  padding: clamp(3rem, 8vh, 5rem) 2em clamp(3rem, 8vh, 5rem);
+}
+.despre-list {
+  max-width: 1400px;
+  margin: 0 auto clamp(3rem, 7vh, 5rem);
+}
+.despre-list:last-child { margin-bottom: 0; }
+
+.despre-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.5em;
+}
+.despre-list-title {
+  font-family: 'DM Sans', system-ui, sans-serif !important;
+  font-size: 10px;
+  font-weight: 500 !important;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(28, 16, 9, 0.45);
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  margin: 0;
+}
+.despre-list-title::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: rgba(28, 16, 9, 0.3);
+  display: inline-block;
+}
+.despre-list-count {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 10px;
+  color: rgba(28, 16, 9, 0.4);
+  letter-spacing: 0.1em;
+}
+
+.despre-list-items { list-style: none; margin: 0; padding: 0; }
+.despre-row { position: relative; }
+
+.despre-row-link {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 2.5em;
+  min-height: 90px;
+  padding: 1.25em 0;
+  border-top: 1px solid rgba(28, 16, 9, 0.1);
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.despre-row:last-child .despre-row-link { border-bottom: 1px solid rgba(28, 16, 9, 0.1); }
+.despre-row-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #d4663c;
+  transition: width 0.55s cubic-bezier(0.83, 0, 0.17, 1);
+}
+.despre-row-link:hover::after { width: 100%; }
+.despre-row-link:hover { padding-left: 0.5em; }
+
+.despre-row-l { display: flex; align-items: center; gap: 1.5em; min-width: 0; }
+.despre-row-index {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 11px;
+  color: rgba(28, 16, 9, 0.35);
+  min-width: 24px;
+  flex-shrink: 0;
+}
+.despre-row-name {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: clamp(22px, 3vw, 42px);
+  font-weight: 400 !important;
+  line-height: 1.15;
+  color: #1c1009;
+  margin: 0;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.despre-row-link:hover .despre-row-name { color: #d4663c; font-style: italic; }
+
+/* tile monogramă — ține locul fotografiei din lista de servicii */
+.despre-row-tile {
+  width: 72px;
+  height: 72px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1c1009 0%, #5a2306 55%, #c2410c 120%);
+  box-shadow: 0 4px 16px rgba(28, 16, 9, 0.1);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+.despre-row-tile span {
+  font-family: 'Montserrat', sans-serif;
+  font-style: italic;
+  font-size: 28px;
+  color: rgba(250, 247, 243, 0.92);
+}
+.despre-row-link:hover .despre-row-tile {
+  transform: scale(1.05);
+  box-shadow: 0 8px 28px rgba(28, 16, 9, 0.18);
+}
+
+.despre-row-dir {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(28, 16, 9, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: rgba(28, 16, 9, 0.4);
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease, color 0.3s ease;
+}
+.despre-row-link:hover .despre-row-dir {
+  background: #d4663c;
+  border-color: #d4663c;
+  transform: rotate(-45deg);
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .despre-row-tile { width: 58px; height: 58px; }
+}
+@media (max-width: 768px) {
+  .despre-lists { padding: 3rem 1.5em; }
+}
+@media (max-width: 560px) {
+  .despre-row-link { min-height: 72px; gap: 1em; padding: 1em 0; }
+  .despre-row-tile { width: 44px; height: 44px; }
+  .despre-row-tile span { font-size: 20px; }
+  .despre-row-index { display: none; }
+}
+
+/* ── v3: echipa fără textul central; nuanță identică cu secțiunea „Valorile noastre" ── */
+.team-section-wrapper { background: var(--dm-solid, #593928); }
+.hero-dark-section.hero-bd-host { background: var(--dm-solid, #593928); }

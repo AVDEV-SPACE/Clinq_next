@@ -14,10 +14,19 @@ import {
 } from '@/lib/chatBooking';
 
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
+
+/* Groq retrage periodic modele din serviciu — familia llama-3.x pe care rula
+   chatul a fost scoasă din catalog, iar API-ul răspundea `model_not_found` la
+   fiecare tură, deci widget-ul cădea mereu pe mesajul de eroare de conexiune.
+   Lista de mai jos e ordonată după calitate și se parcurge în cascadă;
+   GROQ_MODEL permite fixarea unui model din env când catalogul se schimbă din
+   nou, fără modificare de cod. */
 const AVAILABLE_MODELS = [
-  'llama-3.3-70b-versatile',
-  'llama-3.1-8b-instant',
-];
+  process.env.GROQ_MODEL,
+  'openai/gpt-oss-120b',
+  'openai/gpt-oss-20b',
+  'qwen/qwen3.6-27b',
+].filter(Boolean) as string[];
 
 const CLINIC_PHONE = '0745 068 273';
 const CLINIC_ADDRESS = 'Strada Petru Rareș 20, 430181 Baia Mare';
@@ -70,14 +79,32 @@ function buildTurnInstruction(state: BookingState, missing: RequiredField | unde
     if (state.meeting_date && state.meeting_time) {
       parts.push('Ziua și ora sunt deja stabilite. Este INTERZIS să mai întrebi despre ele.');
     }
+    /* Modelul închidea conversația cu promisiuni de tipul „voi verifica
+       disponibilitatea și îți confirm în scurt timp", deși programarea nu era
+       creată și mai lipseau câmpuri. Nu există nimeni care să revină ulterior:
+       rezervarea se face aici, în aceeași tură, când starea e completă. */
+    parts.push(
+      'PROGRAMAREA NU ESTE ÎNCĂ FĂCUTĂ. Nu spune că o confirmi, că verifici ' +
+      'disponibilitatea sau că revii cu un răspuns mai târziu. Pui doar întrebarea de mai sus.',
+    );
   } else {
     parts.push('Ai toate datele. Confirmă scurt și cald programarea, fără să mai ceri nimic.');
   }
   return parts.join('\n\n');
 }
 
+/* Modelele actuale sunt „reasoning models". gpt-oss întoarce raționamentul
+   separat, în `message.reasoning`, dar qwen îl lasă inline într-un bloc <think>;
+   fără curățare, pacientul ar vedea deliberarea modelului în fereastra de chat. */
+const THINK_BLOCK_RE = /<think>[\s\S]*?<\/think>/gi;
+const OPEN_THINK_RE  = /<think>[\s\S]*$/i;
+
 function cleanResponse(text: string): string {
-  return text.replace(SLOT_TOKEN_RE, '').trim();
+  return text
+    .replace(THINK_BLOCK_RE, '')
+    .replace(OPEN_THINK_RE, '')
+    .replace(SLOT_TOKEN_RE, '')
+    .trim();
 }
 
 function normalizePhone(phone: string): string {
@@ -164,12 +191,18 @@ async function callGroq(messages: { role: string; content: string }[], apiKey: s
       const res = await fetch(GROQ_API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
-        body: JSON.stringify({ model, messages, max_tokens: 400, temperature: 0.5 }),
+        body: JSON.stringify({
+          model, messages, max_tokens: 800, temperature: 0.5,
+          // gpt-oss: ține raționamentul în afara conținutului și îl scurtează — un
+          // pas de gândire lung ar consuma tot bugetul de tokeni al răspunsului.
+          reasoning_effort: 'low',
+        }),
       });
       if (!res.ok) { lastError = await res.text(); continue; }
       const data = await res.json();
-      const text = data.choices?.[0]?.message?.content?.trim();
+      const text = cleanResponse(data.choices?.[0]?.message?.content ?? '');
       if (text) return text;
+      lastError = `Modelul ${model} a răspuns gol`;
     } catch (err: any) {
       lastError = err;
     }
@@ -214,6 +247,37 @@ export async function POST(request: NextRequest) {
         clientName: merged.full_name, clientEmail: merged.email,
         clientPhone: merged.phone, service: merged.service_desired,
       }).catch(() => {});
+    }
+
+    /* ── Ziua și ora spuse în text se validează AICI, nu la final ──────────────
+       O oră scrisă în chat nu trece prin filtrul din /api/available-slots, care
+       se aplică doar butoanelor. Fără verificarea de mai jos, un „14" spus într-o
+       marți (când cabinetul lucrează 09:00–13:00) era purtat prin toată
+       conversația și respins abia la creare — adică după ce pacientul își dăduse
+       deja numele, telefonul și emailul. Acum pasul greșit se reia pe loc. */
+    if (merged.meeting_date && !isClinicOpen(merged.meeting_date)) {
+      const label = formatRomanianDate(merged.meeting_date);
+      delete merged.meeting_date;
+      delete merged.meeting_time;
+      return NextResponse.json({
+        response: `${label} cabinetul este închis. ${SCHEDULE_SUMMARY} Ce altă zi ți-ar conveni? 🗓️`,
+        bookingState: merged,
+      });
+    }
+
+    if (merged.meeting_date && merged.meeting_time) {
+      const daySlots = slotsForDate(merged.meeting_date);
+      if (!daySlots.includes(merged.meeting_time)) {
+        const rejected = merged.meeting_time;
+        delete merged.meeting_time;
+        return NextResponse.json({
+          response:
+            `Ora ${rejected} nu se încadrează în programul zilei de ` +
+            `${formatRomanianDate(merged.meeting_date)} — atunci lucrăm între ` +
+            `${daySlots[0]} și ${daySlots[daySlots.length - 1]}. Ce oră ți-ar conveni? 🕒`,
+          bookingState: merged,
+        });
+      }
     }
 
     // ── Toate datele sunt complete → programăm, indiferent CUM s-a completat ultimul câmp ──
@@ -277,9 +341,15 @@ export async function POST(request: NextRequest) {
       ? `Am ales ${formatRomanianDate(slotMatch[2])}, ora ${slotMatch[1]}.`
       : message.trim();
 
+    /* Instrucțiunea de tură stă DUPĂ istoric, imediat înaintea mesajului
+       pacientului — nu topită în system prompt. Îngropată la început, era
+       acoperită de istoricul conversației: modelul relua întrebări la care se
+       răspunsese deja, cerea două câmpuri odată sau inventa confirmări. Poziția
+       de context cea mai recentă e cea pe care o respectă efectiv. */
     const messages = [
-      { role: 'system', content: `${BASE_SYSTEM_PROMPT}\n\n${buildTurnInstruction(merged, missing)}` },
+      { role: 'system', content: BASE_SYSTEM_PROMPT },
       ...filteredHistory,
+      { role: 'system', content: buildTurnInstruction(merged, missing) },
       { role: 'user', content: userContent },
     ];
 

@@ -96,7 +96,7 @@ const CaseRow = ({
       >
         <p
           style={{
-            fontFamily: "var(--font-serif, 'Cormorant Garamond', Georgia, serif)",
+            fontFamily: "var(--font-display-serif, 'Montserrat', serif)",
             fontSize: "clamp(1.4rem, 2.2vw, 2.2rem)",
             fontWeight: 500,
             lineHeight: 1.1,
@@ -176,7 +176,7 @@ const CaseRow = ({
             position: "absolute",
             bottom: "0.8rem",
             left: "1rem",
-            fontFamily: "var(--font-serif, Georgia, serif)",
+            fontFamily: "var(--font-display-serif, 'Montserrat', serif)",
             fontSize: "0.78rem",
             fontStyle: "italic",
             color: "rgba(255,252,245,0.6)",
@@ -315,7 +315,7 @@ export default function HeroCases({ cazuri }: HeroCasesProps) {
           transition={{ delay: 0.5, duration: 0.7 }}
           style={{ textAlign: "right", paddingBottom: "0.3rem" }}
         >
-          <span style={{ display: "block", fontFamily: "var(--font-serif, Georgia, serif)", fontSize: "2.4rem", fontWeight: 400, lineHeight: 1, color: TEXT_PRIMARY }}>
+          <span style={{ display: "block", fontFamily: "var(--font-display-serif, 'Montserrat', serif)", fontSize: "2.4rem", fontWeight: 400, lineHeight: 1, color: TEXT_PRIMARY }}>
             {cazuri.length}
           </span>
           <span style={{ fontSize: "0.72rem", fontWeight: 300, letterSpacing: "0.08em", textTransform: "uppercase", color: TEXT_TERTIARY }}>

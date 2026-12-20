@@ -57,34 +57,6 @@ footer::before {
   z-index: 1;
 } */
 
-/* ===== FOOTER MESSAGE - SUS ===== */
-.footer-message {
-  position: relative;
-  z-index: 3;
-  max-width: 1400px;
-  margin: 0 auto 1rem;
-  padding: 0 0 2rem 3.5rem;
-  border-bottom: 1px solid rgba(212, 102, 60, 0.15);
-  text-align: left;
-}
-
-.footer-message-text {
-  font-family: var(--f-serif);
-  font-size: 1.35rem;
-  line-height: 1.6;
-  color: rgba(20, 20, 20, 0.904);
-  font-style: italic;
-  max-width: 700px;
-  margin: 0;
-  letter-spacing: -0.01em;
-}
-
-.footer-message-text br {
-  display: block;
-  content: "";
-  margin: 0.25rem 0;
-}
-
 /* ===== TOP ROW ===== */
 .footer-row-top {
   position: relative;
@@ -405,17 +377,6 @@ footer::before {
     display: none;
   }
 
-  .footer-message {
-    padding: 0 0 1.5rem 0;
-    text-align: center;
-  }
-
-  .footer-message-text {
-    max-width: 100%;
-    font-size: 1.2rem;
-    text-align: center;
-  }
-
   .footer-row-top {
     flex-direction: column;
     gap: 3rem;
@@ -478,23 +439,9 @@ footer::before {
   }
 }
 
-@media (max-width: 768px) {
-  .footer-message-text {
-    font-size: 1.1rem;
-  }
-}
-
 @media (max-width: 480px) {
   footer {
     padding: 2.5rem 1rem 1.5rem;
-  }
-
-  .footer-message {
-    margin-bottom: 2rem;
-  }
-
-  .footer-message-text {
-    font-size: 1rem;
   }
 
   .foot-hook {
@@ -513,4 +460,132 @@ footer::before {
   .footer-map {
     height: 200px;
   }
+}
+/* ══════════════════════════════════════════════════════════════════
+   CITAT SECUNDAR — sub iconițele social (desktop) / după ele în stivă (mobil)
+   ══════════════════════════════════════════════════════════════════ */
+.footer-quote {
+  font-family: var(--f-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  font-style: italic;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  color: rgba(255, 252, 245, 0.58);
+  /* pe ecrane mari stă în coloana din stânga, sub cele 3 iconițe social */
+  margin: 0 0 1.75rem;
+  padding: 0;
+  border: none;
+  max-width: 32rem;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   MOBIL — ordinea cerută în footer
+   ──────────────────────────────────────────────────────────────────
+   Pe mobil footer-ul devine o singură coloană cu ordinea:
+     citat → 3 CTA-uri → linkuri pagini → 3 iconițe social →
+     citat secundar → hartă.
+   Cele două coloane (`.footer-links-section` și `.footer-cta`) primesc
+   `display: contents` ca să putem reordona copiii lor direct în stivă
+   cu `order`, fără să schimbăm structura folosită pe desktop.
+   ══════════════════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .footer-row-top {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    text-align: center;
+    gap: 2rem !important;
+  }
+
+  .footer-row-top > .footer-links-section,
+  .footer-row-top > .footer-cta {
+    display: contents !important;
+  }
+
+  .footer-row-top .foot-hook,
+  .footer-row-top .footer-buttons-same-width,
+  .footer-row-top .footer-links,
+  .footer-row-top .footer-social-links,
+  .footer-row-top .footer-quote,
+  .footer-row-top .footer-map-container {
+    flex: 0 0 auto !important;
+    width: 100%;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .footer-row-top .foot-hook                 { order: 1 !important; margin-bottom: -1rem !important; }
+  .footer-row-top .footer-buttons-same-width { order: 2 !important; max-width: 400px; }
+  .footer-row-top .footer-links              { order: 3 !important; align-items: center !important; min-width: 0 !important; }
+  .footer-row-top .footer-social-links       { order: 4 !important; justify-content: center !important; margin-bottom: 0 !important; }
+  .footer-row-top .footer-quote              { order: 5 !important; }
+  .footer-row-top .footer-map-container      { order: 6 !important; margin-top: 0 !important; }
+
+  .footer-quote {
+    max-width: 34rem;
+    margin-bottom: 0 !important;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid rgba(212, 102, 60, 0.25);
+    text-align: center;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   TRANZIȚIA DE SUS A FOOTER-ULUI — fix pentru linia gri
+   ──────────────────────────────────────────────────────────────────
+   Footer-ul are fundal închis (#1a0e0a) pe TOATĂ suprafața, iar
+   tranziția spre crem era pictată de `.blend-top`, un div absolut
+   suprapus peste el. Sunt două straturi cu aceeași margine de sus:
+   când marginea footer-ului cade pe un pixel fracționar (device mode
+   la zoom 75/83%, DPR non-întreg), primul rând de pixeli al overlay-ului
+   e acoperit doar parțial, fundalul închis transpare și se vede exact
+   ca o linie orizontală gri la începutul footer-ului.
+
+   Fix: tranziția trece pe fundalul PROPRIU al footer-ului (un singur
+   strat de pictură, deci nicio suprapunere care să lase închisul să
+   iasă la iveală), iar overlay-ul e scos pe footer. Stopurile sunt în
+   px, nu în %, ca lungimea tranziției să nu depindă de înălțimea
+   footer-ului.
+   ══════════════════════════════════════════════════════════════════ */
+footer.mask-gradient-wave {
+  background-color: #1a0e0a;
+  background-image: linear-gradient(
+    to bottom,
+    #f1ded2 0,
+    rgba(241, 222, 210, 0.97) 6px,
+    rgba(241, 222, 210, 0.92) 12px,
+    rgba(241, 222, 210, 0.85) 20px,
+    rgba(241, 222, 210, 0.75) 28px,
+    rgba(241, 222, 210, 0.62) 38px,
+    rgba(241, 222, 210, 0.48) 48px,
+    rgba(241, 222, 210, 0.35) 58px,
+    rgba(241, 222, 210, 0.24) 68px,
+    rgba(241, 222, 210, 0.15) 78px,
+    rgba(241, 222, 210, 0.09) 86px,
+    rgba(241, 222, 210, 0.04) 94px,
+    rgba(241, 222, 210, 0) 104px
+  );
+  background-repeat: no-repeat;
+}
+
+/* overlay-ul devine inutil pe footer — el era sursa cusăturii */
+footer.mask-gradient-wave .blend-top {
+  display: none;
+}
+
+/* `.bg-mask-layer` repictează închisul peste tranziție cu o mască
+   procentuală (raportată la înălțimea footer-ului); pe footer nu adaugă
+   nimic — fundalul e deja închis — dar ar întuneca neuniform zona de sus. */
+footer.mask-gradient-wave .bg-mask-layer {
+  display: none;
+}
+
+/* conținutul pornește sub tranziție, ca textul deschis să nu cadă pe crem */
+footer.mask-gradient-wave > .content {
+  padding-top: 2.5rem;
+}
+
+/* nicio linie la începutul footer-ului: primul rând nu are chenar sus */
+footer .content > .footer-row-top {
+  border-top: none;
 }

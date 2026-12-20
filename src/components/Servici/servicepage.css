@@ -156,7 +156,7 @@
 
 .service-related-card span {
   display: block;
-  font-weight: 400;
+  font-weight: 400 !important;
   font-size: 0.9rem;
   color: var(--text-secondary);
   margin-top: 0.35rem;

@@ -178,7 +178,7 @@ export default function FounderSection() {
               <div>
                 <AnimatedTitle delay={0.1}>
                   <span style={{
-                    fontFamily: "'Playfair Display', serif",
+                    fontFamily: "'Montserrat', serif",
                     fontSize: "clamp(2rem, 2.8vw, 3rem)",
                     fontWeight: 400,
                     color: "#2C2416",
@@ -192,7 +192,7 @@ export default function FounderSection() {
               {/* Quote */}
               <p style={{
                 margin: 0,
-                fontFamily: "'Playfair Display', serif",
+                fontFamily: "'Montserrat', serif",
                 fontStyle: "italic",
                 fontSize: "1rem",
                 color: "#5C4F3A",
@@ -241,22 +241,22 @@ export default function FounderSection() {
             flexShrink: 0,
           }}>
             <div ref={card0} style={{ ...cardBase, flexBasis: "100%", opacity: 1 }}>
-              <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.8rem", fontWeight: 500, color: "#2C2416", whiteSpace: "nowrap" }}>5000+</span>
+              <span style={{ fontFamily: "'Montserrat', serif", fontSize: "1.8rem", fontWeight: 500, color: "#2C2416", whiteSpace: "nowrap" }}>5000+</span>
               <span style={{ fontSize: "10px", letterSpacing: "0.08em", textTransform: "uppercase", color: "#8B7355", fontWeight: 500 }}>Pacienți Fericiți</span>
             </div>
 
             <div ref={card1} style={{ ...cardBase, flexBasis: "0%", opacity: 0 }}>
-              <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.8rem", fontWeight: 500, color: "#2C2416", whiteSpace: "nowrap" }}>94%</span>
+              <span style={{ fontFamily: "'Montserrat', serif", fontSize: "1.8rem", fontWeight: 500, color: "#2C2416", whiteSpace: "nowrap" }}>94%</span>
               <span style={{ fontSize: "10px", letterSpacing: "0.08em", textTransform: "uppercase", color: "#8B7355", fontWeight: 500 }}>Satisfacție Clienți</span>
             </div>
 
             <div ref={card2} style={{ ...cardBase, flexBasis: "0%", opacity: 0 }}>
-              <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.8rem", fontWeight: 500, color: "#2C2416", whiteSpace: "nowrap" }}>8</span>
+              <span style={{ fontFamily: "'Montserrat', serif", fontSize: "1.8rem", fontWeight: 500, color: "#2C2416", whiteSpace: "nowrap" }}>8</span>
               <span style={{ fontSize: "10px", letterSpacing: "0.08em", textTransform: "uppercase", color: "#8B7355", fontWeight: 500 }}>Specialități medicale</span>
             </div>
 
             <div ref={card3} style={{ ...cardBase, flexBasis: "0%", opacity: 0, borderRight: "none" }}>
-              <span style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.8rem", fontWeight: 500, color: "#2C2416", whiteSpace: "nowrap" }}>4.8★</span>
+              <span style={{ fontFamily: "'Montserrat', serif", fontSize: "1.8rem", fontWeight: 500, color: "#2C2416", whiteSpace: "nowrap" }}>4.8★</span>
               <span style={{ fontSize: "10px", letterSpacing: "0.08em", textTransform: "uppercase", color: "#8B7355", fontWeight: 500 }}>din 111+ recenzii Google</span>
             </div>
           </div>

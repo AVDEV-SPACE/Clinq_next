@@ -1,7 +1,8 @@
 /* ============================================
    ChatWidget.module.css
-   Paletă Dentaal: #462513 (dark) / #d4663c (accent) / #faf7f3 (cream)
-   — aceleași nuanțe ca template-urile de email din src/app/api/send-*-emails.
+   Paletă widget: aceleași nuanțe ca gradientul de pe titluri —
+   #662009 → #863013 → #831304 → #fb923c, pe fundal crem #faf7f3
+   (email-urile din src/app/api/send-*-emails păstrează paleta lor maro)
    ============================================ */
 
 /* ── Container fix, randat prin portal direct în <body> ── */
@@ -35,7 +36,7 @@
 /* ── Header ── */
 .header {
   padding: 18px 20px;
-  background: linear-gradient(135deg, #462513 0%, #6b3a1f 50%, #2d1810 100%);
+  background: linear-gradient(135deg, #662009 0%, #863013 30%, #831304 60%, #fb923c 100%);
   flex-shrink: 0;
   display: flex;
   justify-content: space-between;
@@ -101,14 +102,14 @@
 }
 
 .messageBubbleUser {
-  background-color: #462513;
+  background-color: #863013;
   color: #ffffff;
   border-radius: 18px 18px 4px 18px;
 }
 
 .messageBubbleAssistant {
   background-color: #ffffff;
-  color: #2d1810;
+  color: #662009;
   border-radius: 18px 18px 18px 4px;
   border: 1px solid #ecdfd2;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
@@ -132,15 +133,15 @@
   border: 1px solid #e2c9b8;
   border-radius: 20px;
   font-size: 13px;
-  color: #2d1810;
+  color: #662009;
   cursor: pointer;
   font-weight: 500;
   transition: all 0.15s ease;
 }
 .slotButton:hover {
-  background-color: #462513;
+  background-color: #863013;
   color: #fff;
-  border-color: #462513;
+  border-color: #863013;
 }
 
 /* ── Loading dots ── */
@@ -215,16 +216,16 @@
 
 .quickButton {
   background-color: #f5efe8;
-  color: #462513;
+  color: #863013;
   border: 1px solid #ecdfd2;
 }
 .quickButton:hover { background-color: #ecdfd2; }
 
 .quickButtonPrimary {
-  background-color: #462513;
+  background-color: #863013;
   color: #ffffff;
 }
-.quickButtonPrimary:hover { background-color: #2d1810; }
+.quickButtonPrimary:hover { background-color: #662009; }
 
 /* ── Input ── */
 .inputArea {
@@ -246,16 +247,16 @@
   outline: none;
   font-family: inherit;
   background-color: #ffffff;
-  color: #2d1810;
+  color: #662009;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.input:focus { border-color: #462513; box-shadow: 0 0 0 3px rgba(70, 37, 19, 0.08); }
+.input:focus { border-color: #863013; box-shadow: 0 0 0 3px rgba(134, 48, 19, 0.1); }
 .input:disabled { background-color: #f9f6f2; cursor: not-allowed; }
 .input::placeholder { color: #a07860; }
 
 .sendButton {
   padding: 10px;
-  background-color: #462513;
+  background-color: #863013;
   border: none;
   border-radius: 50%;
   cursor: pointer;
@@ -268,7 +269,7 @@
   transition: background-color 0.2s ease, transform 0.15s ease;
   flex-shrink: 0;
 }
-.sendButton:hover:not(:disabled) { background-color: #2d1810; transform: scale(1.05); }
+.sendButton:hover:not(:disabled) { background-color: #662009; transform: scale(1.05); }
 .sendButton:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .spinner {
@@ -289,7 +290,7 @@
   position: absolute;
   bottom: 70px;
   right: 0;
-  background: linear-gradient(135deg, #462513 0%, #6b3a1f 60%, #2d1810 100%);
+  background: linear-gradient(135deg, #662009 0%, #863013 30%, #831304 60%, #fb923c 100%);
   color: #fff;
   padding: 12px 32px 10px 16px;
   border-radius: 12px;
@@ -334,7 +335,7 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #462513 0%, #6b3a1f 50%, #2d1810 100%);
+  background: linear-gradient(135deg, #662009 0%, #863013 30%, #831304 60%, #fb923c 100%);
   border: none;
   cursor: pointer;
   box-shadow: 0 8px 20px rgba(28, 16, 8, 0.3);

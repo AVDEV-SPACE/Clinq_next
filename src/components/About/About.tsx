@@ -13,6 +13,15 @@ import HeroCases2 from '../HeroCases2';
 import FounderSection from '../FounderSection';
 import FounderSectionGrid from '../FounderSectionGrid/FounderSectionGrid';
 import FounderSectionGrid2 from '../FounderSectionGrid2/FounderSectionGrid2';
+import HeroOptimized from '../HeroOptimized/HeroOptimized';
+import ExperienceSteps from '../ExperienceSteps/ExperienceSteps';
+import { chooseUsCards } from './chooseUsCards';
+
+/* Comută între hero-ul original (colajul de imagini) și varianta
+   „Optimized" — o singură imagine de fundal, titlul jos-stânga și primul
+   card din „De ce noi" în capătul aceluiași rând.
+   Pune `false` ca să revii la varianta veche; ea e păstrată intactă mai jos. */
+const USE_OPTIMIZED_HERO = true;
 
 // ── ParallaxImage component
 const ParallaxImage = ({ src, alt = "", delay = 0 }: { src: string; alt?: string; delay?: number }) => {
@@ -196,12 +205,19 @@ const reviewsData = [
   }
 ];
 
+/* Rândurile din HeroCases afișează imaginea pe ~760px lățime și până la 400px
+   înălțime când sunt active. Patru dintre surse erau miniaturi de ~6KB
+   (patient3.jfif 318×159, happy-patient.webp 252×168, salon1.jfif 225×225,
+   salon2.jfif 275×183): mărite de 3-4x și acoperite de overlay-ul întunecat din
+   starea colapsată, se vedeau ca dreptunghiuri goale — de aici impresia că
+   lipsesc imaginile. Înlocuite cu variantele de rezoluție mare din /public/assets.
+   Orice imagine nouă adăugată aici ar trebui să aibă minimum ~1000px lățime. */
 const cazuri = [
   { name: "Restaurare dentară completă", tags: "coroane E-max + fațete ceramice", year: "2025", image: "/assets/salon.avif" },
-  { name: "Implant cu încărcare imediată", tags: "implant premium cu încărcare imediată + coroană provizorie", year: "2025", image: "/assets/patient3.jfif" },
-  { name: "Albire profesională ZOOM!", tags: "albire cu laser + kit de menținere", year: "2025", image: "/assets/happy-patient.webp" },
-  { name: "Tratament de canal microscopic", tags: "endodonție microscopică + reconstrucție", year: "2024", image: "/assets/salon1.jfif" },
-  { name: "Fațete dentare premium E-max", tags: "6 fațete pentru zâmbet hollywoodian", year: "2025", image: "/assets/salon2.jfif" },
+  { name: "Implant cu încărcare imediată", tags: "implant premium cu încărcare imediată + coroană provizorie", year: "2025", image: "/assets/services2.png" },
+  { name: "Albire profesională ZOOM!", tags: "albire cu laser + kit de menținere", year: "2025", image: "/assets/dental_patient.avif" },
+  { name: "Tratament de canal microscopic", tags: "endodonție microscopică + reconstrucție", year: "2024", image: "/assets/cabinet.avif" },
+  { name: "Fațete dentare premium E-max", tags: "6 fațete pentru zâmbet hollywoodian", year: "2025", image: "/assets/services.png" },
   { name: "Detartraj + Air Flow complet", tags: "igienizare profesională completă", year: "2024", image: "/assets/salon3.jpg" },
   { name: "Tratament parodontoză cu laser", tags: "terapie parodontală Waterlase", year: "2025", image: "/assets/doctor.jpg" },
   { name: "Reabilitare orală totală All-on-6", tags: "implanturi + proteze zirconiu", year: "2025", image: "/assets/happy-patient2.jpg" },
@@ -280,8 +296,10 @@ const About = () => {
   return (
     <div className="About">
       <Navbar />
-
       {/* HERO SECTION */}
+      {USE_OPTIMIZED_HERO ? (
+        <HeroOptimized />
+      ) : (
       <section className="hero">
         <div className="hero-container">
           <div className="hero-copy">
@@ -351,59 +369,16 @@ const About = () => {
           </div>
         </div>
       </section>
+      )}
 
       {/* DE CE NOI SECTION */}
       <section className="hero-choose-us">
-        <div className="choose-us-grid">
-          {[
-            {
-              title: "Tehnologie Digitală",
-              desc: "Utilizăm cele mai moderne echipamente: scanere intraorale 3D, radiologie digitală și computer tomograf pentru diagnostice precise și tratamente eficiente.",
-              icon: (
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#g1)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M2 17L12 22L22 17" stroke="url(#g1)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M2 12L12 17L22 12" stroke="url(#g1)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  <defs><linearGradient id="g1" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stopColor="#852b0d"/><stop offset="0.5" stopColor="#f0722f"/><stop offset="1" stopColor="#fb923c"/></linearGradient></defs>
-                </svg>
-              ),
-            },
-            {
-              title: "Calitate Documentată",
-              desc: "Fiecare tratament este realizat cu materiale certificate, protocoale verificate și urmărire clinică riguroasă pe termen lung.",
-              icon: (
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="url(#g2)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M12 6V12L16 14" stroke="url(#g2)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  <defs><linearGradient id="g2" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stopColor="#852b0d"/><stop offset="0.5" stopColor="#f0722f"/><stop offset="1" stopColor="#fb923c"/></linearGradient></defs>
-                </svg>
-              ),
-            },
-            {
-              title: "Echipă de Specialiști",
-              desc: "Medici cu peste 15 ani de experiență în implantologie, endodonție, chirurgie oro-maxilo-facială și estetică dentară, formați în clinici de top din Europa.",
-              icon: (
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
-                  <path d="M16 21V19C16 17.9391 15.5786 16.9217 14.8284 16.1716C14.0783 15.4214 13.0609 15 12 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="url(#g3)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M8.5 11C10.7091 11 12.5 9.20914 12.5 7C12.5 4.79086 10.7091 3 8.5 3C6.29086 3 4.5 4.79086 4.5 7C4.5 9.20914 6.29086 11 8.5 11Z" stroke="url(#g3)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M20 8V14M23 11H17" stroke="url(#g3)" strokeWidth="1.5" strokeLinecap="round"/>
-                  <defs><linearGradient id="g3" x1="1" y1="3" x2="23" y2="21" gradientUnits="userSpaceOnUse"><stop stopColor="#852b0d"/><stop offset="0.5" stopColor="#f0722f"/><stop offset="1" stopColor="#fb923c"/></linearGradient></defs>
-                </svg>
-              ),
-            },
-            {
-              title: "Suport de Urgență",
-              desc: "Suntem alături de tine 24/7 în caz de urgențe stomatologice. Oferim asistență rapidă și eficientă pentru orice problemă dentară neașteptată.",
-              icon: (
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 22C17.523 22 22 17.523 22 12C22 6.477 17.523 2 12 2C6.477 2 2 6.477 2 12C2 17.523 6.477 22 12 22Z" stroke="url(#g4)" strokeWidth="1.5"/>
-                  <path d="M12 6V12M12 16H12.01" stroke="url(#g4)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M3 12H21M12 3V21" stroke="url(#g4)" strokeWidth="1" strokeOpacity="0.3" strokeLinecap="round"/>
-                  <defs><linearGradient id="g4" x1="2" y1="2" x2="23" y2="22" gradientUnits="userSpaceOnUse"><stop stopColor="#852b0d"/><stop offset="0.5" stopColor="#f0722f"/><stop offset="1" stopColor="#fb923c"/></linearGradient></defs>
-                </svg>
-              ),
-            },
-          ].map(({ title, desc, icon }) => (
+        <div className="choose-us-grid choose-us-grid--three">
+          {/* Secțiunea afișează 3 motive: Tehnologie Premium, Calitate
+              Documentată și Echipă de Specialiști. Al 4-lea din
+              `chooseUsCards` („Suport de Urgență") rămâne definit în modul,
+              dar nu e randat — scoate `.slice(0, 3)` ca să revină. */}
+          {chooseUsCards.slice(0, 3).map(({ title, desc, icon }) => (
             <div key={title} className="choose-us-card">
               <div className="card-content">
                 <div className="card-icon">{icon}</div>
@@ -415,85 +390,10 @@ const About = () => {
         </div>
       </section>
 
-      {/* DOCTOR SECTION */}
-      {/* < FounderSection /> */}
-
-      <section className="founder-section">
-        <div className="founder-container">
-
-          <div className="founder-image-col">
-            <div className="founder-image-wrapper">
-              <img src="/assets/happy-patient2.webp" alt="Pacient fericit — Deental" />
-            </div>
-          </div>
-
-          <div className="founder-content-col">
-
-            <div className="founder-title-wrapper">
-              <div className="founder-title-line1">
-                <AnimatedH1 delay={0.2}>
-                  <span className="founder-name">Tehnologie premium</span>
-                </AnimatedH1>
-              </div>
-            </div>
-            <div className="founder-quote">
-              <p>"Fiecare pacient merită nu doar un zâmbet sănătos, ci o operă de artă care să le reflecte personalitatea."</p>
-            </div>
-            <div className="founder-description">
-              <p>Dr. Stefan este membru al Academiei Europene de Estetică Dentară și a tratat peste 5.000 de pacienți, specializându-se în cazuri complexe de reabilitare orală.</p>
-            </div>
-
-          </div>
-
-          <div className="founder-stats">
-            <div className="founder-stat-item">
-              <span className="founder-stat-value">
-                5000+
-                <span className="stat-value-icon-wrapper">
-                  <svg viewBox="0 0 24 24" fill="none" className="stat-value-icon">
-                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="url(#stat-grad4)" strokeWidth="2" strokeLinecap="round"/>
-                    <circle cx="9" cy="7" r="4" stroke="url(#stat-grad4)" strokeWidth="2"/>
-                    <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="url(#stat-grad4)" strokeWidth="2" strokeLinecap="round"/>
-                    <defs>
-                      <linearGradient id="stat-grad4" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-                        <stop stopColor="#852b0d"/><stop offset="0.5" stopColor="#f0722f"/><stop offset="1" stopColor="#fb923c"/>
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                </span>
-              </span>
-              <span className="founder-stat-label">Pacienți Fericiți</span>
-            </div>
-            <div className="founder-stat-divider" />
-            <div className="founder-stat-item">
-              <span className="founder-stat-value">
-                8
-                <span className="stat-value-icon-wrapper">
-                  <svg viewBox="0 0 24 24" fill="none" className="stat-value-icon">
-                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#stat-grad5)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M2 17L12 22L22 17" stroke="url(#stat-grad5)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <defs>
-                      <linearGradient id="stat-grad5" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-                        <stop stopColor="#852b0d"/><stop offset="0.5" stopColor="#f0722f"/><stop offset="1" stopColor="#fb923c"/>
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                </span>
-              </span>
-              <span className="founder-stat-label">Specialități medicale</span>
-            </div>
-            <div className="founder-stat-divider" />
-            <div className="founder-stat-item">
-              <span className="founder-stat-value">
-                4.8
-                <span className="gradient-star">★</span>
-              </span>
-              <span className="founder-stat-label">din 111+ recenzii Google</span>
-            </div>
-          </div>
-
-        </div>
-      </section>
+      {/* EXPERIENȚA — pași (fostul FounderSection).
+          Conținutul de dinainte („Tehnologie premium" + citat + descriere +
+          statistica 5000+) a fost mutat în hero-ul din /Despre-noi. */}
+      <ExperienceSteps />
 
       {/* HERO CASES */}
       <HeroCases1 cazuri={cazuri} />

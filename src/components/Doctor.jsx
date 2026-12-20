@@ -35,7 +35,7 @@ const StatItem = ({ value, label, delay }) => {
     >
       <span
         style={{
-          fontFamily: "var(--font-serif, 'Cormorant Garamond', Georgia, serif)",
+          fontFamily: "var(--font-display-serif, 'Montserrat', serif)",
           fontSize: "clamp(1.8rem, 3vw, 2.6rem)",
           fontWeight: 500,
           lineHeight: 1,
@@ -181,7 +181,7 @@ export default function FounderSection() {
             <AnimatedH1 delay={0.15}>
               <p
                 style={{
-                  fontFamily: "var(--font-serif, 'Cormorant Garamond', Georgia, serif)",
+                  fontFamily: "var(--font-display-serif, 'Montserrat', serif)",
                   fontSize: "clamp(2rem, 3.5vw, 3.2rem)",
                   fontWeight: 500,
                   lineHeight: 1.08,
@@ -196,7 +196,7 @@ export default function FounderSection() {
             <AnimatedH1 delay={0.28}>
               <p
                 style={{
-                  fontFamily: "var(--font-serif, 'Cormorant Garamond', Georgia, serif)",
+                  fontFamily: "var(--font-display-serif, 'Montserrat', serif)",
                   fontSize: "clamp(1.4rem, 2.5vw, 2.2rem)",
                   fontWeight: 400,
                   fontStyle: "italic",
@@ -227,7 +227,7 @@ export default function FounderSection() {
           <div className="founder-quote">
             <p
               style={{
-                fontFamily: "var(--font-serif, 'Cormorant Garamond', Georgia, serif)",
+                fontFamily: "var(--font-display-serif, 'Montserrat', serif)",
                 fontSize: "clamp(0.95rem, 1.4vw, 1.1rem)",
                 fontStyle: "italic",
                 lineHeight: 1.75,

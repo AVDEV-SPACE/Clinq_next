@@ -1,21 +1,8 @@
 // app/api/send-review-emails/route.ts
 import { NextRequest, NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
 import { sql } from '@/lib/db';
+import { sendMail } from '@/lib/mailer';
 
-const transporter = nodemailer.createTransport({
-  host: 'smtp.gmail.com',
-  port: 587,
-  secure: false,
-  auth: {
-    user: process.env.EMAIL_FROM_ADDRESS || 'avdev.space@gmail.com',
-    pass: process.env.GMAIL_APP_PASSWORD || process.env.EMAIL_PASS || 'niuo pxhu uwdy otia',
-  },
-  pool: true,
-  maxConnections: 3,
-});
-
-const CRON_SECRET = process.env.CRON_SECRET || 'x7kP9mQzL2vR8tWnY4jF6hB3eG1cD5a';
 const REVIEW_FORM_BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://clinq-next.vercel.app';
 
 const GOOGLE_REVIEW_URL = `https://search.google.com/local/writereview?placeid=ChIJ7e2UjRXcN0cR_nJCHrIOFXw`;
@@ -60,9 +47,6 @@ function getReviewEmailHTML(name: string, service: string, email: string): strin
           <tr>
             <td style="background:linear-gradient(160deg,#2d1810 0%,#462513 100%);border-radius:16px 16px 0 0;padding:64px 48px 52px;text-align:center;border-bottom:1px solid #3d2a20;position:relative;">
 
-              <!-- Brand mark -->
-              <p style="margin:0 0 24px;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:rgba(250,247,243,0.35);">Baia Mare, România</p>
-
               <!-- Ornament -->
               <div style="margin-bottom:28px;">
                 <span style="display:inline-block;width:48px;height:1px;background:linear-gradient(90deg,transparent,#d4663e);vertical-align:middle;"></span>
@@ -72,12 +56,12 @@ function getReviewEmailHTML(name: string, service: string, email: string): strin
 
               <!-- Logo text -->
               <h1 style="margin:0 0 6px;font-family:'Playfair Display',serif;font-size:52px;font-weight:400;font-style:italic;color:#faf7f3;letter-spacing:2px;line-height:1;">Dentaal</h1>
-              <p style="margin:0 0 36px;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:#d4663c;">Clinică Stomatologică Premium</p>
+              <p style="margin:0 0 36px;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:#faf7f3;">Clinică Stomatologică Premium</p>
 
               <!-- Main headline -->
               <h2 style="margin:0;font-family:'Playfair Display',serif;font-size:34px;font-weight:400;color:#faf7f3;line-height:1.3;">
                 Mulțumim pentru<br>
-                <em style="color:#d87236;">vizita ta</em>
+                <em style="color:#faf7f3;">vizita ta</em>
               </h2>
 
             </td>
@@ -154,11 +138,11 @@ function getReviewEmailHTML(name: string, service: string, email: string): strin
                 <span style="display:inline-block;width:4px;height:4px;background:#d4663c;border-radius:50%;margin:0 8px;vertical-align:middle;opacity:0.4;"></span>
                 <span style="display:inline-block;width:24px;height:1px;background:#e8ddd5;vertical-align:middle;"></span>
               </div>
-              <p style="margin:0 0 4px;font-size:12px;color:#b09080;letter-spacing:0.5px;">Clinica Dentaal · Strada Petru Rareș 20, 430181 Baia Mare</p>
+              <p style="margin:0 0 4px;font-size:12px;color:#b09080;letter-spacing:0.5px;">Clinica Dentaal · Strada Lalelelor nr.15</p>
               <p style="margin:0 0 4px;font-size:12px;color:#b09080;">
                 <a href="tel:0745068273" style="color:#9a7a6a;text-decoration:none;">0745 068 273</a>
                 &nbsp;·&nbsp;
-                <a href="https://clinq-next.vercel.app" style="color:#9a7a6a;text-decoration:none;">clinq-next.vercel.app</a>
+                <a href="${REVIEW_FORM_BASE_URL}" style="color:#9a7a6a;text-decoration:none;">clinq-next.vercel.app</a>
               </p>
               <p style="margin:10px 0 0;font-size:11px;color:#c8b8ac;">© ${new Date().getFullYear()} Dentaal · Luni–Sâmbătă 9:00–19:00</p>
             </td>
@@ -177,8 +161,17 @@ function getReviewEmailHTML(name: string, service: string, email: string): strin
    API HANDLERS
 ────────────────────────────────────────────────────────────────────*/
 export async function POST(request: NextRequest) {
+  const cronSecret = process.env.CRON_SECRET;
+  if (!cronSecret) {
+    console.error('Config error: lipsește CRON_SECRET în variabilele de mediu.');
+    return NextResponse.json(
+      { error: 'Server configuration error' },
+      { status: 500 }
+    );
+  }
+
   const authHeader = request.headers.get('authorization');
-  if (authHeader !== `Bearer ${CRON_SECRET}`) {
+  if (authHeader !== `Bearer ${cronSecret}`) {
     return NextResponse.json(
       { error: 'Unauthorized – invalid or missing token' },
       { status: 401 }
@@ -218,11 +211,11 @@ export async function POST(request: NextRequest) {
 
     for (const item of pending) {
       try {
-        await transporter.sendMail({
-          from: `"Clinica Dentaal" <${process.env.EMAIL_FROM_ADDRESS || 'avdev.space@gmail.com'}>`,
+        await sendMail({
           to: item.email,
           subject: `${item.name}, îți mulțumim pentru vizita ta 🦷`,
           html: getReviewEmailHTML(item.name, item.service, item.email),
+          fromName: 'Clinica Dentaal',
         });
 
         await sql`

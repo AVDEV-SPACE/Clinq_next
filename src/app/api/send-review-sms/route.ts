@@ -1,7 +1,7 @@
 // src/app/api/send-reviews/route.ts
 /**
  * 🎯 API MASTER pentru review-uri - OPTIMIZAT pentru Vercel Cron
- * 
+ *
  * ✅ Funcționează cu cron-ul tău existent (zilnic la 20:00)
  * ✅ Trimite AMBELE: SMS + Email
  * ✅ Acceptă request-uri de la Vercel Cron fără autentificare
@@ -90,7 +90,7 @@ function getReviewEmailHTML(name: string, service: string) {
           </p>
         </div>
         <div class="footer">
-         Dentaal | Strada Petru Rareș 20, Baia Mare
+         Dentaal | Strada Lalelelor nr.15
         </div>
       </div>
     </body>
@@ -102,8 +102,8 @@ async function sendReviewSMS(review: PendingReview) {
   // FIX: era `name` (variabilă nedefinită) — trebuie `review.name`
   const message = `Buna ${review.name}! Ne-ar bucura mult un review sincer despre vizita ta la Dentaal: ${REVIEW_LINK} Multumim!`;
 
-  const formattedPhone = review.phone.startsWith('+') 
-    ? review.phone 
+  const formattedPhone = review.phone.startsWith('+')
+    ? review.phone
     : `+40${review.phone.replace(/\D/g, '')}`;
 
   const sms = await twilioClient.messages.create({
@@ -138,18 +138,21 @@ export async function POST(request: NextRequest) {
     // 1. Verifică autentificarea (permise request-uri de la Vercel Cron)
     const authHeader = request.headers.get('authorization');
     const userAgent = request.headers.get('user-agent');
-
     const isVercelCron = userAgent?.toLowerCase().includes('vercel');
+    const cronSecret = process.env.CRON_SECRET;
 
     console.log('📋 Request info:', {
       userAgent,
       hasAuth: !!authHeader,
-      isVercelCron
+      isVercelCron,
     });
 
-    if (!isVercelCron && !authHeader) {
-      const SECRET_KEY = process.env.CRON_SECRET || 'x7kP9mQzL2vR8tWnY4jF6hB3eG1cD5a';
-      if (authHeader !== `Bearer ${SECRET_KEY}`) {
+    if (!isVercelCron) {
+      if (!cronSecret) {
+        console.error('❌ CRON_SECRET lipsă în variabilele de mediu');
+        return NextResponse.json({ error: 'Server configuration error' }, { status: 500 });
+      }
+      if (authHeader !== `Bearer ${cronSecret}`) {
         console.log('❌ Unauthorized request');
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
       }
@@ -170,11 +173,11 @@ export async function POST(request: NextRequest) {
 
     if (!pendingReviews || pendingReviews.length === 0) {
       console.log('ℹ️ Niciun review de trimis');
-      return NextResponse.json({ 
-        success: true, 
-        message: 'No pending reviews to send', 
+      return NextResponse.json({
+        success: true,
+        message: 'No pending reviews to send',
         count: 0,
-        timestamp: now
+        timestamp: now,
       });
     }
 
@@ -214,7 +217,6 @@ export async function POST(request: NextRequest) {
 
       // 4. Update status în baza de date
       if (smsOk || emailOk) {
-        // Dacă cel puțin unul a mers, marchează ca trimis
         try {
           await sql`
             UPDATE pending_reviews
@@ -229,7 +231,6 @@ export async function POST(request: NextRequest) {
           console.error(`❌ Eroare update pentru ID ${review.id}:`, updateErr.message);
         }
       } else {
-        // Ambele au eșuat, actualizează failed_attempts
         const failedAttempts = (review.failed_attempts || 0) + 1;
         await sql`
           UPDATE pending_reviews
@@ -250,20 +251,19 @@ export async function POST(request: NextRequest) {
       stats: {
         total: pendingReviews.length,
         sms: { success: smsSuccess, failed: smsFailed },
-        email: { success: emailSuccess, failed: emailFailed }
-      }
+        email: { success: emailSuccess, failed: emailFailed },
+      },
     };
 
     console.log('\n📊 REZULTAT FINAL:', finalStats);
 
     return NextResponse.json(finalStats);
-
   } catch (error: any) {
     console.error('❌ EROARE GENERALĂ:', error);
-    return NextResponse.json({ 
-      success: false, 
+    return NextResponse.json({
+      success: false,
       error: error.message,
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
     }, { status: 500 });
   }
 }
@@ -289,12 +289,12 @@ export async function GET() {
         AND review_scheduled_for <= ${now}
     `;
 
-    const response = { 
+    const response = {
       pending: pending || [],
       count: pending?.length || 0,
       current_time: now,
       message: 'Use POST with proper authentication to send reviews',
-      note: 'Vercel Cron poate apela POST fără autentificare'
+      note: 'Vercel Cron poate apela POST fără autentificare',
     };
 
     console.log('📊 GET response:', response);

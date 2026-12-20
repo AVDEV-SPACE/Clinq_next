@@ -2,10 +2,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import twilio from 'twilio';
 
-const client = twilio(
-  process.env.TWILIO_SID,
-  process.env.TWILIO_TOKEN
-);
+/* Clientul se construiește la cerere, nu la import: `twilio(undefined, undefined)`
+   aruncă în momentul încărcării modulului, iar ruta întorcea un 500 fără mesaj
+   util. Așa, lipsa credențialelor devine un răspuns explicit. */
+function getTwilioClient() {
+  const sid = process.env.TWILIO_SID;
+  const token = process.env.TWILIO_TOKEN;
+  if (!sid || !token || !process.env.TWILIO_NUMBER) return null;
+  return twilio(sid, token);
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -15,6 +20,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         { success: false, error: 'Lipsesc date obligatorii' },
         { status: 400 }
+      );
+    }
+
+    const client = getTwilioClient();
+    if (!client) {
+      return NextResponse.json(
+        { success: false, error: 'Twilio neconfigurat (TWILIO_SID / TWILIO_TOKEN / TWILIO_NUMBER)' },
+        { status: 500 }
       );
     }
 
@@ -31,7 +44,7 @@ export async function POST(request: NextRequest) {
     };
 
     const formattedDate = formatDate(date);
-    const message = `Buna ${name}! Programarea ta la Dentaal este confirmata: ${formattedDate}, ora ${time}. Strada Petru Rareș 20, Baia Mare. Te asteptam!`;
+    const message = `Buna ${name}! Programarea ta la Dentaal este confirmata: ${formattedDate}, ora ${time}. Strada Lalelelor nr.15. Te asteptam!`;
 
     // Curățare număr de telefon
     const cleanPhone = phone.replace(/\D/g, '');

@@ -139,7 +139,7 @@ const CaseRow = ({
             position: "absolute",
             bottom: "0.8rem",
             left: "1rem",
-            fontFamily: "var(--font-serif, Georgia, serif)",
+            fontFamily: "var(--font-display-serif, 'Montserrat', serif)",
             fontSize: "0.78rem",
             fontStyle: "italic",
             color: "rgba(255,252,245,0.6)",
@@ -162,7 +162,7 @@ const CaseRow = ({
         {/* Title — always visible, opacity tied to active state */}
         <p
           style={{
-            fontFamily: "var(--font-serif, 'Cormorant Garamond', Georgia, serif)",
+            fontFamily: "var(--font-display-serif, 'Montserrat', serif)",
             fontSize: "clamp(1.4rem, 2.2vw, 2.2rem)",
             fontWeight: 500,
             lineHeight: 1.1,
@@ -414,7 +414,7 @@ export default function HeroCases({ cazuri }: HeroCasesProps) {
   const lastProgress = progSnapshot[cazuri.length - 1] ?? 0;
 
   return (
-<section className="mask-gradient-wave">
+<section className="mask-gradient-wave hc1-section">
   <div className="bg-mask-layer" />
   <div className="blend-top" />
   <div className="blend-bottom" />
@@ -422,6 +422,7 @@ export default function HeroCases({ cazuri }: HeroCasesProps) {
 
       {/* ── Header ── */}
       <div
+        className="hc1-header"
         style={{
           display: "flex",
           alignItems: "flex-end",
@@ -441,6 +442,7 @@ export default function HeroCases({ cazuri }: HeroCasesProps) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.7 }}
+          className="hc1-meta"
           style={{ textAlign: "right", paddingBottom: "0.3rem" }}
         >
           <svg
@@ -460,6 +462,7 @@ export default function HeroCases({ cazuri }: HeroCasesProps) {
             />
           </svg>
           <span
+            className="hc1-meta-label"
             style={{
               fontSize: "0.72rem",
               fontWeight: 300,
@@ -474,7 +477,7 @@ export default function HeroCases({ cazuri }: HeroCasesProps) {
       </div>
 
       {/* ── Case rows ── */}
-      <div style={{ padding: "0 3rem", position: "relative", zIndex: 1 }}>
+      <div className="hc1-rows" style={{ padding: "0 3rem", position: "relative", zIndex: 1 }}>
         {cazuri.map((caz, i) => (
           <CaseRow
             key={i}
@@ -489,6 +492,7 @@ export default function HeroCases({ cazuri }: HeroCasesProps) {
       {/* ── Footer ── */}
       <div
         ref={footerRef}
+        className="hc1-footer"
         style={{
           display: "flex",
           alignItems: "center",

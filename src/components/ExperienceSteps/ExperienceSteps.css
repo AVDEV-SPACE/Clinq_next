@@ -1,0 +1,200 @@
+/* ═══════════════════════════════════════════════════════════════════
+   EXPERIENCE STEPS
+   ───────────────────────────────────────────────────────────────────
+   Mobile-first: panourile curg normal, stivuite. Starea „pinned" există
+   DOAR sub .exp-stage--pinned — clasă adăugată/scoasă de gsap.matchMedia
+   pe desktop. Așa CSS-ul de layout urmează exact starea JS și nu pot
+   diverge la resize / DevTools responsive / rotire.
+
+   Geometria secțiunii e aceeași cu why-us (.hero-choose-us +
+   .choose-us-grid) și cu .founder-section: padding 5vw, container 1300px.
+   ═══════════════════════════════════════════════════════════════════ */
+
+.exp-section {
+  padding: clamp(60px, 10vh, 100px) 5vw;
+  background-color: var(--bg);
+  position: relative;
+  /* OBLIGATORIU pentru pin.
+     globals.css are `[class*="section"] { contain: layout style paint }`, iar
+     numele clasei de aici prinde selectorul. `contain: paint` face elementul
+     containing block pentru `position: fixed`, deci elementul pinned de
+     ScrollTrigger s-ar ancora de secțiune, nu de viewport: stage-ul iese din
+     ecran în timp ce panourile se schimbă și pare că sare de la primul pas la
+     ultimul. */
+  contain: none;
+}
+
+.exp-container {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* ── Titlu, animat rând cu rând ── */
+.exp-title {
+  margin: 0 0 clamp(2rem, 5vh, 3.5rem);
+  padding: 0;
+  font-size: var(--h1-size) !important;
+  font-weight: 400 !important;
+  line-height: 0.95 !important;
+  letter-spacing: -0.03em !important;
+  /* `h2` din globals.css are propriul gradient cu background-clip:text, care
+     s-ar picta peste glifele copiilor. Gradientul vine din .gradient-text. */
+  background: none;
+}
+
+.exp-title-line {
+  display: block;
+  overflow: hidden;
+}
+
+.exp-title-line > span {
+  display: inline-block;
+}
+
+/* ── Stage ── */
+.exp-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 8vw, 4rem);
+}
+
+.exp-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+/* counter + progres au sens doar în modul pinned */
+.exp-stage-head { display: none; }
+
+/* ── Stânga: titlu + descriere ──
+   Numărul pasului apare doar în counter-ul de sus („01 / 03"), nu și
+   deasupra fiecărui titlu. */
+.exp-panel-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.exp-panel-title {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: clamp(1.75rem, 4vw, 3.4rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+  overflow-wrap: break-word;
+  background: linear-gradient(-90deg, #852b0d 0%, #f0722f 30%, #831304 60%, #fb923c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.exp-panel-desc {
+  font-family: var(--f-sans, 'DM Sans', sans-serif);
+  font-size: clamp(15px, 1.2vw, 17px) !important;
+  line-height: 1.65;
+  color: rgba(28, 16, 9, 0.62);
+  margin: 0;
+  max-width: 30rem;
+}
+
+/* ── Dreapta: imaginea pasului ── */
+.exp-panel-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 102, 60, 0.18);
+  box-shadow: 0 12px 40px rgba(28, 16, 9, 0.14);
+}
+
+.exp-panel-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 0 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   MODUL PINNED — activ doar cu clasa pusă de matchMedia
+   ═══════════════════════════════════════════════════════════════════ */
+.exp-stage--pinned {
+  display: block;
+  /* svh: pe tabletă bara de adresă redimensionează 100vh în timpul
+     scroll-ului și destabilizează pin-ul. Linia vh e fallback. */
+  height: 100vh;
+  height: 100svh;
+}
+
+.exp-stage--pinned .exp-panel {
+  position: absolute;
+  inset: 0;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-content: center;
+  will-change: transform, opacity;
+}
+
+.exp-stage--pinned .exp-stage-head {
+  position: absolute;
+  /* sub navbar-ul fixed (top 14px + 45px înălțime), altfel counter-ul și
+     bara de progres intră în spatele lui cât secțiunea e pinned */
+  top: clamp(74px, 11vh, 104px);
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  z-index: 5;
+}
+
+.exp-stage--pinned .exp-panel-media {
+  max-height: min(62vh, 560px);
+  aspect-ratio: 4 / 3;
+}
+
+.exp-stage-counter {
+  font-family: var(--f-serif, 'Cormorant Garamond', Georgia, serif);
+  font-style: italic;
+  font-size: 15px;
+  color: rgba(28, 16, 9, 0.55);
+  white-space: nowrap;
+}
+
+.exp-stage-counter span {
+  font-size: 22px;
+  color: var(--c-orange, #d4663c);
+}
+
+.exp-progress-track {
+  flex: 1;
+  height: 1px;
+  background: rgba(28, 16, 9, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.exp-progress-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #852b0d 0%, #f0722f 50%, #fb923c 100%);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .exp-section { padding: 5rem 1.5rem; }
+  .exp-panel-media { aspect-ratio: 3 / 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-title-line { overflow: visible; }
+}

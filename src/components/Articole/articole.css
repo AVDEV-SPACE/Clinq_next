@@ -35,26 +35,15 @@
   border-bottom: 1px solid rgba(212, 102, 60, 0.15);
 }
 
-/* linie decorativă verticală stânga */
-.section-hero::before {
-  content: '';
-  position: absolute;
-  left: 5vw;
-  top: 14vh;
-  bottom: 0;
-  width: 1px;
-  background: linear-gradient(to bottom,
-    rgba(212, 102, 60, 0.5) 0%,
-    rgba(212, 102, 60, 0.15) 70%,
-    transparent 100%
-  );
-  pointer-events: none;
-}
-
-.section-hero h1,
-.section-hero .h1,
-.section-hero .gradient-text {
+.section-hero h1 {
   font-size: clamp(3.5rem, 9vw, 9rem) !important;
+  line-height: 0.9 !important;
+  letter-spacing: -0.04em !important;
+  margin: 0;
+}
+.section-hero h1 .gradient-text,
+.section-hero > .gradient-text {
+  font-size: inherit !important;
   font-weight: 400 !important;
   line-height: 0.9 !important;
   letter-spacing: -0.04em !important;
@@ -236,9 +225,9 @@
 
 /* ── TITLU ARTICOL ── */
 .news-info {
-  font-family: var(--f-display, 'Playfair Display', serif);
+  font-family: 'Montserrat', sans-serif;
   font-size: clamp(13px, 1.15vw, 15px);
-  font-weight: 400;
+  font-weight: 400 !important;
   line-height: 1.38;
   letter-spacing: -0.01em;
   color: rgba(250, 247, 243, 0.65);
@@ -324,7 +313,6 @@
   .section-hero {
     padding: 12vh 1.5rem 5vh;
   }
-  .section-hero::before { left: 1.5rem; }
 
   .news-rows-wrapper {
     padding: 0 0 6vh;

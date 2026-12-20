@@ -51,12 +51,17 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
 .hero-services {
   position: relative;
   width: 100%;
-  min-height: 88vh;
+  /* aceeași înălțime ca hero-ul de pe „/" */
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   padding: 2em;
   overflow: hidden;
+  /* stacking context propriu, ca backdrop-filter-ele din <HeroBackdrop />
+     să nu „vadă" ce e deasupra secțiunii */
+  isolation: isolate;
   background:
     radial-gradient(ellipse 70% 50% at 50% -5%, rgba(212,102,60,0.06) 0%, transparent 65%),
     var(--bg);
@@ -187,6 +192,9 @@ h1, h2, h3, .page-title, .h1, .h2, .h3,
   margin: 0 auto;
   padding: 3rem 0;
 }
+
+/* ca în why-us de pe „/": secțiunea afișează 3 carduri */
+.choose-us-grid--three { grid-template-columns: repeat(3, 1fr); }
 
 .choose-us-card {
   backdrop-filter: blur(60px) saturate(9);
@@ -638,7 +646,7 @@ section.about::before {
 }
 
 @media (max-width: 768px) {
-  .hero-services { min-height: 70vh; padding: 1.5em; }
+  .hero-services { min-height: 100svh; padding: 1.5em; }
   .hero-title-sub { flex-direction: column; align-items: flex-start; }
 
   .stats-row-inner { grid-template-columns: repeat(2, 1fr); }

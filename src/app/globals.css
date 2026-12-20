@@ -199,6 +199,49 @@ h1 {
     gap: 2rem 0 !important;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   HeroCases1 — header pe ecrane mici
+   ──────────────────────────────────────────────────────────────────
+   Header-ul e un flex `space-between` cu padding lateral de 3rem.
+   Pe ecrane înguste (SE / 375px) titlul consuma aproape toată lățimea
+   utilă și eticheta din dreapta rămânea cu ~30px, spărgându-se în 4
+   rânduri. Reducem padding-ul lateral (aliniat cu rândurile de cazuri)
+   și scalăm titlul sub 400px, ca eticheta să încapă pe 2 rânduri,
+   aliniată dreapta — la fel ca pe ecranele mai late.
+   ══════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .hc1-header,
+  .hc1-rows,
+  .hc1-footer {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+
+  .hc1-header {
+    gap: 1.5rem;
+    align-items: flex-end !important;
+  }
+
+  .hc1-meta {
+    flex: 0 1 auto;
+    max-width: 45%;
+  }
+
+  .hc1-meta-label {
+    display: block;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 400px) {
+  .hc1-header .page-title,
+  .hc1-header .page-title .gradient-text {
+    font-size: clamp(1.9rem, 9vw, 2.4rem) !important;
+  }
+}
+
 h2 {
   font-size: 3.375rem;
   line-height: 0.85;
@@ -421,28 +464,6 @@ a {
    STILURI EXISTENTE FOOTER
    ────────────────────────────────────────────────────────────── */
 
-/* Mesajul de programare SUS - eliminăm orice spațiu la început */
-.footer-message {
-  background: rgba(255, 252, 245, 0.03);
-  padding: 2.5rem 2rem;
-  text-align: center;
-  border-bottom: 0.5px solid rgba(255, 252, 245, 0.06);
-  position: relative;
-  z-index: 1;
-  margin-top: 0;
-  padding-top: 2.5rem;
-}
-
-.footer-message-text {
-  font-family: 'Montserrat', sans-serif !important;
-  font-size: clamp(1.2rem, 2vw, 1.8rem);
-  font-weight: 400 !important;
-  letter-spacing: 0.02em;
-  color: rgba(20, 20, 20, 0.904);
-  margin: 0;
-  line-height: 1.6;
-}
-
 /* Restul stilurilor footer-ului tău */
 .footer-row {
   display: flex;
@@ -661,14 +682,6 @@ a {
 }
 
 @media (max-width: 768px) {
-  .footer-message {
-    padding: 1.5rem 1rem;
-  }
-  
-  .footer-message-text {
-    font-size: 1rem;
-  }
-  
   .footer-row {
     padding: 1.5rem;
   }

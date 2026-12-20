@@ -1,28 +1,13 @@
 // src/app/api/send-booking-emails/route.ts
 import { NextRequest, NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
+import { sendMail, isMailerConfigured, CLINIC_EMAIL } from '@/lib/mailer';
 
-// Nodemailer transporter configuration
-const createTransporter = () => {
-  return nodemailer.createTransport({
-    host: 'smtp.gmail.com',
-    port: 587,
-    secure: false,
-    auth: {
-      user: process.env.EMAIL_FROM_ADDRESS || 'avdev.space@gmail.com',
-      pass: process.env.GMAIL_APP_PASSWORD || process.env.EMAIL_PASS || 'niuo pxhu uwdy otia',
-    },
-    pool: true,
-    maxConnections: 3,
-  });
-};
-
-const CLINIC_ADDRESS = 'Strada Petru Rareș 20, 430181 Baia Mare';
-const CLINIC_EMAIL = process.env.EMAIL_FROM_ADDRESS || 'avdev.space@gmail.com';
-const FROM_EMAIL = process.env.EMAIL_FROM_ADDRESS || 'avdev.space@gmail.com';
+const CLINIC_ADDRESS = 'Strada Lalelelor nr.15';
 const FROM_NAME = 'Clinica Dentaal';
 
 interface BookingData {
+  /** ID-ul rândului din `dental_bookings`, când e cunoscut la trimiterea mailului. */
+  id?: number | string | null;
   name: string; email: string; phone: string; service: string; date: string; time: string;
 }
 
@@ -64,10 +49,8 @@ function getPatientConfirmationHTML(name: string, date: string, time: string, se
       <span style="display:inline-block;width:5px;height:5px;background:#d4663c;border-radius:50%;margin:0 10px;vertical-align:middle;"></span>
       <span style="display:inline-block;width:36px;height:1px;background:rgba(212,102,60,0.4);vertical-align:middle;"></span>
     </div>
-    <p style="margin:0 0 6px;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:rgba(250,247,243,0.4);">Clinică Stomatologică</p>
-    <h1 style="margin:0 0 4px;font-family:'Playfair Display',serif;font-size:42px;font-weight:400;font-style:italic;color:#faf7f3;letter-spacing:0.5px;line-height:1;">Dentaal</h1>
-    <p style="margin:0 0 32px;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#d4663c;">Baia Mare</p>
-    <h2 style="margin:0;font-family:'Playfair Display',serif;font-size:28px;font-weight:400;color:#faf7f3;line-height:1.3;">Programarea dvs. a fost<br><em style="color:#d87236;">confirmată</em></h2>
+    <h1 style="margin:0 0 32px;font-family:'Playfair Display',serif;font-size:42px;font-weight:400;font-style:italic;color:#faf7f3;letter-spacing:0.5px;line-height:1;">Dentaal</h1>
+    <h2 style="margin:0;font-family:'Playfair Display',serif;font-size:28px;font-weight:400;color:#faf7f3;line-height:1.3;">Programarea dvs. a fost<br><em style="color:#faf7f3;">confirmată</em></h2>
     <div style="margin-top:28px;"><span style="display:inline-block;width:52px;height:1px;background:linear-gradient(90deg,transparent,rgba(212,102,60,0.5),transparent);"></span></div>
   </td></tr>
 
@@ -157,7 +140,7 @@ function getPatientConfirmationHTML(name: string, date: string, time: string, se
       <tr><td style="padding-top:24px;">
         <p style="margin:0 0 4px;font-size:14px;color:#9a7a6a;">Cu respect,</p>
         <p style="margin:0 0 2px;font-family:'Playfair Display',serif;font-size:20px;font-style:italic;color:#2d1810;">Dr. Andrei Vasilescu</p>
-        <p style="margin:0;font-size:13px;color:#b09080;">Clinica Dentaal · Baia Mare</p>
+        <p style="margin:0;font-size:13px;color:#b09080;">Clinica Dentaal · Strada Lalelelor nr.15</p>
       </td></tr>
     </table>
   </td></tr>
@@ -179,7 +162,74 @@ function getPatientConfirmationHTML(name: string, date: string, time: string, se
 </html>`;
 }
 
-function getClinicNotificationHTML(name: string, phone: string, email: string, date: string, time: string, service: string): string {
+/* ── Zona de acțiuni din notificarea owner-ului ─────────────────────────
+   Adresa CRM-ului vine din mediu; fallback-ul e domeniul de producție, ca
+   emailurile să aibă link-uri funcționale și fără configurare suplimentară. */
+const CRM_BASE_URL = (
+  process.env.NEXT_PUBLIC_CRM_URL || process.env.CRM_URL || 'https://crm-sass-ashy.vercel.app'
+).replace(/\/+$/, '');
+
+/** Număr în format E.164, singura formă pe care `tel:` și `sms:` o tratează la fel peste tot. */
+function telHref(phone: string | null | undefined): string {
+  const digits = String(phone ?? '').replace(/\D/g, '');
+  if (!digits) return '';
+  if (digits.startsWith('40')) return `+${digits}`;
+  if (digits.startsWith('0')) return `+40${digits.slice(1)}`;
+  return `+40${digits}`;
+}
+
+/**
+ * Butoanele de acțiune: deschiderea programării în tabelul din CRM, apel și SMS
+ * către pacient.
+ *
+ * Link-ul spre CRM duce fix la rândul acestei programări: cu `booking=<id>` când
+ * ID-ul e cunoscut, iar în rest prin filtrele de telefon și dată, care lasă în
+ * tabel exact programarea din email. Tabelul sare singur pe pagina rândului.
+ *
+ * Apelul și SMS-ul apar doar dacă avem un număr — un `tel:` gol ar fi un buton
+ * care nu face nimic.
+ */
+function ownerActionsHTML(opts: {
+  phone: string; date: string; time: string; bookingId?: number | string | null;
+}): string {
+  const tel = telHref(opts.phone);
+
+  const params = new URLSearchParams();
+  if (opts.bookingId) params.set('booking', String(opts.bookingId));
+  if (opts.phone) params.set('q', String(opts.phone).trim());
+  if (opts.date) params.set('date', String(opts.date).split('T')[0]);
+  const crmUrl = `${CRM_BASE_URL}/appointments?${params.toString()}`;
+
+  const smsBody = encodeURIComponent(
+    `Bună ziua! Vă scriem de la Clinica Dentaal în legătură cu programarea din ${String(opts.date).split('T')[0]}, ora ${String(opts.time).replace(/:00$/, '')}.`
+  );
+
+  const contactRow = tel ? `
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px;">
+          <tr>
+            <td width="50%" style="padding-right:6px;">
+              <a href="tel:${tel}" style="display:block;background:#ffffff;color:#2d1810;border:1px solid #e0c8b8;text-decoration:none;font-size:14px;font-weight:600;text-align:center;padding:12px 8px;border-radius:8px;">&#128222;&nbsp; Sună pacientul</a>
+            </td>
+            <td width="50%" style="padding-left:6px;">
+              <a href="sms:${tel}?&body=${smsBody}" style="display:block;background:#ffffff;color:#2d1810;border:1px solid #e0c8b8;text-decoration:none;font-size:14px;font-weight:600;text-align:center;padding:12px 8px;border-radius:8px;">&#128172;&nbsp; Trimite SMS</a>
+            </td>
+          </tr>
+        </table>` : '';
+
+  return `
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#fff8f0;border-radius:10px;border:1px solid #f0d8c8;">
+      <tr><td style="padding:20px 24px;">
+        <p style="margin:0 0 14px;font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#d4663c;">Acțiuni</p>
+
+        <a href="${crmUrl}" style="display:block;background:#d4663c;color:#faf7f3;text-decoration:none;font-size:15px;font-weight:600;text-align:center;padding:14px 20px;border-radius:8px;">Deschide programarea în CRM</a>
+        ${contactRow}
+
+        <p style="margin:16px 0 0;font-size:13px;color:#7a4a2a;"><span style="color:#d87236;">&rarr;</span> &nbsp;Pregătește dosarul medical înainte de vizită</p>
+      </td></tr>
+    </table>`;
+}
+
+function getClinicNotificationHTML(name: string, phone: string, email: string, date: string, time: string, service: string, bookingId?: number | string | null): string {
   const formattedDate = formatDate(date);
   const cleanTime = time.replace(/:00$/, '');
 
@@ -279,14 +329,7 @@ function getClinicNotificationHTML(name: string, phone: string, email: string, d
     </table>
 
     <!-- Actions -->
-    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#fff8f0;border-radius:10px;border:1px solid #f0d8c8;">
-      <tr><td style="padding:20px 24px;">
-        <p style="margin:0 0 12px;font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#d4663c;">Acțiuni recomandate</p>
-        <p style="margin:0 0 7px;font-size:14px;color:#7a4a2a;"><span style="color:#d87236;">→</span> &nbsp;Verifică disponibilitatea în CRM și confirmă programarea</p>
-        <p style="margin:0 0 7px;font-size:14px;color:#7a4a2a;"><span style="color:#d87236;">→</span> &nbsp;Contactează pacientul dacă este necesară o confirmare suplimentară</p>
-        <p style="margin:0;font-size:14px;color:#7a4a2a;"><span style="color:#d87236;">→</span> &nbsp;Pregătește dosarul medical înainte de vizită</p>
-      </td></tr>
-    </table>
+    ${ownerActionsHTML({ phone, date, time, bookingId })}
 
   </td></tr>
 
@@ -312,30 +355,26 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, message: 'Datele de booking sunt incomplete' }, { status: 400 });
     }
 
-    const transporter = createTransporter();
-    
-    // Verificare conexiune SMTP
-    try {
-      await transporter.verify();
-      console.log('✅ Conexiune SMTP verificată');
-    } catch (verifyError: any) {
-      console.error('❌ Eroare verificare SMTP:', verifyError.message);
-      return NextResponse.json({ success: false, message: `Eroare conexiune SMTP: ${verifyError.message}` }, { status: 500 });
+    if (!isMailerConfigured()) {
+      return NextResponse.json({ success: false, message: 'Niciun transport de email configurat' }, { status: 500 });
     }
-    
+
+    /* Emailul pacientului și cel al clinicii se trimit independent: dacă adresa
+       pacientului e greșită, clinica trebuie totuși să afle de programare. */
     const sendResults = await Promise.allSettled([
-      transporter.sendMail({
-        from: `"${FROM_NAME}" <${FROM_EMAIL}>`,
+      sendMail({
         to: booking.email,
         subject: `Programare confirmată · ${formatDate(booking.date)} · ora ${booking.time.replace(/:00$/, '')}`,
         html: getPatientConfirmationHTML(booking.name, booking.date, booking.time, booking.service),
+        fromName: FROM_NAME,
         replyTo: CLINIC_EMAIL,
       }),
-      transporter.sendMail({
-        from: `"Dentaal Booking System" <${FROM_EMAIL}>`,
+      sendMail({
         to: CLINIC_EMAIL,
         subject: `Programare nouă: ${booking.name} · ${formatDate(booking.date)} · ${booking.time.replace(/:00$/, '')}`,
-        html: getClinicNotificationHTML(booking.name, booking.phone, booking.email, booking.date, booking.time, booking.service),
+        html: getClinicNotificationHTML(booking.name, booking.phone, booking.email, booking.date, booking.time, booking.service, booking.id),
+        fromName: 'Dentaal Booking System',
+        replyTo: booking.email,
       }),
     ]);
 
@@ -346,10 +385,18 @@ export async function POST(request: NextRequest) {
       else errors.push(`${i === 0 ? 'Pacient' : 'Clinică'}: ${(r as PromiseRejectedResult).reason?.message}`);
     });
 
+    if (errors.length) console.error('❌ Emailuri de programare nelivrate:', errors.join(' | '));
+
     return NextResponse.json({
       success: successCount > 0,
       message: successCount === 2 ? 'Ambele emailuri trimise!' : successCount === 1 ? `Un email trimis: ${errors.join('; ')}` : `Eroare: ${errors.join('; ')}`,
-      details: { patientEmailSent: sendResults[0].status === 'fulfilled', clinicNotificationSent: sendResults[1].status === 'fulfilled' },
+      details: {
+        patientEmailSent: sendResults[0].status === 'fulfilled',
+        clinicNotificationSent: sendResults[1].status === 'fulfilled',
+        transport: sendResults.find(r => r.status === 'fulfilled')?.status === 'fulfilled'
+          ? (sendResults.find(r => r.status === 'fulfilled') as PromiseFulfilledResult<string>).value
+          : null,
+      },
     });
   } catch (error: any) {
     return NextResponse.json({ success: false, message: `Eroare: ${error.message}` }, { status: 500 });
@@ -364,5 +411,11 @@ export async function OPTIONS() {
 }
 
 export async function GET() {
-  return NextResponse.json({ status: 'API functional', nodemailer_configured: !!process.env.EMAIL_FROM_ADDRESS, timestamp: new Date().toISOString() });
+  return NextResponse.json({
+    status: 'API functional',
+    mailer_configured: isMailerConfigured(),
+    sendgrid: !!process.env.SENDGRID_API_KEY,
+    smtp: !!(process.env.GMAIL_APP_PASSWORD || process.env.EMAIL_PASS),
+    timestamp: new Date().toISOString(),
+  });
 }

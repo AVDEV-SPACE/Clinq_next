@@ -25,7 +25,7 @@
 }
 .gradient-text {
   line-height: 1.1;
-  font-weight: 400;
+  font-weight: 400 !important;
   background: linear-gradient(90deg, #7c2d12 0%, #862e11 30%, #b45410 60%, #df8943 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -37,7 +37,7 @@
   color: var(--text-secondary);
   max-width: 800px;
   margin: 1.5rem auto 0;
-  font-weight: 400;
+  font-weight: 400 !important;
 }
 
 /* ============================================
@@ -81,7 +81,7 @@
   border-left: 5px solid var(--accent-blue);
   background: linear-gradient(90deg, rgba(37,99,235,0.04) 0%, transparent 100%);
   border-radius: 0 12px 12px 0;
-  font-weight: 400;
+  font-weight: 400 !important;
 }
 
 /* ============================================

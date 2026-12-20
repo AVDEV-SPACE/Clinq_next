@@ -8,6 +8,10 @@ import "./Servici.css";
 import Navbar from "../Navbar";
 import Footer from "../Footer";
 import Link from "next/link";
+import HeroBackdrop from "../HeroBackdrop/HeroBackdrop";
+
+/* Imaginea de fundal a hero-ului. Schimb-o de aici — e singurul loc unde apare. */
+const HERO_IMAGE = "/assets/happy-patient2.jpg";
 
 const RevealLine = ({ children, delay = 0 }) => {
   const ref = useRef(null);
@@ -151,6 +155,10 @@ const Servicii = () => {
           <Navbar />
 
           <section className="hero-services">
+            {/* Același fundal ca hero-ul de pe „/": imagine full-bleed,
+                stinsă spre bottom, cu blur progresiv. */}
+            <HeroBackdrop src={HERO_IMAGE} position="center 40%" />
+
             <div className="hero-services-inner">
               <motion.div className="hero-label"
                 initial={{ opacity: 0, x: -20 }}
@@ -177,8 +185,12 @@ const Servicii = () => {
           </section>
 
           <div className="stats-row">
-            <div className="choose-us-grid">
-              {chooseUsData.map((item, i) => (
+            <div className="choose-us-grid choose-us-grid--three">
+              {/* Aceeași logică ca secțiunea why-us de pe „/": rămân 3 carduri.
+                  Al 4-lea („24/7 Urgențe disponibile") e păstrat în
+                  `chooseUsData`, dar nu e randat — scoate `.slice(0, 3)`
+                  ca să revină. */}
+              {chooseUsData.slice(0, 3).map((item, i) => (
                 <ChooseUsCard 
                   key={item.label} 
                   {...item} 
@@ -211,7 +223,7 @@ const Servicii = () => {
               <div className="about-col">
                 <div className="about-eyebrow">Despre serviciile noastre</div>
                 <h3 className="about-col-title">
-                  Zâmbetul tău,<br />
+                  Grijile tale,<br />
                   <em>prioritatea noastră</em>
                 </h3>
                 <p className="abt">

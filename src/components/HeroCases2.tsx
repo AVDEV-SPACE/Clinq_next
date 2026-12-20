@@ -380,7 +380,7 @@ const ServiceModal = ({
             <div>
               <h2
                 style={{
-                  fontFamily: "var(--font-serif, 'Cormorant Garamond', Georgia, serif)",
+                  fontFamily: "var(--font-display-serif, 'Montserrat', serif)",
                   fontSize: "clamp(1.4rem, 3vw, 1.9rem)",
                   fontWeight: 500,
                   color: TEXT_PRIMARY,
@@ -514,7 +514,7 @@ const ServiceModal = ({
                         color: row.pret ? ACCENT : TEXT_TERTIARY,
                         fontWeight: 500,
                         flexShrink: 0,
-                        fontFamily: "var(--font-serif, Georgia, serif)",
+                        fontFamily: "var(--font-display-serif, 'Montserrat', serif)",
                       }}
                     >
                       {row.pret || "—"}
@@ -676,7 +676,7 @@ const TreatmentRow = ({
             position: "absolute",
             top: "1rem",
             left: "1rem",
-            fontFamily: "var(--font-serif, Georgia, serif)",
+            fontFamily: "var(--font-display-serif, 'Montserrat', serif)",
             fontSize: "0.72rem",
             fontStyle: "italic",
             color: TEXT_TERTIARY,
@@ -717,7 +717,7 @@ const TreatmentRow = ({
             >
               <span
                 style={{
-                  fontFamily: "var(--font-serif, 'Cormorant Garamond', Georgia, serif)",
+                  fontFamily: "var(--font-display-serif, 'Montserrat', serif)",
                   fontSize: "2rem",
                   fontWeight: 400,
                   lineHeight: 1,
@@ -768,7 +768,7 @@ const TreatmentRow = ({
       >
         <p
           style={{
-            fontFamily: "var(--font-serif, 'Cormorant Garamond', Georgia, serif)",
+            fontFamily: "var(--font-display-serif, 'Montserrat', serif)",
             fontSize: "clamp(1.4rem, 2.2vw, 2.2rem)",
             fontWeight: 500,
             lineHeight: 1.1,
@@ -966,7 +966,7 @@ export default function HeroCases2 () {
             <span
               style={{
                 display: "block",
-                fontFamily: "var(--font-serif, Georgia, serif)",
+                fontFamily: "var(--font-display-serif, 'Montserrat', serif)",
                 fontSize: "2.4rem",
                 fontWeight: 400,
                 lineHeight: 1,

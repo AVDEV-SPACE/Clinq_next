@@ -1,0 +1,38 @@
+/* SWEEP-LIFT — scena #111, pagina veche se ridică și se întunecă, cea nouă o acoperă printr-un wipe de jos în sus.
+   Fără border-radius. */
+
+.pt-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 999990;
+  background: #111111;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+}
+.pt-scene.is-active { visibility: visible; pointer-events: auto; }
+
+.pt-old {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  background: #f1ded2;
+}
+.pt-old-inner { position: absolute; left: 0; top: 0; width: 100%; will-change: transform; }
+.pt-shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* pagina nouă, deasupra scenei, în timpul tranziției */
+.page-transition-wrapper.is-transitioning {
+  position: relative;
+  z-index: 999992;
+  background: #f1ded2;
+  will-change: clip-path, transform;
+}

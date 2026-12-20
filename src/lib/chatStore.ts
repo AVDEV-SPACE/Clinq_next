@@ -29,6 +29,14 @@ function ensureTables(): Promise<void> {
           ended_at      TIMESTAMPTZ
         )
       `;
+      /* `CREATE TABLE IF NOT EXISTS` nu completează un tabel deja existent, iar
+         `chat_sessions` a fost creată într-o versiune mai veche, fără coloanele
+         de mai jos. Fără ALTER-uri, INSERT-urile de aici eșuau în tăcere (totul
+         e best-effort) și tabelul rămânea gol, deși mesajele se salvau. */
+      await sql`ALTER TABLE chat_sessions ADD COLUMN IF NOT EXISTS status      TEXT NOT NULL DEFAULT 'active'`;
+      await sql`ALTER TABLE chat_sessions ADD COLUMN IF NOT EXISTS client_name TEXT`;
+      await sql`ALTER TABLE chat_sessions ADD COLUMN IF NOT EXISTS service     TEXT`;
+      await sql`ALTER TABLE chat_sessions ADD COLUMN IF NOT EXISTS booked      BOOLEAN NOT NULL DEFAULT false`;
       await sql`
         CREATE TABLE IF NOT EXISTS chat_messages (
           id          SERIAL PRIMARY KEY,

@@ -1,0 +1,92 @@
+/* ═══════════════════════════════════════════════════════════════════
+   HERO BACKDROP — imagine full-bleed stinsă spre bottom
+   ───────────────────────────────────────────────────────────────────
+   Masca de opacitate lasă fundalul secțiunii (care e fundalul paginii)
+   să transpară treptat, deci topirea se face în culoarea exactă a
+   paginii, nu într-o aproximare pictată peste.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Secțiunea-gazdă */
+.hero-bd-host {
+  position: relative;
+  background: var(--bg, #f1ded2);
+  overflow: hidden;
+  /* stacking context propriu, ca backdrop-filter-ele să nu „vadă"
+     secțiunile de deasupra */
+  isolation: isolate;
+}
+
+.hero-bd-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 38%,
+    rgba(0, 0, 0, 0.82) 55%,
+    rgba(0, 0, 0, 0.52) 70%,
+    rgba(0, 0, 0, 0.24) 84%,
+    rgba(0, 0, 0, 0.08) 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 38%,
+    rgba(0, 0, 0, 0.82) 55%,
+    rgba(0, 0, 0, 0.52) 70%,
+    rgba(0, 0, 0, 0.24) 84%,
+    rgba(0, 0, 0, 0.08) 93%,
+    transparent 100%
+  );
+}
+
+.hero-bd-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 0 !important;
+}
+
+.hero-bd-blur {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-bd-blur--soft {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000 52%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 30%, #000 52%, #000 100%);
+}
+
+.hero-bd-blur--strong {
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 52%, #000 76%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 52%, #000 76%, #000 100%);
+}
+
+@media (max-width: 480px) {
+  /* pe ecrane mici blurul puternic mănâncă prea mult din imagine */
+  .hero-bd-blur--strong {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+}
+
+/* Fallback: fără suport de mask-image imaginea ar rămâne tăiată brusc,
+   deci o stingem cu un gradient clasic peste ea. */
+@supports not ((mask-image: linear-gradient(#000, transparent)) or (-webkit-mask-image: linear-gradient(#000, transparent))) {
+  .hero-bd-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 38%, var(--bg, #f1ded2) 100%);
+  }
+}

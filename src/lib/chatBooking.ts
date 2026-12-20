@@ -132,13 +132,22 @@ export function formatRomanianDate(iso: string): string {
   });
 }
 
+/**
+ * Zilele săptămânii, inclusiv forma articulată — „joia viitoare", „lunea", „marțea".
+ * Fără ea, `wordRe` respingea exact aceste forme (lookahead-ul `(?!\p{L})` cădea
+ * pe „a" final din „joia"), deci un mesaj perfect firesc precum „joia viitoare
+ * la ora 14" nu producea nicio dată. Restul fluxului se bloca apoi în cascadă:
+ * serverul continua să ceară ziua, iar modelul improviza confirmări false.
+ * „duminică" și „sâmbătă" erau deja acoperite, formele lor articulate fiind
+ * identice cu variantele fără diacritice.
+ */
 const WEEKDAYS: Record<string, number> = {
   'duminic[ăa]': 0,
-  'luni': 1,
-  'mar[țţt]i': 2,
-  'miercuri': 3,
-  'joi': 4,
-  'vineri': 5,
+  'lunea|luni': 1,
+  'mar[țţt]ea|mar[țţt]i': 2,
+  'miercurea|miercuri': 3,
+  'joia|joi': 4,
+  'vinerea|vineri': 5,
   's[âa]mb[ăa]t[ăa]': 6,
 };
 
@@ -221,24 +230,53 @@ export function extractDateFromText(msg: string, now: Date = new Date()): string
 }
 
 /**
- * Extrage ora dintr-un mesaj („la ora 14:00", „joi la 14", „14:30").
- * Cere fie cuvântul cheie ora/la, fie forma HH:MM — altfel un număr de telefon
- * sau o zi din lună ar fi confundate cu o oră. Acceptă doar intervalul în care
- * clinica poate fi deschisă, la fix sau la jumătate (ca sloturile generate).
+ * Marcaje de după-amiază. Nu tratăm deloc „am"/„dimineața": „am" e verb uzual în
+ * română („am nevoie", „am ales ora 14") și ar produce false pozitive, iar
+ * clinica oricum nu deschide înainte de 9, deci orele de dimineață valide
+ * (9–12) nu au nevoie de dezambiguizare.
  */
-export function extractTimeFromText(msg: string): string | null {
+const PM_HINT = 'pm|p\\.m\\.|seara|dup[ăa][\\s-]*(?:amiaz[ăa]|mas[ăa]|pr[âa]nz)';
+
+/**
+ * Extrage ora dintr-un mesaj („la ora 14:00", „joi la 14", „14:30", „de 14 pm").
+ * Cere un indiciu — cuvânt cheie, forma HH:MM sau un marcaj de după-amiază —
+ * altfel un număr de telefon sau o zi din lună ar fi confundate cu o oră.
+ *
+ * `allowBareHour` se activează doar când asistentul tocmai a cerut ora: atunci
+ * un mesaj care începe cu un număr („14") este răspunsul la acea întrebare.
+ * Fără el, pacientul care răspundea scurt „14" rămânea blocat, iar modelul
+ * relua întrebarea sau inventa un răspuns.
+ */
+export function extractTimeFromText(
+  msg: string,
+  opts: { allowBareHour?: boolean } = {},
+): string | null {
   const patterns = [
     /(?:ora|orele|la)\s*(?<!\d)(\d{1,2})(?:[:.](\d{2}))?(?!\d)/i,
     /(?<!\d)(\d{1,2}):(\d{2})(?!\d)/,
+    // Oră urmată de un marcaj explicit de după-amiază — „de 14 pm", „3 după-masa".
+    new RegExp(`(?<!\\d)(\\d{1,2})(?:[:.](\\d{2}))?\\s*(?:${PM_HINT})`, 'i'),
   ];
+  if (opts.allowBareHour) {
+    patterns.push(/^\s*(?<!\d)(\d{1,2})(?:[:.](\d{2}))?(?!\d)/);
+  }
+
+  const hasPmHint = new RegExp(PM_HINT, 'i').test(msg);
 
   for (const re of patterns) {
     const m = msg.match(re);
     if (!m) continue;
-    const hour = parseInt(m[1], 10);
+    let hour = parseInt(m[1], 10);
     const minutes = m[2] ? parseInt(m[2], 10) : 0;
-    if (hour < EARLIEST_HOUR || hour > LATEST_HOUR) continue;
     if (minutes !== 0 && minutes !== 30) continue;
+
+    /* Cabinetul nu deschide înainte de 9, deci o oră între 1 și 8 nu poate fi
+       decât din a doua parte a zilei: „la 2" înseamnă 14:00, nu 02:00. Înainte,
+       aceste ore — printre cele mai cerute — erau respinse tăcut. */
+    if (hour >= 1 && hour <= 8) hour += 12;
+    else if (hasPmHint && hour < 12) hour += 12;
+
+    if (hour < EARLIEST_HOUR || hour > LATEST_HOUR) continue;
     return `${String(hour).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
   }
   return null;
@@ -346,7 +384,7 @@ export function extractFields(
     if (date) found.meeting_date = date;
   }
   if (!found.meeting_time && (expecting === 'meeting_time' || found.meeting_date)) {
-    const time = extractTimeFromText(message);
+    const time = extractTimeFromText(message, { allowBareHour: expecting === 'meeting_time' });
     if (time) found.meeting_time = time;
   }
 
